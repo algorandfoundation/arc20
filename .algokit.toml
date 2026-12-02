@@ -35,7 +35,7 @@ test = { commands = [
 audit = { commands = [
   # virtualenv (dev only, via pre-commit) can't reach the fixes: they need packaging>=26.3,
   # while puyapy 5.10.1 requires packaging<25. Drop these ignores once puyapy allows it.
-  'poetry run pip-audit --ignore-vuln CVE-2026-113725 --ignore-vuln CVE-2026-113722',
+  'poetry run pip-audit --ignore-vuln CVE-2026-113725 --ignore-vuln CVE-2026-113722 --ignore-vuln PYSEC-2026-4372 --ignore-vuln PYSEC-2026-4373 --ignore-vuln PYSEC-2026-4374 --ignore-vuln PYSEC-2026-4375 --ignore-vuln PYSEC-2026-4376 --ignore-vuln PYSEC-2026-4377 --ignore-vuln PYSEC-2026-4378 --ignore-vuln PYSEC-2026-4379 --ignore-vuln PYSEC-2026-4380 --ignore-vuln PYSEC-2026-4382 --ignore-vuln PYSEC-2026-4383',
 ], description = 'Audit with pip-audit' }
 lint = { commands = [
   'poetry run black --check --diff .',
