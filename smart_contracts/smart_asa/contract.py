@@ -14,6 +14,8 @@ from algopy import (
     logged_assert,
 )
 
+from smart_contracts import avm_types as typ
+from smart_contracts import enums
 from smart_contracts import errors as err
 from smart_contracts.arc20_interface import Arc20Interface
 from smart_contracts.avm_library import (
@@ -23,7 +25,6 @@ from smart_contracts.avm_library import (
     inner_close_account,
     inner_payment,
 )
-from smart_contracts.avm_types import AssetConfig
 
 from . import config as cfg
 
@@ -182,6 +183,30 @@ class SmartAsa(
         self.freeze_addr = freeze_addr
         self.clawback_addr = clawback_addr
 
+        arc4.emit(
+            typ.Arc20AssetConfigured(
+                asset_id=self.smart_asa_id,
+                round=Global.round,
+                timestamp=Global.latest_timestamp,
+                config=self._asset_config(),
+            )
+        )
+
+    def _asset_config(self) -> typ.AssetConfig:
+        return typ.AssetConfig(
+            total=self.total,
+            decimals=arc4.UInt32(self.decimals),
+            default_frozen=self.default_frozen,
+            unit_name=self.unit_name,
+            name=self.name,
+            url=self.url,
+            metadata_hash=self.metadata_hash,
+            manager_addr=self.manager_addr,
+            reserve_addr=self.reserve_addr,
+            freeze_addr=self.freeze_addr,
+            clawback_addr=self.clawback_addr,
+        )
+
     @arc4.abimethod
     def asset_create(
         self,
@@ -339,14 +364,17 @@ class SmartAsa(
         # Preconditions
         self._assert_common_preconditions(xfer_asset)
         if asset_sender == Global.current_application_address:
+            kind = UInt64(enums.TRANSFER_ISSUE)
             self._assert_issuing_preconditions(
                 asset_receiver=asset_receiver, asset_amount=asset_amount
             )
         elif asset_receiver == Global.current_application_address:
+            kind = UInt64(enums.TRANSFER_REDEEM)
             self._assert_redeeming_preconditions(asset_sender=asset_sender)
         elif Txn.sender == self.clawback_addr:
-            pass  # The Clawback ignores freezes
+            kind = UInt64(enums.TRANSFER_CLAWBACK)  # The Clawback ignores freezes
         else:
+            kind = UInt64(enums.TRANSFER_REGULAR)
             self._assert_regular_transfer_preconditions(
                 asset_sender=asset_sender, asset_receiver=asset_receiver
             )
@@ -362,6 +390,17 @@ class SmartAsa(
             asset_amount=asset_amount,
             asset_sender=asset_sender,
             asset_receiver=asset_receiver,
+        )
+        arc4.emit(
+            typ.Arc20AssetTransferred(
+                asset_id=xfer_asset.id,
+                round=Global.round,
+                timestamp=Global.latest_timestamp,
+                kind=arc4.UInt8(kind),
+                asset_sender=asset_sender,
+                asset_receiver=asset_receiver,
+                asset_amount=asset_amount,
+            )
         )
 
     @arc4.abimethod(resource_encoding="index")
@@ -379,6 +418,14 @@ class SmartAsa(
 
         # Effects
         self.global_frozen = asset_frozen
+        arc4.emit(
+            typ.Arc20AssetFrozen(
+                asset_id=freeze_asset.id,
+                round=Global.round,
+                timestamp=Global.latest_timestamp,
+                asset_frozen=asset_frozen,
+            )
+        )
 
     @arc4.abimethod(resource_encoding="index")
     def account_freeze(
@@ -409,6 +456,15 @@ class SmartAsa(
             created = self.freeze_exceptions.box(key=freeze_account).create(size=0)
             if created:
                 self._assert_box_deposit(box_mbr=app.min_balance - min_balance)
+        arc4.emit(
+            typ.Arc20AccountFrozen(
+                asset_id=freeze_asset.id,
+                round=Global.round,
+                timestamp=Global.latest_timestamp,
+                freeze_account=freeze_account,
+                asset_frozen=asset_frozen,
+            )
+        )
 
     @arc4.abimethod(allow_actions=["DeleteApplication"], resource_encoding="index")
     def asset_destroy(self, *, destroy_asset: Asset) -> None:
@@ -428,6 +484,13 @@ class SmartAsa(
         )
 
         # Effects
+        arc4.emit(
+            typ.Arc20AssetDestroyed(
+                asset_id=destroy_asset.id,
+                round=Global.round,
+                timestamp=Global.latest_timestamp,
+            )
+        )
         inner_asset_destroy(destroy_asset=destroy_asset)
         # The App is deleted with this call: close its account to the Manager
         inner_close_account(close_remainder_to=Txn.sender)
@@ -445,7 +508,7 @@ class SmartAsa(
         inner_payment(receiver=Txn.sender, amount=app.balance - app.min_balance)
 
     @arc4.abimethod(readonly=True, resource_encoding="index")
-    def get_asset_config(self, *, asset: Asset) -> AssetConfig:
+    def get_asset_config(self, *, asset: Asset) -> typ.AssetConfig:
         """
         Get Smart ASA configuration
 
@@ -459,19 +522,7 @@ class SmartAsa(
         self._assert_common_preconditions(asset)
 
         # Effects
-        return AssetConfig(
-            total=self.total,
-            decimals=arc4.UInt32(self.decimals),
-            default_frozen=self.default_frozen,
-            unit_name=self.unit_name,
-            name=self.name,
-            url=self.url,
-            metadata_hash=self.metadata_hash,
-            manager_addr=self.manager_addr,
-            reserve_addr=self.reserve_addr,
-            freeze_addr=self.freeze_addr,
-            clawback_addr=self.clawback_addr,
-        )
+        return self._asset_config()
 
     @arc4.abimethod(readonly=True, resource_encoding="index")
     def get_asset_is_frozen(self, *, freeze_asset: Asset) -> bool:

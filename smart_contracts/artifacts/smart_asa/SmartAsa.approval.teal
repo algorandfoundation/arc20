@@ -4,15 +4,15 @@
 // algopy.arc4.ARC4Contract.approval_program() -> uint64:
 main:
     intcblock 0 1 32 2 18446744073709551615
-    bytecblock "reserve_addr" "freeze_addr" "manager_addr" "clawback_addr" "smart_asa_id" "global_frozen" "total" "default_frozen" 0x151f7c75 "decimals" "unit_name" "name" "url" "metadata_hash" "ERR:unauthorizedManager" "ERR:globalFrozen" 0x66 0x00 "ERR:unauthorizedReserve" "ERR:receiverFrozen" "ERR:unauthorizedFreeze" "ERR:boxMbrUnfunded"
+    bytecblock "reserve_addr" "smart_asa_id" "freeze_addr" 0x "manager_addr" "clawback_addr" "global_frozen" "default_frozen" 0x151f7c75 0x00 "total" "decimals" "unit_name" "name" "url" "metadata_hash" "ERR:unauthorizedManager" "ERR:globalFrozen" 0x66 "ERR:unauthorizedReserve" "ERR:receiverFrozen" "ERR:unauthorizedFreeze" "ERR:boxMbrUnfunded"
     txn ApplicationID
     bnz main_after_if_else@2
-    // smart_contracts/smart_asa/contract.py:47
+    // smart_contracts/smart_asa/contract.py:48
     // Txn.global_num_byte_slice == cfg.GLOBAL_BYTES, err.WRONG_GLOBAL_BYTES
     txn GlobalNumByteSlice
     pushint 8
     ==
-    // smart_contracts/smart_asa/contract.py:45-48
+    // smart_contracts/smart_asa/contract.py:46-49
     // # Preconditions
     // logged_assert(
     //     Txn.global_num_byte_slice == cfg.GLOBAL_BYTES, err.WRONG_GLOBAL_BYTES
@@ -23,7 +23,7 @@ main:
     err // ERR:wrongGlobalBytes
 
 main_after_assert@26:
-    // smart_contracts/smart_asa/contract.py:49
+    // smart_contracts/smart_asa/contract.py:50
     // logged_assert(Txn.global_num_uint == cfg.GLOBAL_UINTS, err.WRONG_GLOBAL_UINTS)
     txn GlobalNumUint
     pushint 5
@@ -34,10 +34,10 @@ main_after_assert@26:
     err // ERR:wrongGlobalUints
 
 main_after_assert@28:
-    // smart_contracts/smart_asa/contract.py:51
+    // smart_contracts/smart_asa/contract.py:52
     // Txn.local_num_byte_slice == cfg.LOCAL_BYTES, err.WRONG_LOCAL_BYTES
     txn LocalNumByteSlice
-    // smart_contracts/smart_asa/contract.py:50-52
+    // smart_contracts/smart_asa/contract.py:51-53
     // logged_assert(
     //     Txn.local_num_byte_slice == cfg.LOCAL_BYTES, err.WRONG_LOCAL_BYTES
     // )
@@ -47,7 +47,7 @@ main_after_assert@28:
     err // ERR:wrongLocalBytes
 
 main_after_assert@30:
-    // smart_contracts/smart_asa/contract.py:53
+    // smart_contracts/smart_asa/contract.py:54
     // logged_assert(Txn.local_num_uint == cfg.LOCAL_UINTS, err.WRONG_LOCAL_UINTS)
     txn LocalNumUint
     bz main_after_assert@32
@@ -56,77 +56,77 @@ main_after_assert@30:
     err // ERR:wrongLocalUints
 
 main_after_assert@32:
-    // smart_contracts/smart_asa/contract.py:55-57
+    // smart_contracts/smart_asa/contract.py:56-58
     // # GLOBAL STATE
     // # ASA Fields
     // self.total = UInt64()
-    bytec 6 // "total"
-    intc_0 // 0
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:58
-    // self.decimals = UInt64()
-    bytec 9 // "decimals"
+    bytec 10 // "total"
     intc_0 // 0
     app_global_put
     // smart_contracts/smart_asa/contract.py:59
+    // self.decimals = UInt64()
+    bytec 11 // "decimals"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:60
     // self.default_frozen = False
     bytec 7 // "default_frozen"
     intc_0 // 0
     app_global_put
-    // smart_contracts/smart_asa/contract.py:60
-    // self.unit_name = String()
-    bytec 10 // "unit_name"
-    pushbytes ""
-    app_global_put
     // smart_contracts/smart_asa/contract.py:61
-    // self.name = String()
-    bytec 11 // "name"
-    pushbytes ""
+    // self.unit_name = String()
+    bytec 12 // "unit_name"
+    bytec_3 // ""
     app_global_put
     // smart_contracts/smart_asa/contract.py:62
-    // self.url = String()
-    bytec 12 // "url"
-    pushbytes ""
+    // self.name = String()
+    bytec 13 // "name"
+    bytec_3 // ""
     app_global_put
     // smart_contracts/smart_asa/contract.py:63
-    // self.metadata_hash = Bytes()
-    bytec 13 // "metadata_hash"
-    pushbytes 0x
+    // self.url = String()
+    bytec 14 // "url"
+    bytec_3 // ""
     app_global_put
     // smart_contracts/smart_asa/contract.py:64
-    // self.manager_addr = Account()
-    bytec_2 // "manager_addr"
-    global ZeroAddress
+    // self.metadata_hash = Bytes()
+    bytec 15 // "metadata_hash"
+    bytec_3 // 0x
     app_global_put
     // smart_contracts/smart_asa/contract.py:65
+    // self.manager_addr = Account()
+    bytec 4 // "manager_addr"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:66
     // self.reserve_addr = Account()
     bytec_0 // "reserve_addr"
     global ZeroAddress
     app_global_put
-    // smart_contracts/smart_asa/contract.py:66
-    // self.freeze_addr = Account()
-    bytec_1 // "freeze_addr"
-    global ZeroAddress
-    app_global_put
     // smart_contracts/smart_asa/contract.py:67
-    // self.clawback_addr = Account()
-    bytec_3 // "clawback_addr"
+    // self.freeze_addr = Account()
+    bytec_2 // "freeze_addr"
     global ZeroAddress
     app_global_put
-    // smart_contracts/smart_asa/contract.py:68-69
+    // smart_contracts/smart_asa/contract.py:68
+    // self.clawback_addr = Account()
+    bytec 5 // "clawback_addr"
+    global ZeroAddress
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:69-70
     // # Smart ASA Fields
     // self.smart_asa_id = UInt64()
-    bytec 4 // "smart_asa_id"
+    bytec_1 // "smart_asa_id"
     intc_0 // 0
     app_global_put
-    // smart_contracts/smart_asa/contract.py:70
+    // smart_contracts/smart_asa/contract.py:71
     // self.global_frozen = False
-    bytec 5 // "global_frozen"
+    bytec 6 // "global_frozen"
     intc_0 // 0
     app_global_put
 
 main_after_if_else@2:
-    // smart_contracts/smart_asa/contract.py:31-39
+    // smart_contracts/smart_asa/contract.py:32-40
     // class SmartAsa(
     //     Arc20Interface,
     //     state_totals=StateTotals(
@@ -143,7 +143,7 @@ main_after_if_else@2:
     match main_asset_destroy_route@5
 
 main_switch_case_next@6:
-    // smart_contracts/smart_asa/contract.py:31-39
+    // smart_contracts/smart_asa/contract.py:32-40
     // class SmartAsa(
     //     Arc20Interface,
     //     state_totals=StateTotals(
@@ -164,7 +164,7 @@ main_switch_case_next@6:
     err
 
 main_asset_destroy_route@5:
-    // smart_contracts/smart_asa/contract.py:413
+    // smart_contracts/smart_asa/contract.py:469
     // @arc4.abimethod(allow_actions=["DeleteApplication"], resource_encoding="index")
     txn OnCompletion
     pushint 5 // DeleteApplication
@@ -216,7 +216,7 @@ inner_payment:
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_create[routing]() -> void:
 asset_create:
-    // smart_contracts/smart_asa/contract.py:185
+    // smart_contracts/smart_asa/contract.py:210
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -311,7 +311,7 @@ asset_create:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/smart_asa/contract.py:220-221
+    // smart_contracts/smart_asa/contract.py:245-246
     // # Preconditions
     // logged_assert(Txn.sender == Global.creator_address, err.UNAUTHORIZED_CREATOR)
     txn Sender
@@ -323,10 +323,10 @@ asset_create:
     err // ERR:unauthorizedCreator
 
 asset_create_after_assert@3:
-    // smart_contracts/smart_asa/contract.py:222
+    // smart_contracts/smart_asa/contract.py:247
     // logged_assert(not self.smart_asa_id, err.EXISTING_CTRL_ASA)
     intc_0 // 0
-    bytec 4 // "smart_asa_id"
+    bytec_1 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     bz asset_create_after_assert@5
@@ -335,14 +335,14 @@ asset_create_after_assert@3:
     err // ERR:ctrlAsaExist
 
 asset_create_after_assert@5:
-    // smart_contracts/smart_asa/contract.py:223
+    // smart_contracts/smart_asa/contract.py:248
     // self._assert_valid_metadata_hash(metadata_hash)
     dup
     callsub _assert_valid_metadata_hash
-    // smart_contracts/smart_asa/contract.py:234
+    // smart_contracts/smart_asa/contract.py:259
     // manager=Global.current_application_address,
     global CurrentApplicationAddress
-    // smart_contracts/smart_asa/contract.py:235-237
+    // smart_contracts/smart_asa/contract.py:260-262
     // reserve=Global.current_application_address,
     // freeze=Global.current_application_address,
     // clawback=Global.current_application_address,
@@ -378,15 +378,15 @@ asset_create_after_assert@5:
     uncover 7
     dup
     itxn_field ConfigAssetUnitName
-    // smart_contracts/smart_asa/contract.py:229
+    // smart_contracts/smart_asa/contract.py:254
     // default_frozen=cfg.DEFAULT_FROZEN,
     intc_1 // 1
     itxn_field ConfigAssetDefaultFrozen
-    // smart_contracts/smart_asa/contract.py:228
+    // smart_contracts/smart_asa/contract.py:253
     // decimals=UInt64(cfg.DECIMALS),
     intc_0 // 0
     itxn_field ConfigAssetDecimals
-    // smart_contracts/smart_asa/contract.py:227
+    // smart_contracts/smart_asa/contract.py:252
     // total=UInt64(cfg.TOTAL),
     intc 4 // 18446744073709551615
     itxn_field ConfigAssetTotal
@@ -412,10 +412,10 @@ asset_create_after_assert@5:
     // )
     // .submit()
     itxn_submit
-    // smart_contracts/smart_asa/contract.py:225-226
+    // smart_contracts/smart_asa/contract.py:250-251
     // # Create the underlying Controlled ASA
     // self.smart_asa_id = inner_asset_create(
-    bytec 4 // "smart_asa_id"
+    bytec_1 // "smart_asa_id"
     // smart_contracts/avm_library.py:42-56
     // itxn.AssetConfig(
     //     total=total,
@@ -433,7 +433,7 @@ asset_create_after_assert@5:
     // .submit()
     // .created_asset.id
     itxn CreatedAssetID
-    // smart_contracts/smart_asa/contract.py:225-238
+    // smart_contracts/smart_asa/contract.py:250-263
     // # Create the underlying Controlled ASA
     // self.smart_asa_id = inner_asset_create(
     //     total=UInt64(cfg.TOTAL),
@@ -449,73 +449,47 @@ asset_create_after_assert@5:
     //     clawback=Global.current_application_address,
     // )
     app_global_put
-    // smart_contracts/smart_asa/contract.py:240-241
+    // smart_contracts/smart_asa/contract.py:265-266
     // # Configure Smart ASA (`default_frozen` is set on creation only)
     // self.default_frozen = default_frozen
     bytec 7 // "default_frozen"
     uncover 9
     app_global_put
-    // smart_contracts/smart_asa/contract.py:244
+    // smart_contracts/smart_asa/contract.py:269
     // decimals=decimals.as_uint64(),
     uncover 8
     btoi
-    // smart_contracts/smart_asa/contract.py:174
-    // self.total = total
-    bytec 6 // "total"
-    uncover 10
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:175
-    // self.decimals = decimals
-    bytec 9 // "decimals"
+    // smart_contracts/smart_asa/contract.py:267-278
+    // self._configure_smart_asa(
+    //     total=total,
+    //     decimals=decimals.as_uint64(),
+    //     unit_name=unit_name,
+    //     name=name,
+    //     url=url,
+    //     metadata_hash=metadata_hash,
+    //     manager_addr=manager_addr,
+    //     reserve_addr=reserve_addr,
+    //     freeze_addr=freeze_addr,
+    //     clawback_addr=clawback_addr,
+    // )
+    uncover 9
     swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:176
-    // self.unit_name = unit_name
-    bytec 10 // "unit_name"
-    swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:177
-    // self.name = name
-    bytec 11 // "name"
-    swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:178
-    // self.url = url
-    bytec 12 // "url"
-    swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:179
-    // self.metadata_hash = metadata_hash
-    bytec 13 // "metadata_hash"
-    swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:180
-    // self.manager_addr = manager_addr
-    bytec_2 // "manager_addr"
-    uncover 4
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:181
-    // self.reserve_addr = reserve_addr
-    bytec_0 // "reserve_addr"
-    uncover 3
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:182
-    // self.freeze_addr = freeze_addr
-    bytec_1 // "freeze_addr"
     uncover 2
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:183
-    // self.clawback_addr = clawback_addr
-    bytec_3 // "clawback_addr"
-    swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:255
+    uncover 3
+    uncover 4
+    uncover 5
+    uncover 9
+    uncover 9
+    uncover 9
+    uncover 9
+    callsub _configure_smart_asa
+    // smart_contracts/smart_asa/contract.py:280
     // return self.smart_asa_id
     intc_0 // 0
-    bytec 4 // "smart_asa_id"
+    bytec_1 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
-    // smart_contracts/smart_asa/contract.py:185
+    // smart_contracts/smart_asa/contract.py:210
     // @arc4.abimethod
     itob
     bytec 8 // 0x151f7c75
@@ -528,7 +502,7 @@ asset_create_after_assert@5:
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_config[routing]() -> void:
 asset_config:
-    // smart_contracts/smart_asa/contract.py:257
+    // smart_contracts/smart_asa/contract.py:282
     // @arc4.abimethod(resource_encoding="index")
     txna ApplicationArgs 1
     dup
@@ -635,29 +609,29 @@ asset_config:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/smart_asa/contract.py:291-292
+    // smart_contracts/smart_asa/contract.py:316-317
     // # Preconditions
     // self._assert_common_preconditions(config_asset)
     callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:293
+    // smart_contracts/smart_asa/contract.py:318
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec 4 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
     bnz asset_config_after_assert@3
-    bytec 14 // "ERR:unauthorizedManager"
+    bytec 16 // "ERR:unauthorizedManager"
     log
     err // ERR:unauthorizedManager
 
 asset_config_after_assert@3:
-    // smart_contracts/smart_asa/contract.py:294
+    // smart_contracts/smart_asa/contract.py:319
     // self._assert_valid_metadata_hash(metadata_hash)
     dig 2
     callsub _assert_valid_metadata_hash
-    // smart_contracts/smart_asa/contract.py:295
+    // smart_contracts/smart_asa/contract.py:320
     // if reserve_addr.native != self.reserve_addr:
     intc_0 // 0
     bytec_0 // "reserve_addr"
@@ -666,7 +640,7 @@ asset_config_after_assert@3:
     dig 4
     !=
     bz asset_config_after_if_else@7
-    // smart_contracts/smart_asa/contract.py:297
+    // smart_contracts/smart_asa/contract.py:322
     // self.reserve_addr != Global.zero_address, err.DISABLED_RESERVE
     intc_0 // 0
     bytec_0 // "reserve_addr"
@@ -674,7 +648,7 @@ asset_config_after_assert@3:
     assert // check self.reserve_addr exists
     global ZeroAddress
     !=
-    // smart_contracts/smart_asa/contract.py:296-298
+    // smart_contracts/smart_asa/contract.py:321-323
     // logged_assert(
     //     self.reserve_addr != Global.zero_address, err.DISABLED_RESERVE
     // )
@@ -684,19 +658,19 @@ asset_config_after_assert@3:
     err // ERR:reserveDisabled
 
 asset_config_after_if_else@7:
-    // smart_contracts/smart_asa/contract.py:299
+    // smart_contracts/smart_asa/contract.py:324
     // if freeze_addr.native != self.freeze_addr:
     intc_0 // 0
-    bytec_1 // "freeze_addr"
+    bytec_2 // "freeze_addr"
     app_global_get_ex
     assert // check self.freeze_addr exists
     dig 2
     !=
     bz asset_config_after_if_else@11
-    // smart_contracts/smart_asa/contract.py:300
+    // smart_contracts/smart_asa/contract.py:325
     // logged_assert(self.freeze_addr != Global.zero_address, err.DISABLED_FREEZE)
     intc_0 // 0
-    bytec_1 // "freeze_addr"
+    bytec_2 // "freeze_addr"
     app_global_get_ex
     assert // check self.freeze_addr exists
     global ZeroAddress
@@ -707,24 +681,24 @@ asset_config_after_if_else@7:
     err // ERR:freezeDisabled
 
 asset_config_after_if_else@11:
-    // smart_contracts/smart_asa/contract.py:301
+    // smart_contracts/smart_asa/contract.py:326
     // if clawback_addr.native != self.clawback_addr:
     intc_0 // 0
-    bytec_3 // "clawback_addr"
+    bytec 5 // "clawback_addr"
     app_global_get_ex
     assert // check self.clawback_addr exists
     dig 1
     !=
     bz asset_config_after_if_else@15
-    // smart_contracts/smart_asa/contract.py:303
+    // smart_contracts/smart_asa/contract.py:328
     // self.clawback_addr != Global.zero_address, err.DISABLED_CLAWBACK
     intc_0 // 0
-    bytec_3 // "clawback_addr"
+    bytec 5 // "clawback_addr"
     app_global_get_ex
     assert // check self.clawback_addr exists
     global ZeroAddress
     !=
-    // smart_contracts/smart_asa/contract.py:302-304
+    // smart_contracts/smart_asa/contract.py:327-329
     // logged_assert(
     //     self.clawback_addr != Global.zero_address, err.DISABLED_CLAWBACK
     // )
@@ -734,7 +708,7 @@ asset_config_after_if_else@11:
     err // ERR:clawbackDisabled
 
 asset_config_after_if_else@15:
-    // smart_contracts/smart_asa/contract.py:305
+    // smart_contracts/smart_asa/contract.py:330
     // logged_assert(total >= self._issued_supply(config_asset), err.INVALID_TOTAL)
     uncover 10
     callsub _issued_supply
@@ -746,61 +720,36 @@ asset_config_after_if_else@15:
     err // ERR:totalInvalid
 
 asset_config_after_assert@17:
-    // smart_contracts/smart_asa/contract.py:310
+    // smart_contracts/smart_asa/contract.py:335
     // decimals=decimals.as_uint64(),
     uncover 5
     btoi
-    // smart_contracts/smart_asa/contract.py:174
-    // self.total = total
-    bytec 6 // "total"
-    uncover 6
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:175
-    // self.decimals = decimals
-    bytec 9 // "decimals"
+    // smart_contracts/smart_asa/contract.py:332-344
+    // # Configure Smart ASA
+    // self._configure_smart_asa(
+    //     total=total,
+    //     decimals=decimals.as_uint64(),
+    //     unit_name=unit_name,
+    //     name=name,
+    //     url=url,
+    //     metadata_hash=metadata_hash,
+    //     manager_addr=manager_addr.native,
+    //     reserve_addr=reserve_addr.native,
+    //     freeze_addr=freeze_addr.native,
+    //     clawback_addr=clawback_addr.native,
+    // )
+    uncover 5
     swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:176
-    // self.unit_name = unit_name
-    bytec 10 // "unit_name"
-    uncover 8
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:177
-    // self.name = name
-    bytec 11 // "name"
+    uncover 9
+    uncover 9
+    uncover 9
     uncover 7
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:178
-    // self.url = url
-    bytec 12 // "url"
-    uncover 6
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:179
-    // self.metadata_hash = metadata_hash
-    bytec 13 // "metadata_hash"
-    uncover 3
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:180
-    // self.manager_addr = manager_addr
-    bytec_2 // "manager_addr"
-    uncover 4
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:181
-    // self.reserve_addr = reserve_addr
-    bytec_0 // "reserve_addr"
-    uncover 3
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:182
-    // self.freeze_addr = freeze_addr
-    bytec_1 // "freeze_addr"
-    uncover 2
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:183
-    // self.clawback_addr = clawback_addr
-    bytec_3 // "clawback_addr"
-    swap
-    app_global_put
-    // smart_contracts/smart_asa/contract.py:257
+    uncover 9
+    uncover 9
+    uncover 9
+    uncover 9
+    callsub _configure_smart_asa
+    // smart_contracts/smart_asa/contract.py:282
     // @arc4.abimethod(resource_encoding="index")
     intc_1 // 1
     return
@@ -808,7 +757,8 @@ asset_config_after_assert@17:
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_transfer[routing]() -> void:
 asset_transfer:
-    // smart_contracts/smart_asa/contract.py:321
+    bytec_3 // ""
+    // smart_contracts/smart_asa/contract.py:346
     // @arc4.abimethod(resource_encoding="index")
     txna ApplicationArgs 1
     dup
@@ -846,17 +796,21 @@ asset_transfer:
     btoi
     txnas Accounts
     cover 2
-    // smart_contracts/smart_asa/contract.py:339-340
+    // smart_contracts/smart_asa/contract.py:364-365
     // # Preconditions
     // self._assert_common_preconditions(xfer_asset)
     swap
     callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:341
+    // smart_contracts/smart_asa/contract.py:366
     // if asset_sender == Global.current_application_address:
     global CurrentApplicationAddress
     ==
     bz asset_transfer_else_body@3
-    // smart_contracts/smart_asa/contract.py:111-112
+    // smart_contracts/smart_asa/contract.py:367
+    // kind = UInt64(enums.TRANSFER_ISSUE)
+    intc_0 // 0
+    bury 5
+    // smart_contracts/smart_asa/contract.py:112-113
     // # Issue permission restricted to Reserve.
     // logged_assert(Txn.sender == self.reserve_addr, err.UNAUTHORIZED_RESERVE)
     txn Sender
@@ -866,17 +820,17 @@ asset_transfer:
     assert // check self.reserve_addr exists
     ==
     bnz asset_transfer_after_assert@35
-    bytec 18 // "ERR:unauthorizedReserve"
+    bytec 19 // "ERR:unauthorizedReserve"
     log
     err // ERR:unauthorizedReserve
 
 asset_transfer_after_assert@35:
-    // smart_contracts/smart_asa/contract.py:115
+    // smart_contracts/smart_asa/contract.py:116
     // asset_receiver != Global.current_application_address, err.SELF_ISSUE
     dup
     global CurrentApplicationAddress
     !=
-    // smart_contracts/smart_asa/contract.py:113-116
+    // smart_contracts/smart_asa/contract.py:114-117
     // # Forbidden self-issue (to Creator) and over-issue (> total).
     // logged_assert(
     //     asset_receiver != Global.current_application_address, err.SELF_ISSUE
@@ -887,21 +841,21 @@ asset_transfer_after_assert@35:
     err // ERR:selfIssue
 
 asset_transfer_after_assert@37:
-    // smart_contracts/smart_asa/contract.py:118
+    // smart_contracts/smart_asa/contract.py:119
     // asset_amount + self._issued_supply(Asset(self.smart_asa_id)) <= self.total,
     intc_0 // 0
-    bytec 4 // "smart_asa_id"
+    bytec_1 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     callsub _issued_supply
     dig 3
     +
     intc_0 // 0
-    bytec 6 // "total"
+    bytec 10 // "total"
     app_global_get_ex
     assert // check self.total exists
     <=
-    // smart_contracts/smart_asa/contract.py:117-120
+    // smart_contracts/smart_asa/contract.py:118-121
     // logged_assert(
     //     asset_amount + self._issued_supply(Asset(self.smart_asa_id)) <= self.total,
     //     err.OVER_ISSUE,
@@ -912,27 +866,27 @@ asset_transfer_after_assert@37:
     err // ERR:overIssue
 
 asset_transfer_after_assert@39:
-    // smart_contracts/smart_asa/contract.py:121
+    // smart_contracts/smart_asa/contract.py:122
     // logged_assert(not self.global_frozen, err.GLOBAL_FROZEN)
     intc_0 // 0
-    bytec 5 // "global_frozen"
+    bytec 6 // "global_frozen"
     app_global_get_ex
     assert // check self.global_frozen exists
     bz asset_transfer_after_assert@41
-    bytec 15 // "ERR:globalFrozen"
+    bytec 17 // "ERR:globalFrozen"
     log
     err // ERR:globalFrozen
 
 asset_transfer_after_assert@41:
-    // smart_contracts/smart_asa/contract.py:122
+    // smart_contracts/smart_asa/contract.py:123
     // self._assert_reserve_not_frozen()
     callsub _assert_reserve_not_frozen
-    // smart_contracts/smart_asa/contract.py:123
+    // smart_contracts/smart_asa/contract.py:124
     // logged_assert(not self._is_frozen(asset_receiver), err.RECEIVER_FROZEN)
     dup
     callsub _is_frozen
     bz asset_transfer_after_if_else@10
-    bytec 19 // "ERR:receiverFrozen"
+    bytec 20 // "ERR:receiverFrozen"
     log
     err // ERR:receiverFrozen
 
@@ -945,13 +899,17 @@ asset_transfer_after_if_else@10:
     //     asset_receiver=asset_receiver,
     // ).submit()
     itxn_begin
-    dup
+    dupn 2
     itxn_field AssetReceiver
-    dig 1
-    itxn_field AssetSender
     dig 2
+    dup
+    itxn_field AssetSender
+    dig 4
+    dup
+    cover 2
     itxn_field AssetAmount
-    dig 3
+    dig 6
+    dup
     itxn_field XferAsset
     // smart_contracts/avm_library.py:86
     // itxn.AssetTransfer(
@@ -967,19 +925,82 @@ asset_transfer_after_if_else@10:
     //     asset_receiver=asset_receiver,
     // ).submit()
     itxn_submit
-    // smart_contracts/smart_asa/contract.py:321
+    // smart_contracts/smart_asa/contract.py:397
+    // round=Global.round,
+    global Round
+    // smart_contracts/smart_asa/contract.py:398
+    // timestamp=Global.latest_timestamp,
+    global LatestTimestamp
+    // smart_contracts/smart_asa/contract.py:399
+    // kind=arc4.UInt8(kind),
+    dig 10
+    itob
+    dup
+    bitlen
+    pushint 8
+    <=
+    assert // overflow
+    extract 7 1
+    // smart_contracts/smart_asa/contract.py:395-403
+    // typ.Arc20AssetTransferred(
+    //     asset_id=xfer_asset.id,
+    //     round=Global.round,
+    //     timestamp=Global.latest_timestamp,
+    //     kind=arc4.UInt8(kind),
+    //     asset_sender=asset_sender,
+    //     asset_receiver=asset_receiver,
+    //     asset_amount=asset_amount,
+    // )
+    uncover 3
+    itob
+    uncover 3
+    itob
+    concat
+    uncover 2
+    itob
+    concat
+    swap
+    concat
+    swap
+    concat
+    uncover 2
+    concat
+    swap
+    itob
+    concat
+    // smart_contracts/smart_asa/contract.py:394-404
+    // arc4.emit(
+    //     typ.Arc20AssetTransferred(
+    //         asset_id=xfer_asset.id,
+    //         round=Global.round,
+    //         timestamp=Global.latest_timestamp,
+    //         kind=arc4.UInt8(kind),
+    //         asset_sender=asset_sender,
+    //         asset_receiver=asset_receiver,
+    //         asset_amount=asset_amount,
+    //     )
+    // )
+    pushbytes 0xa27110de // method "Arc20AssetTransferred(uint64,uint64,uint64,uint8,address,address,uint64)"
+    swap
+    concat
+    log
+    // smart_contracts/smart_asa/contract.py:346
     // @arc4.abimethod(resource_encoding="index")
     intc_1 // 1
     return
 
 asset_transfer_else_body@3:
-    // smart_contracts/smart_asa/contract.py:345
+    // smart_contracts/smart_asa/contract.py:371
     // elif asset_receiver == Global.current_application_address:
     dup
     global CurrentApplicationAddress
     ==
     bz asset_transfer_else_body@5
-    // smart_contracts/smart_asa/contract.py:126-127
+    // smart_contracts/smart_asa/contract.py:372
+    // kind = UInt64(enums.TRANSFER_REDEEM)
+    intc_3 // 2
+    bury 5
+    // smart_contracts/smart_asa/contract.py:127-128
     // # Redeem permission restricted to Reserve.
     // logged_assert(Txn.sender == self.reserve_addr, err.UNAUTHORIZED_RESERVE)
     txn Sender
@@ -989,24 +1010,24 @@ asset_transfer_else_body@3:
     assert // check self.reserve_addr exists
     ==
     bnz asset_transfer_after_assert@27
-    bytec 18 // "ERR:unauthorizedReserve"
+    bytec 19 // "ERR:unauthorizedReserve"
     log
     err // ERR:unauthorizedReserve
 
 asset_transfer_after_assert@27:
-    // smart_contracts/smart_asa/contract.py:128
+    // smart_contracts/smart_asa/contract.py:129
     // logged_assert(not self.global_frozen, err.GLOBAL_FROZEN)
     intc_0 // 0
-    bytec 5 // "global_frozen"
+    bytec 6 // "global_frozen"
     app_global_get_ex
     assert // check self.global_frozen exists
     bz asset_transfer_after_assert@29
-    bytec 15 // "ERR:globalFrozen"
+    bytec 17 // "ERR:globalFrozen"
     log
     err // ERR:globalFrozen
 
 asset_transfer_after_assert@29:
-    // smart_contracts/smart_asa/contract.py:129-130
+    // smart_contracts/smart_asa/contract.py:130-131
     // # Forbidden clawback through redeeming (redeemed amount not from Reserve).
     // logged_assert(asset_sender == self.reserve_addr, err.CLAWBACK_REDEEM)
     intc_0 // 0
@@ -1021,22 +1042,33 @@ asset_transfer_after_assert@29:
     err // ERR:clawbackRedeem
 
 asset_transfer_after_assert@31:
-    // smart_contracts/smart_asa/contract.py:131
+    // smart_contracts/smart_asa/contract.py:132
     // self._assert_reserve_not_frozen()
     callsub _assert_reserve_not_frozen
     b asset_transfer_after_if_else@10
 
 asset_transfer_else_body@5:
-    // smart_contracts/smart_asa/contract.py:347
+    // smart_contracts/smart_asa/contract.py:374
     // elif Txn.sender == self.clawback_addr:
     txn Sender
     intc_0 // 0
-    bytec_3 // "clawback_addr"
+    bytec 5 // "clawback_addr"
     app_global_get_ex
     assert // check self.clawback_addr exists
     ==
-    bnz asset_transfer_after_if_else@10
-    // smart_contracts/smart_asa/contract.py:140
+    bz asset_transfer_else_body@7
+    // smart_contracts/smart_asa/contract.py:375
+    // kind = UInt64(enums.TRANSFER_CLAWBACK)  # The Clawback ignores freezes
+    pushint 3
+    bury 5
+    b asset_transfer_after_if_else@10
+
+asset_transfer_else_body@7:
+    // smart_contracts/smart_asa/contract.py:377
+    // kind = UInt64(enums.TRANSFER_REGULAR)
+    intc_1 // 1
+    bury 5
+    // smart_contracts/smart_asa/contract.py:141
     // logged_assert(Txn.sender == asset_sender, err.UNAUTHORIZED_CLAWBACK)
     txn Sender
     dig 2
@@ -1047,19 +1079,19 @@ asset_transfer_else_body@5:
     err // ERR:unauthorizedClawback
 
 asset_transfer_after_assert@15:
-    // smart_contracts/smart_asa/contract.py:141
+    // smart_contracts/smart_asa/contract.py:142
     // logged_assert(not self.global_frozen, err.GLOBAL_FROZEN)
     intc_0 // 0
-    bytec 5 // "global_frozen"
+    bytec 6 // "global_frozen"
     app_global_get_ex
     assert // check self.global_frozen exists
     bz asset_transfer_after_assert@17
-    bytec 15 // "ERR:globalFrozen"
+    bytec 17 // "ERR:globalFrozen"
     log
     err // ERR:globalFrozen
 
 asset_transfer_after_assert@17:
-    // smart_contracts/smart_asa/contract.py:142
+    // smart_contracts/smart_asa/contract.py:143
     // logged_assert(not self._is_frozen(asset_sender), err.SENDER_FROZEN)
     dig 1
     callsub _is_frozen
@@ -1069,19 +1101,19 @@ asset_transfer_after_assert@17:
     err // ERR:senderFrozen
 
 asset_transfer_after_assert@19:
-    // smart_contracts/smart_asa/contract.py:143
+    // smart_contracts/smart_asa/contract.py:144
     // logged_assert(not self._is_frozen(asset_receiver), err.RECEIVER_FROZEN)
     dup
     callsub _is_frozen
     bz asset_transfer_after_if_else@10
-    bytec 19 // "ERR:receiverFrozen"
+    bytec 20 // "ERR:receiverFrozen"
     log
     err // ERR:receiverFrozen
 
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_freeze[routing]() -> void:
 asset_freeze:
-    // smart_contracts/smart_asa/contract.py:367
+    // smart_contracts/smart_asa/contract.py:406
     // @arc4.abimethod(resource_encoding="index")
     txna ApplicationArgs 1
     dup
@@ -1091,6 +1123,7 @@ asset_freeze:
     assert // invalid number of bytes for arc4.uint8
     btoi
     txnas Assets
+    dup
     txna ApplicationArgs 2
     dup
     len
@@ -1100,31 +1133,70 @@ asset_freeze:
     intc_0 // 0
     getbit
     swap
-    // smart_contracts/smart_asa/contract.py:376-377
+    // smart_contracts/smart_asa/contract.py:415-416
     // # Preconditions
     // self._assert_common_preconditions(freeze_asset)
     callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:378
+    // smart_contracts/smart_asa/contract.py:417
     // logged_assert(Txn.sender == self.freeze_addr, err.UNAUTHORIZED_FREEZE)
     txn Sender
     intc_0 // 0
-    bytec_1 // "freeze_addr"
+    bytec_2 // "freeze_addr"
     app_global_get_ex
     assert // check self.freeze_addr exists
     ==
     bnz asset_freeze_after_assert@3
-    bytec 20 // "ERR:unauthorizedFreeze"
+    bytec 21 // "ERR:unauthorizedFreeze"
     log
     err // ERR:unauthorizedFreeze
 
 asset_freeze_after_assert@3:
-    // smart_contracts/smart_asa/contract.py:380-381
+    // smart_contracts/smart_asa/contract.py:419-420
     // # Effects
     // self.global_frozen = asset_frozen
-    bytec 5 // "global_frozen"
-    swap
+    bytec 6 // "global_frozen"
+    dig 1
     app_global_put
-    // smart_contracts/smart_asa/contract.py:367
+    // smart_contracts/smart_asa/contract.py:424
+    // round=Global.round,
+    global Round
+    // smart_contracts/smart_asa/contract.py:425
+    // timestamp=Global.latest_timestamp,
+    global LatestTimestamp
+    // smart_contracts/smart_asa/contract.py:422-427
+    // typ.Arc20AssetFrozen(
+    //     asset_id=freeze_asset.id,
+    //     round=Global.round,
+    //     timestamp=Global.latest_timestamp,
+    //     asset_frozen=asset_frozen,
+    // )
+    uncover 3
+    itob
+    uncover 2
+    itob
+    concat
+    swap
+    itob
+    concat
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 3
+    setbit
+    concat
+    // smart_contracts/smart_asa/contract.py:421-428
+    // arc4.emit(
+    //     typ.Arc20AssetFrozen(
+    //         asset_id=freeze_asset.id,
+    //         round=Global.round,
+    //         timestamp=Global.latest_timestamp,
+    //         asset_frozen=asset_frozen,
+    //     )
+    // )
+    pushbytes 0x9d3b8d4f // method "Arc20AssetFrozen(uint64,uint64,uint64,bool)"
+    swap
+    concat
+    log
+    // smart_contracts/smart_asa/contract.py:406
     // @arc4.abimethod(resource_encoding="index")
     intc_1 // 1
     return
@@ -1133,9 +1205,9 @@ asset_freeze_after_assert@3:
 // smart_contracts.smart_asa.contract.SmartAsa.account_freeze[routing]() -> void:
 account_freeze:
     intc_0 // 0
-    pushbytes ""
+    bytec_3 // ""
     dupn 2
-    // smart_contracts/smart_asa/contract.py:383
+    // smart_contracts/smart_asa/contract.py:430
     // @arc4.abimethod(resource_encoding="index")
     txna ApplicationArgs 1
     dup
@@ -1145,6 +1217,7 @@ account_freeze:
     assert // invalid number of bytes for arc4.uint8
     btoi
     txnas Assets
+    dup
     txna ApplicationArgs 2
     dup
     len
@@ -1162,136 +1235,180 @@ account_freeze:
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
     getbit
-    swap
-    // smart_contracts/smart_asa/contract.py:395-396
+    cover 2
+    // smart_contracts/smart_asa/contract.py:442-443
     // # Preconditions
     // self._assert_common_preconditions(freeze_asset)
     callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:397
+    // smart_contracts/smart_asa/contract.py:444
     // logged_assert(Txn.sender == self.freeze_addr, err.UNAUTHORIZED_FREEZE)
     txn Sender
     intc_0 // 0
-    bytec_1 // "freeze_addr"
+    bytec_2 // "freeze_addr"
     app_global_get_ex
     assert // check self.freeze_addr exists
     ==
     bnz account_freeze_after_assert@3
-    bytec 20 // "ERR:unauthorizedFreeze"
+    bytec 21 // "ERR:unauthorizedFreeze"
     log
     err // ERR:unauthorizedFreeze
 
 account_freeze_after_assert@3:
-    // smart_contracts/smart_asa/contract.py:399-402
+    // smart_contracts/smart_asa/contract.py:446-449
     // # Effects
     // # Only the exceptions to the default freeze state have a box, deposited by
     // # anyone on creation and refunded to Freeze on deletion
     // app = Global.current_application_address
     global CurrentApplicationAddress
     dup
-    bury 7
-    // smart_contracts/smart_asa/contract.py:403
+    bury 8
+    // smart_contracts/smart_asa/contract.py:450
     // min_balance = app.min_balance
     acct_params_get AcctMinBalance
     swap
-    bury 4
+    bury 5
     assert // account funded
-    // smart_contracts/smart_asa/contract.py:404
+    // smart_contracts/smart_asa/contract.py:451
     // if asset_frozen == self.default_frozen:
     intc_0 // 0
     bytec 7 // "default_frozen"
     app_global_get_ex
     assert // check self.default_frozen exists
+    dig 2
     ==
     bz account_freeze_else_body@5
-    // smart_contracts/smart_asa/contract.py:405-406
+    // smart_contracts/smart_asa/contract.py:452-453
     // # box_del doesn't fail: an account without a box gets a 0 refund
     // del self.freeze_exceptions[freeze_account]
-    bytec 16 // 0x66
-    swap
+    bytec 18 // 0x66
+    dig 1
     concat
     box_del
     pop
-    // smart_contracts/smart_asa/contract.py:407
+    // smart_contracts/smart_asa/contract.py:454
     // inner_payment(receiver=Txn.sender, amount=min_balance - app.min_balance)
     txn Sender
-    dig 4
+    dig 7
     acct_params_get AcctMinBalance
     assert // account funded
-    dig 2
+    dig 5
     swap
     -
     callsub inner_payment
 
 account_freeze_after_if_else@8:
-    // smart_contracts/smart_asa/contract.py:383
+    // smart_contracts/smart_asa/contract.py:462
+    // round=Global.round,
+    global Round
+    // smart_contracts/smart_asa/contract.py:463
+    // timestamp=Global.latest_timestamp,
+    global LatestTimestamp
+    // smart_contracts/smart_asa/contract.py:460-466
+    // typ.Arc20AccountFrozen(
+    //     asset_id=freeze_asset.id,
+    //     round=Global.round,
+    //     timestamp=Global.latest_timestamp,
+    //     freeze_account=freeze_account,
+    //     asset_frozen=asset_frozen,
+    // )
+    uncover 4
+    itob
+    uncover 2
+    itob
+    concat
+    swap
+    itob
+    concat
+    swap
+    concat
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 3
+    setbit
+    concat
+    // smart_contracts/smart_asa/contract.py:459-467
+    // arc4.emit(
+    //     typ.Arc20AccountFrozen(
+    //         asset_id=freeze_asset.id,
+    //         round=Global.round,
+    //         timestamp=Global.latest_timestamp,
+    //         freeze_account=freeze_account,
+    //         asset_frozen=asset_frozen,
+    //     )
+    // )
+    pushbytes 0xb3d93ae0 // method "Arc20AccountFrozen(uint64,uint64,uint64,address,bool)"
+    swap
+    concat
+    log
+    // smart_contracts/smart_asa/contract.py:430
     // @arc4.abimethod(resource_encoding="index")
     intc_1 // 1
     return
 
 account_freeze_else_body@5:
-    // smart_contracts/smart_asa/contract.py:409
+    // smart_contracts/smart_asa/contract.py:456
     // created = self.freeze_exceptions.box(key=freeze_account).create(size=0)
-    bytec 16 // 0x66
-    swap
+    bytec 18 // 0x66
+    dig 1
     concat
     intc_0 // 0
     box_create
-    // smart_contracts/smart_asa/contract.py:410
+    // smart_contracts/smart_asa/contract.py:457
     // if created:
     bz account_freeze_after_if_else@8
-    // smart_contracts/smart_asa/contract.py:411
+    // smart_contracts/smart_asa/contract.py:458
     // self._assert_box_deposit(box_mbr=app.min_balance - min_balance)
-    dig 3
+    dig 6
     acct_params_get AcctMinBalance
     assert // account funded
-    dig 1
+    dig 4
     -
-    bury 3
-    // smart_contracts/smart_asa/contract.py:98-99
+    bury 6
+    // smart_contracts/smart_asa/contract.py:99-100
     // # A payment of at least the box MBR to the App just before this call, by anyone
     // logged_assert(Txn.group_index > 0, err.BOX_MBR_UNFUNDED)
     txn GroupIndex
     bnz account_freeze_after_assert@11
-    bytec 21 // "ERR:boxMbrUnfunded"
+    bytec 22 // "ERR:boxMbrUnfunded"
     log
     err // ERR:boxMbrUnfunded
 
 account_freeze_after_assert@11:
-    // smart_contracts/smart_asa/contract.py:100
+    // smart_contracts/smart_asa/contract.py:101
     // deposit = gtxn.Transaction(Txn.group_index - 1)
     txn GroupIndex
     intc_1 // 1
     -
     dup
-    bury 3
-    // smart_contracts/smart_asa/contract.py:102
+    bury 6
+    // smart_contracts/smart_asa/contract.py:103
     // deposit.type == TransactionType.Payment
     gtxns TypeEnum
     intc_1 // pay
     ==
-    // smart_contracts/smart_asa/contract.py:102-104
-    // deposit.type == TransactionType.Payment
-    // and deposit.receiver == Global.current_application_address
-    // and deposit.amount >= box_mbr,
-    bz account_freeze_bool_false@15
-    // smart_contracts/smart_asa/contract.py:103
-    // and deposit.receiver == Global.current_application_address
-    dig 1
-    gtxns Receiver
-    global CurrentApplicationAddress
-    ==
-    // smart_contracts/smart_asa/contract.py:102-104
+    // smart_contracts/smart_asa/contract.py:103-105
     // deposit.type == TransactionType.Payment
     // and deposit.receiver == Global.current_application_address
     // and deposit.amount >= box_mbr,
     bz account_freeze_bool_false@15
     // smart_contracts/smart_asa/contract.py:104
+    // and deposit.receiver == Global.current_application_address
+    dig 4
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    // smart_contracts/smart_asa/contract.py:103-105
+    // deposit.type == TransactionType.Payment
+    // and deposit.receiver == Global.current_application_address
     // and deposit.amount >= box_mbr,
-    dig 1
+    bz account_freeze_bool_false@15
+    // smart_contracts/smart_asa/contract.py:105
+    // and deposit.amount >= box_mbr,
+    dig 4
     gtxns Amount
-    dig 3
+    dig 6
     >=
-    // smart_contracts/smart_asa/contract.py:102-104
+    // smart_contracts/smart_asa/contract.py:103-105
     // deposit.type == TransactionType.Payment
     // and deposit.receiver == Global.current_application_address
     // and deposit.amount >= box_mbr,
@@ -1299,7 +1416,7 @@ account_freeze_after_assert@11:
     intc_1 // 1
 
 account_freeze_bool_merge@16:
-    // smart_contracts/smart_asa/contract.py:101-106
+    // smart_contracts/smart_asa/contract.py:102-107
     // logged_assert(
     //     deposit.type == TransactionType.Payment
     //     and deposit.receiver == Global.current_application_address
@@ -1307,7 +1424,7 @@ account_freeze_bool_merge@16:
     //     err.BOX_MBR_UNFUNDED,
     // )
     bnz account_freeze_after_if_else@8
-    bytec 21 // "ERR:boxMbrUnfunded"
+    bytec 22 // "ERR:boxMbrUnfunded"
     log
     err // ERR:boxMbrUnfunded
 
@@ -1318,7 +1435,7 @@ account_freeze_bool_false@15:
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_destroy[routing]() -> void:
 asset_destroy:
-    // smart_contracts/smart_asa/contract.py:413
+    // smart_contracts/smart_asa/contract.py:469
     // @arc4.abimethod(allow_actions=["DeleteApplication"], resource_encoding="index")
     txna ApplicationArgs 1
     dup
@@ -1329,25 +1446,25 @@ asset_destroy:
     btoi
     txnas Assets
     dup
-    // smart_contracts/smart_asa/contract.py:421-422
+    // smart_contracts/smart_asa/contract.py:477-478
     // # Preconditions
     // self._assert_common_preconditions(destroy_asset)
     callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:423
+    // smart_contracts/smart_asa/contract.py:479
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec 4 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
     bnz asset_destroy_after_assert@3
-    bytec 14 // "ERR:unauthorizedManager"
+    bytec 16 // "ERR:unauthorizedManager"
     log
     err // ERR:unauthorizedManager
 
 asset_destroy_after_assert@3:
-    // smart_contracts/smart_asa/contract.py:424
+    // smart_contracts/smart_asa/contract.py:480
     // logged_assert(self._issued_supply(destroy_asset) == 0, err.UNITS_ISSUED)
     dup
     callsub _issued_supply
@@ -1357,12 +1474,12 @@ asset_destroy_after_assert@3:
     err // ERR:unitsIssued
 
 asset_destroy_after_assert@5:
-    // smart_contracts/smart_asa/contract.py:427
+    // smart_contracts/smart_asa/contract.py:483
     // Global.current_application_address.total_boxes == 0, err.FREEZE_BOXES_LEFT
     global CurrentApplicationAddress
     acct_params_get AcctTotalBoxes
     assert // account funded
-    // smart_contracts/smart_asa/contract.py:425-428
+    // smart_contracts/smart_asa/contract.py:481-484
     // # Deleting the App with boxes left would orphan them, locking their MBR
     // logged_assert(
     //     Global.current_application_address.total_boxes == 0, err.FREEZE_BOXES_LEFT
@@ -1373,6 +1490,39 @@ asset_destroy_after_assert@5:
     err // ERR:freezeBoxesLeft
 
 asset_destroy_after_assert@7:
+    // smart_contracts/smart_asa/contract.py:490
+    // round=Global.round,
+    global Round
+    // smart_contracts/smart_asa/contract.py:491
+    // timestamp=Global.latest_timestamp,
+    global LatestTimestamp
+    // smart_contracts/smart_asa/contract.py:488-492
+    // typ.Arc20AssetDestroyed(
+    //     asset_id=destroy_asset.id,
+    //     round=Global.round,
+    //     timestamp=Global.latest_timestamp,
+    // )
+    dig 2
+    itob
+    uncover 2
+    itob
+    concat
+    swap
+    itob
+    concat
+    // smart_contracts/smart_asa/contract.py:486-493
+    // # Effects
+    // arc4.emit(
+    //     typ.Arc20AssetDestroyed(
+    //         asset_id=destroy_asset.id,
+    //         round=Global.round,
+    //         timestamp=Global.latest_timestamp,
+    //     )
+    // )
+    pushbytes 0x9577f661 // method "Arc20AssetDestroyed(uint64,uint64,uint64)"
+    swap
+    concat
+    log
     // smart_contracts/avm_library.py:96-98
     // itxn.AssetConfig(
     //     config_asset=destroy_asset,
@@ -1390,7 +1540,7 @@ asset_destroy_after_assert@7:
     //     config_asset=destroy_asset,
     // ).submit()
     itxn_submit
-    // smart_contracts/smart_asa/contract.py:432-433
+    // smart_contracts/smart_asa/contract.py:495-496
     // # The App is deleted with this call: close its account to the Manager
     // inner_close_account(close_remainder_to=Txn.sender)
     txn Sender
@@ -1421,7 +1571,7 @@ asset_destroy_after_assert@7:
     //     close_remainder_to=close_remainder_to,
     // ).submit()
     itxn_submit
-    // smart_contracts/smart_asa/contract.py:413
+    // smart_contracts/smart_asa/contract.py:469
     // @arc4.abimethod(allow_actions=["DeleteApplication"], resource_encoding="index")
     intc_1 // 1
     return
@@ -1429,26 +1579,26 @@ asset_destroy_after_assert@7:
 
 // smart_contracts.smart_asa.contract.SmartAsa.withdraw_excess_algo[routing]() -> void:
 withdraw_excess_algo:
-    // smart_contracts/smart_asa/contract.py:440-441
+    // smart_contracts/smart_asa/contract.py:503-504
     // # Preconditions
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec 4 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
     bnz withdraw_excess_algo_after_assert@3
-    bytec 14 // "ERR:unauthorizedManager"
+    bytec 16 // "ERR:unauthorizedManager"
     log
     err // ERR:unauthorizedManager
 
 withdraw_excess_algo_after_assert@3:
-    // smart_contracts/smart_asa/contract.py:443-444
+    // smart_contracts/smart_asa/contract.py:506-507
     // # Effects
     // app = Global.current_application_address
     global CurrentApplicationAddress
-    // smart_contracts/smart_asa/contract.py:445
+    // smart_contracts/smart_asa/contract.py:508
     // inner_payment(receiver=Txn.sender, amount=app.balance - app.min_balance)
     txn Sender
     dig 1
@@ -1459,7 +1609,7 @@ withdraw_excess_algo_after_assert@3:
     assert // account funded
     -
     callsub inner_payment
-    // smart_contracts/smart_asa/contract.py:435
+    // smart_contracts/smart_asa/contract.py:498
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -1467,7 +1617,7 @@ withdraw_excess_algo_after_assert@3:
 
 // smart_contracts.smart_asa.contract.SmartAsa.get_asset_config[routing]() -> void:
 get_asset_config:
-    // smart_contracts/smart_asa/contract.py:447
+    // smart_contracts/smart_asa/contract.py:510
     // @arc4.abimethod(readonly=True, resource_encoding="index")
     txna ApplicationArgs 1
     dup
@@ -1477,20 +1627,383 @@ get_asset_config:
     assert // invalid number of bytes for arc4.uint8
     btoi
     txnas Assets
-    // smart_contracts/smart_asa/contract.py:458-459
+    // smart_contracts/smart_asa/contract.py:521-522
     // # Preconditions
     // self._assert_common_preconditions(asset)
     callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:463
+    // smart_contracts/smart_asa/contract.py:524-525
+    // # Effects
+    // return self._asset_config()
+    callsub _asset_config
+    // smart_contracts/smart_asa/contract.py:510
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    bytec 8 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.smart_asa.contract.SmartAsa.get_asset_is_frozen[routing]() -> void:
+get_asset_is_frozen:
+    // smart_contracts/smart_asa/contract.py:527
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.uint8
+    btoi
+    txnas Assets
+    // smart_contracts/smart_asa/contract.py:538-539
+    // # Preconditions
+    // self._assert_common_preconditions(freeze_asset)
+    callsub _assert_common_preconditions
+    // smart_contracts/smart_asa/contract.py:541-542
+    // # Effects
+    // return self.global_frozen
+    intc_0 // 0
+    bytec 6 // "global_frozen"
+    app_global_get_ex
+    assert // check self.global_frozen exists
+    // smart_contracts/smart_asa/contract.py:527
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec 8 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.smart_asa.contract.SmartAsa.get_account_is_frozen[routing]() -> void:
+get_account_is_frozen:
+    // smart_contracts/smart_asa/contract.py:544
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.uint8
+    btoi
+    txnas Assets
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.uint8
+    btoi
+    txnas Accounts
+    // smart_contracts/smart_asa/contract.py:558-559
+    // # Preconditions
+    // self._assert_common_preconditions(freeze_asset)
+    swap
+    callsub _assert_common_preconditions
+    // smart_contracts/smart_asa/contract.py:561-562
+    // # Effects
+    // return self._is_frozen(freeze_account)
+    callsub _is_frozen
+    // smart_contracts/smart_asa/contract.py:544
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    bytec 9 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec 8 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.smart_asa.contract.SmartAsa.get_circulating_supply[routing]() -> void:
+get_circulating_supply:
+    // smart_contracts/smart_asa/contract.py:564
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.uint8
+    btoi
+    txnas Assets
+    // smart_contracts/smart_asa/contract.py:575-576
+    // # Preconditions
+    // self._assert_common_preconditions(asset)
+    dup
+    callsub _assert_common_preconditions
+    // smart_contracts/smart_asa/contract.py:88
+    // return self._issued_supply(ctrl_asset)
+    callsub _issued_supply
+    // smart_contracts/smart_asa/contract.py:564
+    // @arc4.abimethod(readonly=True, resource_encoding="index")
+    itob
+    bytec 8 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._issued_supply(ctrl_asset: uint64) -> uint64:
+_issued_supply:
+    // smart_contracts/smart_asa/contract.py:79
+    // def _issued_supply(self, ctrl_asset: Asset) -> UInt64:
+    proto 1 1
+    // smart_contracts/smart_asa/contract.py:80-81
+    // # The App holds the units not issued yet: the total caps the issued ones
+    // return cfg.TOTAL - ctrl_asset.balance(Global.current_application_address)
+    global CurrentApplicationAddress
+    frame_dig -1
+    asset_holding_get AssetBalance
+    assert // account opted into asset
+    intc 4 // 18446744073709551615
+    swap
+    -
+    retsub
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions(asset: uint64) -> void:
+_assert_common_preconditions:
+    // smart_contracts/smart_asa/contract.py:90
+    // def _assert_common_preconditions(self, asset: Asset) -> None:
+    proto 1 0
+    // smart_contracts/smart_asa/contract.py:91
+    // logged_assert(self.smart_asa_id != 0, err.MISSING_CTRL_ASA)
+    intc_0 // 0
+    bytec_1 // "smart_asa_id"
+    app_global_get_ex
+    assert // check self.smart_asa_id exists
+    bnz _assert_common_preconditions_after_assert@2
+    pushbytes "ERR:ctrlAsaNotExist"
+    log
+    err // ERR:ctrlAsaNotExist
+
+_assert_common_preconditions_after_assert@2:
+    // smart_contracts/smart_asa/contract.py:92
+    // logged_assert(self.smart_asa_id == asset.id, err.INVALID_CTRL_ASA)
+    intc_0 // 0
+    bytec_1 // "smart_asa_id"
+    app_global_get_ex
+    assert // check self.smart_asa_id exists
+    frame_dig -1
+    ==
+    bnz _assert_common_preconditions_after_assert@4
+    pushbytes "ERR:ctrlAsaInvalid"
+    log
+    err // ERR:ctrlAsaInvalid
+
+_assert_common_preconditions_after_assert@4:
+    retsub
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._is_frozen(account: bytes) -> uint64:
+_is_frozen:
+    // smart_contracts/smart_asa/contract.py:94
+    // def _is_frozen(self, account: Account) -> bool:
+    proto 1 1
+    // smart_contracts/smart_asa/contract.py:95-96
+    // # A box flips the default freeze state of its account
+    // return self.default_frozen != (account in self.freeze_exceptions)
+    intc_0 // 0
+    bytec 7 // "default_frozen"
+    app_global_get_ex
+    assert // check self.default_frozen exists
+    bytec 18 // 0x66
+    frame_dig -1
+    concat
+    box_len
+    bury 1
+    !=
+    retsub
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._assert_reserve_not_frozen() -> void:
+_assert_reserve_not_frozen:
+    // smart_contracts/smart_asa/contract.py:135-136
+    // # The Reserve obeys account freezes, even if it is also the Clawback
+    // logged_assert(not self._is_frozen(self.reserve_addr), err.RESERVE_FROZEN)
+    intc_0 // 0
+    bytec_0 // "reserve_addr"
+    app_global_get_ex
+    assert // check self.reserve_addr exists
+    callsub _is_frozen
+    bz _assert_reserve_not_frozen_after_assert@2
+    pushbytes "ERR:reserveFrozen"
+    log
+    err // ERR:reserveFrozen
+
+_assert_reserve_not_frozen_after_assert@2:
+    retsub
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._assert_valid_metadata_hash(metadata_hash: bytes) -> void:
+_assert_valid_metadata_hash:
+    // smart_contracts/smart_asa/contract.py:154
+    // def _assert_valid_metadata_hash(self, metadata_hash: Bytes) -> None:
+    proto 1 0
+    // smart_contracts/smart_asa/contract.py:157
+    // metadata_hash.length == cfg.METADATA_HASH_LENGTH,
+    frame_dig -1
+    len
+    intc_2 // 32
+    ==
+    // smart_contracts/smart_asa/contract.py:155-159
+    // # Non-normative: stricter than ARC-20, which allows any `byte[]` length
+    // logged_assert(
+    //     metadata_hash.length == cfg.METADATA_HASH_LENGTH,
+    //     err.INVALID_METADATA_HASH_LENGTH,
+    // )
+    bnz _assert_valid_metadata_hash_after_assert@2
+    pushbytes "ERR:metadataHashInvalid"
+    log
+    err // ERR:metadataHashInvalid
+
+_assert_valid_metadata_hash_after_assert@2:
+    retsub
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._configure_smart_asa(total: uint64, decimals: uint64, unit_name: bytes, name: bytes, url: bytes, metadata_hash: bytes, manager_addr: bytes, reserve_addr: bytes, freeze_addr: bytes, clawback_addr: bytes) -> void:
+_configure_smart_asa:
+    // smart_contracts/smart_asa/contract.py:161-174
+    // def _configure_smart_asa(
+    //     self,
+    //     *,
+    //     total: UInt64,
+    //     decimals: UInt64,
+    //     unit_name: String,
+    //     name: String,
+    //     url: String,
+    //     metadata_hash: Bytes,
+    //     manager_addr: Account,
+    //     reserve_addr: Account,
+    //     freeze_addr: Account,
+    //     clawback_addr: Account,
+    // ) -> None:
+    proto 10 0
+    // smart_contracts/smart_asa/contract.py:175
+    // self.total = total
+    bytec 10 // "total"
+    frame_dig -10
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:176
+    // self.decimals = decimals
+    bytec 11 // "decimals"
+    frame_dig -9
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:177
+    // self.unit_name = unit_name
+    bytec 12 // "unit_name"
+    frame_dig -8
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:178
+    // self.name = name
+    bytec 13 // "name"
+    frame_dig -7
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:179
+    // self.url = url
+    bytec 14 // "url"
+    frame_dig -6
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:180
+    // self.metadata_hash = metadata_hash
+    bytec 15 // "metadata_hash"
+    frame_dig -5
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:181
+    // self.manager_addr = manager_addr
+    bytec 4 // "manager_addr"
+    frame_dig -4
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:182
+    // self.reserve_addr = reserve_addr
+    bytec_0 // "reserve_addr"
+    frame_dig -3
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:183
+    // self.freeze_addr = freeze_addr
+    bytec_2 // "freeze_addr"
+    frame_dig -2
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:184
+    // self.clawback_addr = clawback_addr
+    bytec 5 // "clawback_addr"
+    frame_dig -1
+    app_global_put
+    // smart_contracts/smart_asa/contract.py:188
+    // asset_id=self.smart_asa_id,
+    intc_0 // 0
+    bytec_1 // "smart_asa_id"
+    app_global_get_ex
+    assert // check self.smart_asa_id exists
+    // smart_contracts/smart_asa/contract.py:189
+    // round=Global.round,
+    global Round
+    // smart_contracts/smart_asa/contract.py:190
+    // timestamp=Global.latest_timestamp,
+    global LatestTimestamp
+    // smart_contracts/smart_asa/contract.py:191
+    // config=self._asset_config(),
+    callsub _asset_config
+    // smart_contracts/smart_asa/contract.py:187-192
+    // typ.Arc20AssetConfigured(
+    //     asset_id=self.smart_asa_id,
+    //     round=Global.round,
+    //     timestamp=Global.latest_timestamp,
+    //     config=self._asset_config(),
+    // )
+    uncover 3
+    itob
+    uncover 3
+    itob
+    concat
+    uncover 2
+    itob
+    concat
+    pushbytes 0x001a
+    concat
+    swap
+    concat
+    // smart_contracts/smart_asa/contract.py:186-193
+    // arc4.emit(
+    //     typ.Arc20AssetConfigured(
+    //         asset_id=self.smart_asa_id,
+    //         round=Global.round,
+    //         timestamp=Global.latest_timestamp,
+    //         config=self._asset_config(),
+    //     )
+    // )
+    pushbytes 0xd2976be4 // method "Arc20AssetConfigured(uint64,uint64,uint64,(uint64,uint32,bool,string,string,string,byte[],address,address,address,address))"
+    swap
+    concat
+    log
+    retsub
+
+
+// smart_contracts.smart_asa.contract.SmartAsa._asset_config() -> bytes:
+_asset_config:
+    // smart_contracts/smart_asa/contract.py:197
     // total=self.total,
     intc_0 // 0
-    bytec 6 // "total"
+    bytec 10 // "total"
     app_global_get_ex
     assert // check self.total exists
-    // smart_contracts/smart_asa/contract.py:464
+    // smart_contracts/smart_asa/contract.py:198
     // decimals=arc4.UInt32(self.decimals),
     intc_0 // 0
-    bytec 9 // "decimals"
+    bytec 11 // "decimals"
     app_global_get_ex
     assert // check self.decimals exists
     itob
@@ -1500,63 +2013,62 @@ get_asset_config:
     <=
     assert // overflow
     extract 4 4
-    // smart_contracts/smart_asa/contract.py:465
+    // smart_contracts/smart_asa/contract.py:199
     // default_frozen=self.default_frozen,
     intc_0 // 0
     bytec 7 // "default_frozen"
     app_global_get_ex
     assert // check self.default_frozen exists
-    // smart_contracts/smart_asa/contract.py:466
+    // smart_contracts/smart_asa/contract.py:200
     // unit_name=self.unit_name,
     intc_0 // 0
-    bytec 10 // "unit_name"
+    bytec 12 // "unit_name"
     app_global_get_ex
     assert // check self.unit_name exists
-    // smart_contracts/smart_asa/contract.py:467
+    // smart_contracts/smart_asa/contract.py:201
     // name=self.name,
     intc_0 // 0
-    bytec 11 // "name"
+    bytec 13 // "name"
     app_global_get_ex
     assert // check self.name exists
-    // smart_contracts/smart_asa/contract.py:468
+    // smart_contracts/smart_asa/contract.py:202
     // url=self.url,
     intc_0 // 0
-    bytec 12 // "url"
+    bytec 14 // "url"
     app_global_get_ex
     assert // check self.url exists
-    // smart_contracts/smart_asa/contract.py:469
+    // smart_contracts/smart_asa/contract.py:203
     // metadata_hash=self.metadata_hash,
     intc_0 // 0
-    bytec 13 // "metadata_hash"
+    bytec 15 // "metadata_hash"
     app_global_get_ex
     assert // check self.metadata_hash exists
-    // smart_contracts/smart_asa/contract.py:470
+    // smart_contracts/smart_asa/contract.py:204
     // manager_addr=self.manager_addr,
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec 4 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
-    // smart_contracts/smart_asa/contract.py:471
+    // smart_contracts/smart_asa/contract.py:205
     // reserve_addr=self.reserve_addr,
     intc_0 // 0
     bytec_0 // "reserve_addr"
     app_global_get_ex
     assert // check self.reserve_addr exists
-    // smart_contracts/smart_asa/contract.py:472
+    // smart_contracts/smart_asa/contract.py:206
     // freeze_addr=self.freeze_addr,
     intc_0 // 0
-    bytec_1 // "freeze_addr"
+    bytec_2 // "freeze_addr"
     app_global_get_ex
     assert // check self.freeze_addr exists
-    // smart_contracts/smart_asa/contract.py:473
+    // smart_contracts/smart_asa/contract.py:207
     // clawback_addr=self.clawback_addr,
     intc_0 // 0
-    bytec_3 // "clawback_addr"
+    bytec 5 // "clawback_addr"
     app_global_get_ex
     assert // check self.clawback_addr exists
-    // smart_contracts/smart_asa/contract.py:461-474
-    // # Effects
-    // return AssetConfig(
+    // smart_contracts/smart_asa/contract.py:196-208
+    // return typ.AssetConfig(
     //     total=self.total,
     //     decimals=arc4.UInt32(self.decimals),
     //     default_frozen=self.default_frozen,
@@ -1573,7 +2085,7 @@ get_asset_config:
     itob
     uncover 10
     concat
-    bytec 17 // 0x00
+    bytec 9 // 0x00
     intc_0 // 0
     uncover 11
     setbit
@@ -1651,240 +2163,4 @@ get_asset_config:
     concat
     swap
     concat
-    // smart_contracts/smart_asa/contract.py:447
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    bytec 8 // 0x151f7c75
-    swap
-    concat
-    log
-    intc_1 // 1
-    return
-
-
-// smart_contracts.smart_asa.contract.SmartAsa.get_asset_is_frozen[routing]() -> void:
-get_asset_is_frozen:
-    // smart_contracts/smart_asa/contract.py:476
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.uint8
-    btoi
-    txnas Assets
-    // smart_contracts/smart_asa/contract.py:487-488
-    // # Preconditions
-    // self._assert_common_preconditions(freeze_asset)
-    callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:490-491
-    // # Effects
-    // return self.global_frozen
-    intc_0 // 0
-    bytec 5 // "global_frozen"
-    app_global_get_ex
-    assert // check self.global_frozen exists
-    // smart_contracts/smart_asa/contract.py:476
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    bytec 17 // 0x00
-    intc_0 // 0
-    uncover 2
-    setbit
-    bytec 8 // 0x151f7c75
-    swap
-    concat
-    log
-    intc_1 // 1
-    return
-
-
-// smart_contracts.smart_asa.contract.SmartAsa.get_account_is_frozen[routing]() -> void:
-get_account_is_frozen:
-    // smart_contracts/smart_asa/contract.py:493
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.uint8
-    btoi
-    txnas Assets
-    txna ApplicationArgs 2
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.uint8
-    btoi
-    txnas Accounts
-    // smart_contracts/smart_asa/contract.py:507-508
-    // # Preconditions
-    // self._assert_common_preconditions(freeze_asset)
-    swap
-    callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:510-511
-    // # Effects
-    // return self._is_frozen(freeze_account)
-    callsub _is_frozen
-    // smart_contracts/smart_asa/contract.py:493
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    bytec 17 // 0x00
-    intc_0 // 0
-    uncover 2
-    setbit
-    bytec 8 // 0x151f7c75
-    swap
-    concat
-    log
-    intc_1 // 1
-    return
-
-
-// smart_contracts.smart_asa.contract.SmartAsa.get_circulating_supply[routing]() -> void:
-get_circulating_supply:
-    // smart_contracts/smart_asa/contract.py:513
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.uint8
-    btoi
-    txnas Assets
-    // smart_contracts/smart_asa/contract.py:524-525
-    // # Preconditions
-    // self._assert_common_preconditions(asset)
-    dup
-    callsub _assert_common_preconditions
-    // smart_contracts/smart_asa/contract.py:87
-    // return self._issued_supply(ctrl_asset)
-    callsub _issued_supply
-    // smart_contracts/smart_asa/contract.py:513
-    // @arc4.abimethod(readonly=True, resource_encoding="index")
-    itob
-    bytec 8 // 0x151f7c75
-    swap
-    concat
-    log
-    intc_1 // 1
-    return
-
-
-// smart_contracts.smart_asa.contract.SmartAsa._issued_supply(ctrl_asset: uint64) -> uint64:
-_issued_supply:
-    // smart_contracts/smart_asa/contract.py:78
-    // def _issued_supply(self, ctrl_asset: Asset) -> UInt64:
-    proto 1 1
-    // smart_contracts/smart_asa/contract.py:79-80
-    // # The App holds the units not issued yet: the total caps the issued ones
-    // return cfg.TOTAL - ctrl_asset.balance(Global.current_application_address)
-    global CurrentApplicationAddress
-    frame_dig -1
-    asset_holding_get AssetBalance
-    assert // account opted into asset
-    intc 4 // 18446744073709551615
-    swap
-    -
-    retsub
-
-
-// smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions(asset: uint64) -> void:
-_assert_common_preconditions:
-    // smart_contracts/smart_asa/contract.py:89
-    // def _assert_common_preconditions(self, asset: Asset) -> None:
-    proto 1 0
-    // smart_contracts/smart_asa/contract.py:90
-    // logged_assert(self.smart_asa_id != 0, err.MISSING_CTRL_ASA)
-    intc_0 // 0
-    bytec 4 // "smart_asa_id"
-    app_global_get_ex
-    assert // check self.smart_asa_id exists
-    bnz _assert_common_preconditions_after_assert@2
-    pushbytes "ERR:ctrlAsaNotExist"
-    log
-    err // ERR:ctrlAsaNotExist
-
-_assert_common_preconditions_after_assert@2:
-    // smart_contracts/smart_asa/contract.py:91
-    // logged_assert(self.smart_asa_id == asset.id, err.INVALID_CTRL_ASA)
-    intc_0 // 0
-    bytec 4 // "smart_asa_id"
-    app_global_get_ex
-    assert // check self.smart_asa_id exists
-    frame_dig -1
-    ==
-    bnz _assert_common_preconditions_after_assert@4
-    pushbytes "ERR:ctrlAsaInvalid"
-    log
-    err // ERR:ctrlAsaInvalid
-
-_assert_common_preconditions_after_assert@4:
-    retsub
-
-
-// smart_contracts.smart_asa.contract.SmartAsa._is_frozen(account: bytes) -> uint64:
-_is_frozen:
-    // smart_contracts/smart_asa/contract.py:93
-    // def _is_frozen(self, account: Account) -> bool:
-    proto 1 1
-    // smart_contracts/smart_asa/contract.py:94-95
-    // # A box flips the default freeze state of its account
-    // return self.default_frozen != (account in self.freeze_exceptions)
-    intc_0 // 0
-    bytec 7 // "default_frozen"
-    app_global_get_ex
-    assert // check self.default_frozen exists
-    bytec 16 // 0x66
-    frame_dig -1
-    concat
-    box_len
-    bury 1
-    !=
-    retsub
-
-
-// smart_contracts.smart_asa.contract.SmartAsa._assert_reserve_not_frozen() -> void:
-_assert_reserve_not_frozen:
-    // smart_contracts/smart_asa/contract.py:134-135
-    // # The Reserve obeys account freezes, even if it is also the Clawback
-    // logged_assert(not self._is_frozen(self.reserve_addr), err.RESERVE_FROZEN)
-    intc_0 // 0
-    bytec_0 // "reserve_addr"
-    app_global_get_ex
-    assert // check self.reserve_addr exists
-    callsub _is_frozen
-    bz _assert_reserve_not_frozen_after_assert@2
-    pushbytes "ERR:reserveFrozen"
-    log
-    err // ERR:reserveFrozen
-
-_assert_reserve_not_frozen_after_assert@2:
-    retsub
-
-
-// smart_contracts.smart_asa.contract.SmartAsa._assert_valid_metadata_hash(metadata_hash: bytes) -> void:
-_assert_valid_metadata_hash:
-    // smart_contracts/smart_asa/contract.py:153
-    // def _assert_valid_metadata_hash(self, metadata_hash: Bytes) -> None:
-    proto 1 0
-    // smart_contracts/smart_asa/contract.py:156
-    // metadata_hash.length == cfg.METADATA_HASH_LENGTH,
-    frame_dig -1
-    len
-    intc_2 // 32
-    ==
-    // smart_contracts/smart_asa/contract.py:154-158
-    // # Non-normative: stricter than ARC-20, which allows any `byte[]` length
-    // logged_assert(
-    //     metadata_hash.length == cfg.METADATA_HASH_LENGTH,
-    //     err.INVALID_METADATA_HASH_LENGTH,
-    // )
-    bnz _assert_valid_metadata_hash_after_assert@2
-    pushbytes "ERR:metadataHashInvalid"
-    log
-    err // ERR:metadataHashInvalid
-
-_assert_valid_metadata_hash_after_assert@2:
     retsub

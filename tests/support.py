@@ -1,7 +1,7 @@
 """Shared helpers for the Smart ASA test suite."""
 
 import base64
-from typing import Final
+from typing import Any, Final
 
 import pytest
 from algokit_utils import (
@@ -13,6 +13,7 @@ from algokit_utils import (
     SigningAccount,
     TransactionComposer,
 )
+from algosdk import abi, encoding
 from algosdk.constants import MIN_TXN_FEE
 from algosdk.transaction import SignedTransaction, Transaction
 from algosdk.v2client.models import SimulateRequest, SimulateRequestTransactionGroup
@@ -78,6 +79,23 @@ def arc65_errors(algorand: AlgorandClient, composer: TransactionComposer) -> lis
         for log in result["txn-result"].get("logs", [])
     ]
     return [log.decode() for log in logs if log.startswith((b"ERR:", b"AER:"))]
+
+
+def events(
+    client: AnySmartAsaClient, confirmation: dict[str, Any]
+) -> list[tuple[str, list[Any]]]:
+    """ARC-28 events logged by a confirmed call, decoded with the App spec."""
+    decoders = {}
+    for event in client.app_spec.events:
+        types = ",".join(arg.type for arg in event.args)
+        selector = encoding.checksum(f"{event.name}({types})".encode())[:4]
+        decoders[selector] = (event.name, abi.ABIType.from_string(f"({types})"))
+    logs = [base64.b64decode(log) for log in confirmation.get("logs", [])]
+    return [
+        (decoders[log[:4]][0], decoders[log[:4]][1].decode(log[4:]))
+        for log in logs
+        if log[:4] in decoders
+    ]
 
 
 def funded_account(algorand: AlgorandClient) -> SigningAccount:
