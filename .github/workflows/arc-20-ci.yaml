@@ -5,8 +5,55 @@ on:
   pull_request:
 
 jobs:
-  validate:
+  checks:
     runs-on: "ubuntu-latest"
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Install poetry
+        run: pipx install poetry
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "poetry"
+
+      - name: Install algokit
+        run: pipx install algokit
+
+      - name: Bootstrap dependencies
+        run: algokit project bootstrap all
+
+      - name: Audit python dependencies
+        run: algokit project run audit
+
+      - name: Lint and format python dependencies
+        run: algokit project run lint
+
+      - name: Build smart contracts
+        run: algokit project run build
+
+      - name: Scan TEAL files for issues
+        run: algokit project run audit-teal
+
+      - name: Check output stability of the smart contracts
+        run: algokit project run ci-teal-diff
+
+  tests:
+    runs-on: "ubuntu-latest"
+    strategy:
+      fail-fast: false
+      matrix:
+        # One LocalNet per job: the suites never share a network
+        include:
+          - suite: smart_asa
+            paths: tests/smart_asa --ignore=tests/smart_asa/test_asset_transfer.py
+          - suite: transfer_and_extensions
+            paths: >-
+              tests/smart_asa/test_asset_transfer.py tests/capped_smart_asa tests/arc89_smart_asa
+              tests/test_arc20_abi.py tests/test_arc65_error_codes.py
     steps:
       - name: Checkout source code
         uses: actions/checkout@v7
@@ -27,7 +74,7 @@ jobs:
         run: algokit localnet start
 
       - name: Bootstrap dependencies
-        run: algokit project bootstrap all 
+        run: algokit project bootstrap all
 
       - name: Configure git
         shell: bash
@@ -35,26 +82,9 @@ jobs:
           # set git user and email as test invoke git
           git config --global user.email "actions@github.com" && git config --global user.name "github-actions"
 
-      - name: Audit python dependencies
-        run: algokit project run audit 
-
-      - name: Lint and format python dependencies
-        run: algokit project run lint 
-
       - name: Run tests
-        shell: bash
-        run: |
-          set -o pipefail
-          algokit project run test 
+        run: poetry run pytest ${{ matrix.paths }}
 
-      - name: Build smart contracts
-        run: algokit project run build 
-
-      - name: Scan TEAL files for issues
-        run: algokit project run audit-teal 
-
-      - name: Check output stability of the smart contracts
-        run: algokit project run ci-teal-diff
-
-      - name: Run deployer against LocalNet
-        run: algokit project deploy localnet 
+      - if: ${{ matrix.suite == 'smart_asa' }}
+        name: Run deployer against LocalNet
+        run: algokit project deploy localnet
