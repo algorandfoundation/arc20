@@ -58,6 +58,8 @@ def deploy() -> None:
     smart_asa_app_client, _ = factory.deploy(
         on_schema_break=OnSchemaBreak.AppendApp,
         on_update=OnUpdate.AppendApp,
+        # The mode is part of the deployment identity: a new mode is a new App
+        app_name=f"{factory.app_name}-config-mode-{CONFIG_MODE}",
         create_params=SmartAsaMethodCallCreateParams(
             args=AppCreateArgs(config_mode=CONFIG_MODE)
         ),
