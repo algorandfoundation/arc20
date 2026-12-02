@@ -16,7 +16,7 @@ python = "^3.12"
 algokit-utils = "^4.2.3"
 python-dotenv = "^1.2.4"
 algorand-python = "^4.0.0"
-asa-metadata-registry = { git = "https://github.com/algorandfoundation/arc89.git", tag = "v1.0.0" }
+asa-metadata-registry = { git = "https://github.com/algorandfoundation/arc89.git", tag = "v2.1.0" }
 
 [tool.poetry.group.dev.dependencies]
 algokit-client-generator = "^2.2.0"

@@ -22,6 +22,7 @@ from asa_metadata_registry import (
     IrreversibleFlags,
     MetadataFlags,
     ReversibleFlags,
+    WriteOptions,
 )
 from asa_metadata_registry.deployments import RegistryDeployment
 from asa_metadata_registry.generated.asa_metadata_registry_client import (
@@ -211,6 +212,7 @@ def deploy() -> None:
         metadata_composer = registry_client.write.build_create_metadata_group(
             asset_manager=deployer,
             metadata=smart_asa_metadata,
+            options=WriteOptions(fee_pool=0),  # sized by the helper
         )
 
         call_asa_metadata_registry(
