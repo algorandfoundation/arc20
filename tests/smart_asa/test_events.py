@@ -21,7 +21,8 @@ def _event(
     """The fields of the only event of the call, after the common ones."""
     [(event_name, fields)] = events(client, confirmation)
     confirmed_round = confirmation["confirmed-round"]
-    block = client.algorand.client.algod.block_info(confirmed_round)["block"]
+    # `latest_timestamp` is the timestamp of the previous block
+    block = client.algorand.client.algod.block_info(confirmed_round - 1)["block"]
     assert event_name == name
     assert fields[:3] == [asset_id, confirmed_round, block["ts"]]
     return fields[3:]
