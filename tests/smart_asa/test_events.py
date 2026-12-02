@@ -1,5 +1,6 @@
 from typing import Any
 
+import pytest
 from algokit_utils import AlgoAmount, CommonAppCallParams, SigningAccount
 
 import smart_contracts.enums as enums
@@ -77,6 +78,43 @@ def test_asset_configured_on_config(
     ) == [_config(asa_config)]
 
 
+# (kind, signer, asset_sender, asset_receiver)
+Transfer = tuple[int, SigningAccount, str, str]
+
+
+def _assert_transfer_kinds(
+    client: SmartAsaClient, asset_id: int, fee: AlgoAmount, transfers: list[Transfer]
+) -> None:
+    for kind, signer, asset_sender, asset_receiver in transfers:
+        result = add_transfer(
+            client.new_group(),
+            asset_id,
+            signer=signer,
+            asset_sender=asset_sender,
+            asset_receiver=asset_receiver,
+            asset_amount=10,
+            fee=fee,
+        ).send()
+        assert _event(
+            client, result.confirmations[0], "Arc20AssetTransferred", asset_id
+        ) == [kind, asset_sender, asset_receiver, 10]
+
+
+def _assign_roles(
+    client: SmartAsaClient,
+    asset_id: int,
+    manager: SigningAccount,
+    asa_config: SmartASAConfig,
+    **roles: str,
+) -> None:
+    for role, address in roles.items():
+        setattr(asa_config, role, address)
+    client.send.asset_config(
+        AssetConfigArgs(config_asset=asset_id, **asa_config.dictify()),
+        params=CommonAppCallParams(signer=manager.signer, sender=manager.address),
+    )
+
+
 def test_asset_transferred(
     min_fee_2x: AlgoAmount,
     smart_asa_client: SmartAsaClient,
@@ -86,28 +124,92 @@ def test_asset_transferred(
     receiver: SigningAccount,
 ) -> None:
     app = smart_asa_client.app_address
-    transfers = [
-        (enums.TRANSFER_ISSUE, reserve, app, reserve.address),
-        (enums.TRANSFER_REGULAR, reserve, reserve.address, receiver.address),
-        (enums.TRANSFER_CLAWBACK, clawback, receiver.address, reserve.address),
-        (enums.TRANSFER_REDEEM, reserve, reserve.address, app),
-    ]
-    for kind, signer, asset_sender, asset_receiver in transfers:
-        result = add_transfer(
-            smart_asa_client.new_group(),
-            smart_asa_id,
-            signer=signer,
-            asset_sender=asset_sender,
-            asset_receiver=asset_receiver,
-            asset_amount=10,
-            fee=min_fee_2x,
-        ).send()
-        assert _event(
-            smart_asa_client,
-            result.confirmations[0],
-            "Arc20AssetTransferred",
-            smart_asa_id,
-        ) == [kind, asset_sender, asset_receiver, 10]
+    _assert_transfer_kinds(
+        smart_asa_client,
+        smart_asa_id,
+        min_fee_2x,
+        [
+            (enums.TRANSFER_ISSUE, reserve, app, reserve.address),
+            (enums.TRANSFER_REGULAR, reserve, reserve.address, receiver.address),
+            (enums.TRANSFER_REGULAR, receiver, receiver.address, receiver.address),
+            (enums.TRANSFER_CLAWBACK, clawback, receiver.address, reserve.address),
+            (enums.TRANSFER_REDEEM, reserve, reserve.address, app),
+        ],
+    )
+
+
+# The kind is the first matching path (see README "Transfer paths"), whoever signs
+@pytest.mark.parametrize(
+    "shared_roles",
+    [
+        ["clawback_addr"],
+        ["manager_addr", "freeze_addr", "clawback_addr"],
+    ],
+    ids=["Reserve and Clawback", "All roles"],
+)
+def test_asset_transferred_reserve_is_clawback(
+    min_fee_2x: AlgoAmount,
+    smart_asa_client: SmartAsaClient,
+    smart_asa_id: int,
+    manager: SigningAccount,
+    reserve: SigningAccount,
+    receiver: SigningAccount,
+    asa_config: SmartASAConfig,
+    shared_roles: list[str],
+) -> None:
+    app = smart_asa_client.app_address
+    _assign_roles(
+        smart_asa_client,
+        smart_asa_id,
+        manager,
+        asa_config,
+        **dict.fromkeys(shared_roles, reserve.address),
+    )
+    _assert_transfer_kinds(
+        smart_asa_client,
+        smart_asa_id,
+        min_fee_2x,
+        [
+            # From or to the App: always issue or redeem
+            (enums.TRANSFER_ISSUE, reserve, app, reserve.address),
+            # Between holders: always clawback, own units included
+            (enums.TRANSFER_CLAWBACK, reserve, reserve.address, receiver.address),
+            (enums.TRANSFER_CLAWBACK, reserve, receiver.address, reserve.address),
+            (enums.TRANSFER_CLAWBACK, reserve, reserve.address, reserve.address),
+            (enums.TRANSFER_REDEEM, reserve, reserve.address, app),
+        ],
+    )
+
+
+def test_asset_transferred_holder_is_clawback(
+    min_fee_2x: AlgoAmount,
+    smart_asa_client: SmartAsaClient,
+    smart_asa_id: int,
+    manager: SigningAccount,
+    reserve: SigningAccount,
+    receiver: SigningAccount,
+    asa_config: SmartASAConfig,
+) -> None:
+    app = smart_asa_client.app_address
+    _assign_roles(
+        smart_asa_client,
+        smart_asa_id,
+        manager,
+        asa_config,
+        clawback_addr=receiver.address,
+    )
+    _assert_transfer_kinds(
+        smart_asa_client,
+        smart_asa_id,
+        min_fee_2x,
+        [
+            (enums.TRANSFER_ISSUE, reserve, app, reserve.address),
+            (enums.TRANSFER_REGULAR, reserve, reserve.address, receiver.address),
+            # The Clawback moving its own units is still a clawback
+            (enums.TRANSFER_CLAWBACK, receiver, receiver.address, reserve.address),
+            (enums.TRANSFER_CLAWBACK, receiver, reserve.address, receiver.address),
+        ],
+    )
 
 
 def test_asset_frozen(

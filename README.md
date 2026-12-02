@@ -354,7 +354,10 @@ as the AVM `LatestTimestamp`), followed by:
 | `Arc20AssetDestroyed`   | `asset_destroy`                | –                                                         |
 
 The transfer `kind` is the [path](#transfer-paths) taken: Issue (`0`), Regular (`1`),
-Redeem (`2`), Clawback (`3`), as in [`enums.py`](smart_contracts/enums.py).
+Redeem (`2`), Clawback (`3`), as in [`enums.py`](smart_contracts/enums.py). With shared
+roles the first matching path still decides: a transfer from or to the Application is
+an Issue or a Redeem even if signed by the Clawback, and any other transfer signed by
+the Clawback is a Clawback, its own units included.
 
 ## Deployments
 
