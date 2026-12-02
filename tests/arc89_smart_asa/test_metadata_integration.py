@@ -15,6 +15,7 @@ from asa_metadata_registry import (
     MetadataBody,
     MetadataFlags,
     ReversibleFlags,
+    WriteOptions,
 )
 
 import smart_contracts.errors as err
@@ -64,6 +65,7 @@ def test_registry_call(
     metadata_composer = asa_metadata_registry.write.build_create_metadata_group(
         asset_manager=manager,
         metadata=smart_asa_metadata,
+        options=WriteOptions(fee_pool=0),  # sized by the helper
     )
 
     call_asa_metadata_registry(
