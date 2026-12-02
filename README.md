@@ -336,11 +336,11 @@ types) fail without an ARC-65 error.
 
 ## Events
 
-The Smart ASA state lives in the Application, not in the Controlled ASA: every state
-change emits an [ARC-28](https://dev.algorand.co/arc-standards/arc-0028/) event, so
-it can be followed off-chain. The events are not part of ARC-20 (non-normative); they
-are defined in [`avm_types.py`](smart_contracts/avm_types.py) and listed in the ARC-56
-App specs.
+The Smart ASA state lives in the Application, not in the Controlled ASA: every
+Application call that changes it emits an
+[ARC-28](https://dev.algorand.co/arc-standards/arc-0028/) event, so it can be followed
+off-chain. The events are not part of ARC-20 (non-normative); they are defined in
+[`avm_types.py`](smart_contracts/avm_types.py) and listed in the ARC-56 App specs.
 
 Every event starts with `asset_id`, `round` and `timestamp` (of the previous block,
 as the AVM `LatestTimestamp`), followed by:
@@ -358,6 +358,11 @@ Redeem (`2`), Clawback (`3`), as in [`enums.py`](smart_contracts/enums.py). With
 roles the first matching path still decides: a transfer from or to the Application is
 an Issue or a Redeem even if signed by the Clawback, and any other transfer signed by
 the Clawback is a Clawback, its own units included.
+
+Closing out the Controlled ASA [redeems](#redeeming) units with no Application call,
+so with no event: it is an asset transfer closed to the Smart ASA Application, with
+its closing amount. Balances and supply can't be rebuilt from events alone: read the
+supply with `get_circulating_supply`.
 
 ## Deployments
 
