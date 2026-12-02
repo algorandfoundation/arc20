@@ -30,6 +30,7 @@ from asa_metadata_registry.generated.asa_metadata_registry_client import (
     AsaMetadataRegistryFactory,
 )
 
+import smart_contracts.enums as enums
 from helpers.metadata import call_asa_metadata_registry
 from smart_contracts.arc89_smart_asa.template_vars import ARC89_APP_ID
 
@@ -41,6 +42,7 @@ APP_FUNDS: Final[AlgoAmount] = AlgoAmount(micro_algo=100_000)
 # ASSET CREATION PARAMETERS
 # ==============================================================================
 
+CONFIG_MODE: Final[int] = enums.CONFIG_FLEXIBLE
 ASA_TOTAL: Final[int] = 420
 ASA_DECIMALS: Final[int] = 1
 ASA_DEFAULT_FROZEN: Final[bool] = False
@@ -77,7 +79,9 @@ DEPRECATED_BY = 0
 
 def deploy() -> None:
     from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
+        AppCreateArgs,
         Arc89SmartAsaFactory,
+        Arc89SmartAsaMethodCallCreateParams,
         AssetCreateArgs,
     )
 
@@ -148,6 +152,9 @@ def deploy() -> None:
     arc89_smart_asa_app_client, _ = factory.deploy(
         on_schema_break=OnSchemaBreak.AppendApp,
         on_update=OnUpdate.AppendApp,
+        create_params=Arc89SmartAsaMethodCallCreateParams(
+            args=AppCreateArgs(config_mode=CONFIG_MODE)
+        ),
     )
     logger.info(f"Smart ASA Application ID: {arc89_smart_asa_app_client.app_id}")
 

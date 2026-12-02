@@ -8,7 +8,8 @@ from algokit_utils import (
     SigningAccount,
 )
 
-from tests.support import funded_account
+import smart_contracts.enums as enums
+from tests.support import CREATOR_FUNDS, funded_account
 
 
 @dataclass(kw_only=True)
@@ -27,6 +28,12 @@ class SmartASAConfig:
 
     def dictify(self) -> dict[str, str | int | bytes | bool]:
         return asdict(self)
+
+
+@pytest.fixture(scope="function")
+def config_mode(request: pytest.FixtureRequest) -> int:
+    # Flexible, unless parametrized indirectly (see tests.support)
+    return getattr(request, "param", enums.CONFIG_FLEXIBLE)
 
 
 @pytest.fixture(scope="session")
@@ -63,7 +70,7 @@ def deployer(algorand: AlgorandClient) -> SigningAccount:
 
 @pytest.fixture(scope="session")
 def creator(algorand: AlgorandClient) -> SigningAccount:
-    return funded_account(algorand)
+    return funded_account(algorand, CREATOR_FUNDS)
 
 
 @pytest.fixture(scope="session")

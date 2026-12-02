@@ -12,6 +12,8 @@ from algokit_utils import (
 )
 from algokit_utils.config import config
 
+import smart_contracts.enums as enums
+
 logger = logging.getLogger(__name__)
 
 APP_FUNDS: Final[AlgoAmount] = AlgoAmount(micro_algo=100_000)
@@ -20,6 +22,7 @@ APP_FUNDS: Final[AlgoAmount] = AlgoAmount(micro_algo=100_000)
 # ASSET CREATION PARAMETERS
 # ==============================================================================
 
+CONFIG_MODE: Final[int] = enums.CONFIG_FLEXIBLE
 ASA_TOTAL: Final[int] = 420
 ASA_DECIMALS: Final[int] = 1
 ASA_DEFAULT_FROZEN: Final[bool] = False
@@ -35,8 +38,10 @@ ASA_METADATA_HASH: Final[bytes] = 32 * b"\x00"
 
 def deploy() -> None:
     from smart_contracts.artifacts.smart_asa.smart_asa_client import (
+        AppCreateArgs,
         AssetCreateArgs,
         SmartAsaFactory,
+        SmartAsaMethodCallCreateParams,
     )
 
     config.configure(debug=False)
@@ -53,6 +58,9 @@ def deploy() -> None:
     smart_asa_app_client, _ = factory.deploy(
         on_schema_break=OnSchemaBreak.AppendApp,
         on_update=OnUpdate.AppendApp,
+        create_params=SmartAsaMethodCallCreateParams(
+            args=AppCreateArgs(config_mode=CONFIG_MODE)
+        ),
     )
     logger.info(f"Smart ASA Application ID: {smart_asa_app_client.app_id}")
 

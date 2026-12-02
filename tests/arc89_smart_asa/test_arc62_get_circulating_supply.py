@@ -4,7 +4,6 @@ from algosdk.constants import ZERO_ADDRESS
 from algosdk.error import AlgodHTTPError
 
 import smart_contracts.errors as err
-import smart_contracts.smart_asa.config as cfg
 from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
     Arc62GetCirculatingSupplyArgs,
     Arc89SmartAsaClient,
@@ -12,7 +11,13 @@ from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
     AssetDestroyArgs,
 )
 from tests.conftest import SmartASAConfig
-from tests.support import circulating_supply, funded_account, opt_in, transfer
+from tests.support import (
+    ALL_CONFIG_MODES,
+    circulating_supply,
+    funded_account,
+    opt_in,
+    transfer,
+)
 
 
 def _holding(client: Arc89SmartAsaClient, address: str, asset_id: int) -> int:
@@ -31,7 +36,8 @@ def _circulating_supply(client: Arc89SmartAsaClient, asset_id: int) -> int | Non
         Arc62GetCirculatingSupplyArgs(asset_id=asset_id)
     ).abi_return
     assert arc62 == circulating_supply(client, asset_id)
-    issued = cfg.TOTAL - _holding(client, client.app_address, asset_id)
+    ctrl_total = client.algorand.asset.get_by_id(asset_id).total
+    issued = ctrl_total - _holding(client, client.app_address, asset_id)
     reserve = client.state.global_state.reserve_addr
     excluded = (
         0
@@ -68,6 +74,7 @@ def test_pass_no_circulating_supply(
     assert _circulating_supply(arc89_smart_asa_client, smart_asa_id) == 0
 
 
+@ALL_CONFIG_MODES
 def test_pass_reserve_holdings_excluded(
     min_fee_2x: AlgoAmount,
     arc89_smart_asa_client: Arc89SmartAsaClient,
@@ -87,6 +94,7 @@ def test_pass_reserve_holdings_excluded(
     assert _circulating_supply(arc89_smart_asa_client, smart_asa_id) == 30
 
 
+@ALL_CONFIG_MODES
 def test_fail_total_caps_issued_supply(
     min_fee_2x: AlgoAmount,
     arc89_smart_asa_client: Arc89SmartAsaClient,

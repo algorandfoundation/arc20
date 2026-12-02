@@ -6,6 +6,7 @@ from algokit_utils import (
     AppCreateParams,
     AppDeleteParams,
     AppUpdateParams,
+    LogicError,
     SigningAccount,
 )
 from algosdk.constants import ZERO_ADDRESS
@@ -14,7 +15,7 @@ from algosdk.transaction import OnComplete
 import smart_contracts.errors as err
 import smart_contracts.smart_asa.config as cfg
 from smart_contracts.artifacts.smart_asa.smart_asa_client import SmartAsaClient
-from tests.support import APPROVAL_REJECTED, arc65_errors
+from tests.support import NO_BARE_CALL, arc65_errors
 
 ARTIFACTS = Path(__file__).parents[2] / "smart_contracts" / "artifacts" / "smart_asa"
 APPROVAL = (ARTIFACTS / "SmartAsa.approval.teal").read_text()
@@ -44,7 +45,7 @@ def test_fail_update(
     creator: SigningAccount,
     smart_asa_client_no_asset: SmartAsaClient,
 ) -> None:
-    with pytest.raises(ValueError, match=APPROVAL_REJECTED):
+    with pytest.raises(LogicError, match=NO_BARE_CALL):
         algorand.send.app_update(
             AppUpdateParams(
                 sender=creator.address,
@@ -62,7 +63,7 @@ def test_fail_delete(
     smart_asa_client_no_asset: SmartAsaClient,
 ) -> None:
     # Deletion is only possible through asset_destroy
-    with pytest.raises(ValueError, match=APPROVAL_REJECTED):
+    with pytest.raises(LogicError, match=NO_BARE_CALL):
         algorand.send.app_delete(
             AppDeleteParams(
                 sender=creator.address, app_id=smart_asa_client_no_asset.app_id

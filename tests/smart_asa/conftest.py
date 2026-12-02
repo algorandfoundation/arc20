@@ -10,6 +10,7 @@ from algokit_utils import (
 from algokit_utils.config import config
 
 from smart_contracts.artifacts.smart_asa.smart_asa_client import (
+    AppCreateArgs,
     AssetConfigArgs,
     AssetCreateArgs,
     SmartAsaClient,
@@ -29,6 +30,7 @@ from tests.support import (
 def smart_asa_client_no_asset(
     algorand: AlgorandClient,
     creator: SigningAccount,
+    config_mode: int,
 ) -> SmartAsaClient:
     config.configure(
         debug=False,
@@ -40,7 +42,7 @@ def smart_asa_client_no_asset(
         SmartAsaFactory,
         default_sender=creator.address,
     )
-    client, _ = factory.send.create.bare()
+    client, _ = factory.send.create.app_create(AppCreateArgs(config_mode=config_mode))
     algorand.account.ensure_funded_from_environment(
         account_to_fund=client.app_address,
         min_spending_balance=INITIAL_FUNDS,

@@ -9,6 +9,7 @@ from algokit_utils.config import config
 
 import smart_contracts.capped_smart_asa.config as capped_cfg
 from smart_contracts.artifacts.capped_smart_asa.capped_smart_asa_client import (
+    AppCreateArgs,
     AssetCreateArgs,
     CappedSmartAsaClient,
     CappedSmartAsaFactory,
@@ -26,12 +27,13 @@ def capped_client(
     reserve: SigningAccount,
     freeze: SigningAccount,
     clawback: SigningAccount,
+    config_mode: int,
 ) -> CappedSmartAsaClient:
     config.configure(debug=False, populate_app_call_resources=True)
     factory = algorand.client.get_typed_app_factory(
         CappedSmartAsaFactory, default_sender=creator.address
     )
-    client, _ = factory.send.create.bare()
+    client, _ = factory.send.create.app_create(AppCreateArgs(config_mode=config_mode))
     algorand.account.ensure_funded_from_environment(
         account_to_fund=client.app_address, min_spending_balance=INITIAL_FUNDS
     )
