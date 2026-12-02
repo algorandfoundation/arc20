@@ -12,7 +12,6 @@ from asa_metadata_registry import (
     AsaMetadataRegistry,
     AssetMetadata,
     IrreversibleFlags,
-    MetadataBody,
     MetadataFlags,
     ReversibleFlags,
     WriteOptions,
@@ -42,24 +41,31 @@ def _rbac_reconfig(
     )
 
 
-@pytest.mark.parametrize("metadata_body", [b"", b"X" * 4096])
+# A short record and one spanning several registry calls
+@pytest.mark.parametrize("padding", [0, 4000])
 def test_registry_call(
     min_fee_2x: AlgoAmount,
     manager: SigningAccount,
     asa_metadata_registry: AsaMetadataRegistry,
     arc89_smart_asa_client: Arc89SmartAsaClient,
     smart_asa_id: int,
-    metadata_body: bytes,
+    padding: int,
 ) -> None:
-
-    smart_asa_metadata = AssetMetadata(
+    # ARC-20 and ARC-62 discovery: both flags, each declaring the Smart ASA App
+    app_id = arc89_smart_asa_client.app_id
+    smart_asa_metadata = AssetMetadata.from_json(
         asset_id=smart_asa_id,
-        body=MetadataBody(metadata_body),
+        json_obj={
+            "description": "X" * padding,
+            "properties": {
+                "arc-20": {"application-id": app_id},
+                "arc-62": {"application-id": app_id},
+            },
+        },
         flags=MetadataFlags(
             irreversible=IrreversibleFlags(arc89_native=True),
             reversible=ReversibleFlags(arc20=True, arc62=True),
         ),
-        deprecated_by=0,
     )
 
     metadata_composer = asa_metadata_registry.write.build_create_metadata_group(
@@ -82,6 +88,10 @@ def test_registry_call(
     assert smart_asa_info.reserve == arc89_smart_asa_client.app_address
     assert smart_asa_info.freeze == arc89_smart_asa_client.app_address
     assert smart_asa_info.clawback == arc89_smart_asa_client.app_address
+
+    record = asa_metadata_registry.read.get_asset_metadata(asset_id=smart_asa_id)
+    assert record.arc20_app_id == app_id
+    assert record.arc62_app_id == app_id
 
 
 def test_invalid_has_payment(
