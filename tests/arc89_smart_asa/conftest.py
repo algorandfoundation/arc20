@@ -14,6 +14,7 @@ from asa_metadata_registry.generated.asa_metadata_registry_client import (
 
 from smart_contracts.arc89_smart_asa.template_vars import ARC89_APP_ID
 from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
+    AppCreateArgs,
     Arc89SmartAsaClient,
     Arc89SmartAsaFactory,
     AssetCreateArgs,
@@ -50,6 +51,7 @@ def arc89_smart_asa_client_no_asset(
     algorand: AlgorandClient,
     creator: SigningAccount,
     asa_metadata_registry: AsaMetadataRegistry,
+    config_mode: int,
 ) -> Arc89SmartAsaClient:
     config.configure(
         debug=False,
@@ -66,7 +68,7 @@ def arc89_smart_asa_client_no_asset(
             }
         ),
     )
-    client, _ = factory.send.create.bare()
+    client, _ = factory.send.create.app_create(AppCreateArgs(config_mode=config_mode))
     algorand.account.ensure_funded_from_environment(
         account_to_fund=client.app_address,
         min_spending_balance=INITIAL_FUNDS,

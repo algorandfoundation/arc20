@@ -1,7 +1,9 @@
 from pathlib import Path
 
 from algokit_utils import AlgorandClient, AppCreateParams, SigningAccount
+from algosdk import abi
 
+import smart_contracts.enums as enums
 import smart_contracts.errors as err
 import smart_contracts.smart_asa.config as cfg
 from tests.support import arc65_errors
@@ -11,6 +13,7 @@ ARTIFACTS = (
 )
 APPROVAL = (ARTIFACTS / "Arc89SmartAsa.approval.teal").read_text()
 CLEAR = (ARTIFACTS / "Arc89SmartAsa.clear.teal").read_text()
+APP_CREATE = abi.Method.from_signature("app_create(uint8)void").get_selector()
 SCHEMA = {
     "global_ints": cfg.GLOBAL_UINTS,
     "global_byte_slices": cfg.GLOBAL_BYTES,
@@ -26,6 +29,7 @@ def _create_params(creator: SigningAccount, app_id: int) -> AppCreateParams:
         approval_program=APPROVAL.replace("TMPL_ARC89_APP_ID", str(app_id)),
         clear_state_program=CLEAR,
         schema=SCHEMA,  # type: ignore[typeddict-item]
+        args=[APP_CREATE, bytes([enums.CONFIG_FLEXIBLE])],
     )
 
 

@@ -41,7 +41,8 @@ The ASA URL (`au`) and the ASA Metadata Hash (`am`) fields of the underlying Con
 ASA are initialized with the corresponding Smart ASA fields on creation.
 
 The fields on the underlying Controlled ASA are _immutable_, while the fields of
-the Smart ASA can be updated by the Smart ASA Manager after creation.
+the Smart ASA can be updated by the Smart ASA Manager after creation, as far as the
+[configuration mode](#configuration-modes) allows.
 
 ARC-20 requires a Smart ASA to specify the ID of its controlling Application. The
 basic Smart ASA does not publish it by itself: the Controlled ASA is configured only
@@ -110,15 +111,34 @@ The Smart ASA Application holds the units not issued yet and all the Controlled 
 roles. A role set to the Application address can't be used either (the Application
 can't sign transactions), but, unlike `ZeroAddress`, the Manager can reassign it.
 
-The Manager can update any Smart ASA field (e.g., `decimals`), except that `total`
-can't go below the issued supply, disabled roles stay disabled, and `default_frozen`
-is set on creation only (as for native ASA, `asset_config` ignores it). The Manager
+The Manager can update any Smart ASA field not locked by the
+[configuration mode](#configuration-modes), except that `total` can't go below the
+issued supply, disabled roles stay disabled, and `default_frozen` is set on creation
+only (as for native ASA, `asset_config` ignores it). The Manager
 can also assign itself any role, use it and restore the roles within one atomic group:
 role separation is only as strong as the Manager.
 
 The Manager can destroy the Smart ASA once all units are back in the Smart ASA Application
 (`ERR:unitsIssued`) and no account freeze box is left (`ERR:freezeBoxesLeft`,
 see [MBR management](#mbr-management)).
+
+### Configuration modes
+
+The Smart ASA Application is created with a configuration mode (`app_create`,
+non-normative), which sets for good the fields the Manager can't update after
+`asset_create`. It is stored in the `config_mode` global state key, with no event.
+
+| Mode                 | Locked fields                        | Controlled ASA `decimals` | Controlled ASA `total` |
+|:---------------------|:-------------------------------------|:--------------------------|:-----------------------|
+| Flexible (`0`)       | `default_frozen`                     | `0`                       | `2^64-1`               |
+| Fixed decimals (`1`) | `default_frozen`, `decimals`         | Smart ASA `decimals`      | `2^64-1`               |
+| ASA-like (`2`)       | All but the roles, as for native ASA | Smart ASA `decimals`      | Smart ASA `total`      |
+
+The locked `decimals` and `total` are mirrored on the Controlled ASA, so wallets not
+supporting ARC-20 display them as set: mirrored `decimals` can't exceed `19`
+(`ERR:decimalsInvalid`). `asset_config` fails if a locked field differs from the
+current one (`ERR:decimalsLocked`, `ERR:configLocked`), except for `default_frozen`,
+which is ignored. The roles are configurable in every mode.
 
 ### Transfer paths
 
@@ -227,9 +247,10 @@ account leaving and coming back, and only Freeze can change them.
 
 ### Wallets
 
-The Controlled ASA has `0` decimals and a total of `2^64-1` units, regardless of
-the Smart ASA configuration. Wallets not supporting ARC-20 display raw base units
-and that total; ARC-20 aware clients should read the Smart ASA configuration with
+Unless mirrored by the [configuration mode](#configuration-modes), the Controlled ASA
+has `0` decimals and a total of `2^64-1` units, regardless of the Smart ASA
+configuration: wallets not supporting ARC-20 then display raw base units and that
+total. ARC-20 aware clients should read the Smart ASA configuration with
 `get_asset_config`.
 
 Calls checking account freezes (`asset_transfer`, `account_freeze`, `get_account_is_frozen`)
@@ -377,6 +398,9 @@ algokit explore
 1. Navigate to the [Lora App Lab](https://lora.algokit.io/testnet/app-lab);
 1. Create the App Interface using the deployed App ID and App Spec JSON;
 1. Explore the Smart ASA interface.
+
+The deployment scripts create a flexible Smart ASA: set `CONFIG_MODE` in their
+`deploy_config.py` for another [configuration mode](#configuration-modes).
 
 ## Local Setup and Tests
 

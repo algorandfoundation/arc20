@@ -41,6 +41,15 @@ class Arc89SmartAsa(algopy.arc4.ARC4Client, typing.Protocol):
         Get Smart ASA circulating supply
         """
 
+    @algopy.arc4.abimethod(create='require')
+    def app_create(
+        self,
+        config_mode: algopy.arc4.UIntN[typing.Literal[8]],
+    ) -> None:
+        """
+        Create the Smart ASA Application (non-normative)
+        """
+
     @algopy.arc4.abimethod
     def asset_create(
         self,

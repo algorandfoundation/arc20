@@ -18,6 +18,7 @@ from algosdk.constants import MIN_TXN_FEE
 from algosdk.transaction import SignedTransaction, Transaction
 from algosdk.v2client.models import SimulateRequest, SimulateRequestTransactionGroup
 
+import smart_contracts.enums as enums
 import smart_contracts.smart_asa.config as cfg
 from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
     Arc89SmartAsaClient,
@@ -41,10 +42,13 @@ AnySmartAsaClient = SmartAsaClient | Arc89SmartAsaClient | CappedSmartAsaClient
 AnySmartAsaComposer = SmartAsaComposer | Arc89SmartAsaComposer | CappedSmartAsaComposer
 
 INITIAL_FUNDS: Final[AlgoAmount] = AlgoAmount.from_algo(100)
+# The Creator's minimum balance grows with every App it creates, one per test
+CREATOR_FUNDS: Final[AlgoAmount] = AlgoAmount.from_algo(1_000)
 
 # Expected failures of compiler-generated checks (no ARC-65 error)
 ASSERT_FAILED: Final[str] = "assert failed"  # ARC-4 router checks and raw algod errors
-APPROVAL_REJECTED: Final[str] = "rejected by ApprovalProgram"
+NO_BARE_CALL: Final[str] = "invalid ApplicationArgs index 0"  # No bare call is routed
+NOT_ROUTED: Final[str] = "err opcode executed"  # Method not routed for the call
 
 # `asa_config` is not default frozen unless parametrized with these
 BOTH_DEFAULT_FROZEN = pytest.mark.parametrize(
@@ -56,6 +60,25 @@ BOTH_DEFAULT_FROZEN = pytest.mark.parametrize(
 DEFAULT_FROZEN = pytest.mark.parametrize(
     "asa_config", [True], ids=["Default Frozen"], indirect=True
 )
+
+# `config_mode` is flexible unless parametrized with these
+CONFIG_MODE_IDS: Final[dict[int, str]] = {
+    enums.CONFIG_FLEXIBLE: "Flexible",
+    enums.CONFIG_FIXED_DECIMALS: "Fixed Decimals",
+    enums.CONFIG_ASA_LIKE: "ASA-like",
+}
+
+
+def config_modes(*modes: int) -> pytest.MarkDecorator:
+    return pytest.mark.parametrize(
+        "config_mode",
+        modes,
+        ids=[CONFIG_MODE_IDS[mode] for mode in modes],
+        indirect=True,
+    )
+
+
+ALL_CONFIG_MODES = config_modes(*CONFIG_MODE_IDS)
 
 
 def arc65_errors(algorand: AlgorandClient, composer: TransactionComposer) -> list[str]:
@@ -98,11 +121,13 @@ def events(
     ]
 
 
-def funded_account(algorand: AlgorandClient) -> SigningAccount:
+def funded_account(
+    algorand: AlgorandClient, funds: AlgoAmount = INITIAL_FUNDS
+) -> SigningAccount:
     account = algorand.account.random()
     algorand.account.ensure_funded_from_environment(
         account_to_fund=account.address,
-        min_spending_balance=INITIAL_FUNDS,
+        min_spending_balance=funds,
     )
     return account
 

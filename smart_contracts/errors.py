@@ -70,6 +70,18 @@ RECEIVER_FROZEN: LiteralString = "receiverFrozen"
 RESERVE_FROZEN: LiteralString = "reserveFrozen"
 
 # ── Configuration ─────────────────────────────────────────────────────────────
+# Invalid configuration mode
+INVALID_CONFIG_MODE: LiteralString = "configModeInvalid"
+
+# Invalid decimals, the Controlled ASA can't mirror more than 19
+INVALID_DECIMALS: LiteralString = "decimalsInvalid"
+
+# The decimals are locked by the configuration mode
+LOCKED_DECIMALS: LiteralString = "decimalsLocked"
+
+# Only the roles are configurable in the ASA-like configuration mode
+LOCKED_CONFIG: LiteralString = "configLocked"
+
 # Invalid total, it must not be lower than the issued supply
 INVALID_TOTAL: LiteralString = "totalInvalid"
 

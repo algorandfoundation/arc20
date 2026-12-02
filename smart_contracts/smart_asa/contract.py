@@ -69,6 +69,7 @@ class SmartAsa(
         # Smart ASA Fields
         self.smart_asa_id = UInt64()
         self.global_frozen = False
+        self.config_mode = UInt64()
 
         # BOXES
         # Accounts not in the default freeze state: empty boxes (MBR paid by the App)
@@ -78,7 +79,7 @@ class SmartAsa(
 
     def _issued_supply(self, ctrl_asset: Asset) -> UInt64:
         # The App holds the units not issued yet: the total caps the issued ones
-        return cfg.TOTAL - ctrl_asset.balance(Global.current_application_address)
+        return ctrl_asset.total - ctrl_asset.balance(Global.current_application_address)
 
     def _circulating_supply(self, ctrl_asset: Asset) -> UInt64:
         """
@@ -207,6 +208,22 @@ class SmartAsa(
             clawback_addr=self.clawback_addr,
         )
 
+    @arc4.abimethod(create="require")
+    def app_create(self, *, config_mode: arc4.UInt8) -> None:
+        """
+        Create the Smart ASA Application (non-normative)
+
+        Args:
+            config_mode: Configuration mode, set for good (0: flexible, 1: fixed decimals, 2: ASA-like)
+        """
+        # Preconditions
+        logged_assert(
+            config_mode.as_uint64() <= enums.CONFIG_ASA_LIKE, err.INVALID_CONFIG_MODE
+        )
+
+        # Effects
+        self.config_mode = config_mode.as_uint64()
+
     @arc4.abimethod
     def asset_create(
         self,
@@ -247,10 +264,19 @@ class SmartAsa(
         logged_assert(not self.smart_asa_id, err.EXISTING_CTRL_ASA)
         self._assert_valid_metadata_hash(metadata_hash)
 
+        # The Controlled ASA mirrors the fields locked by the configuration mode
+        ctrl_total = UInt64(cfg.TOTAL)
+        ctrl_decimals = UInt64(cfg.DECIMALS)
+        if self.config_mode >= enums.CONFIG_FIXED_DECIMALS:
+            ctrl_decimals = decimals.as_uint64()
+            logged_assert(ctrl_decimals <= cfg.MAX_DECIMALS, err.INVALID_DECIMALS)
+        if self.config_mode == enums.CONFIG_ASA_LIKE:
+            ctrl_total = total
+
         # Create the underlying Controlled ASA
         self.smart_asa_id = inner_asset_create(
-            total=UInt64(cfg.TOTAL),
-            decimals=UInt64(cfg.DECIMALS),
+            total=ctrl_total,
+            decimals=ctrl_decimals,
             default_frozen=cfg.DEFAULT_FROZEN,
             unit_name=unit_name,
             name=name,
@@ -328,6 +354,17 @@ class SmartAsa(
                 self.clawback_addr != Global.zero_address, err.DISABLED_CLAWBACK
             )
         logged_assert(total >= self._issued_supply(config_asset), err.INVALID_TOTAL)
+        if self.config_mode >= enums.CONFIG_FIXED_DECIMALS:
+            logged_assert(decimals.as_uint64() == self.decimals, err.LOCKED_DECIMALS)
+        if self.config_mode == enums.CONFIG_ASA_LIKE:
+            logged_assert(
+                total == self.total
+                and unit_name == self.unit_name
+                and name == self.name
+                and url == self.url
+                and metadata_hash == self.metadata_hash,
+                err.LOCKED_CONFIG,
+            )
 
         # Configure Smart ASA
         self._configure_smart_asa(
