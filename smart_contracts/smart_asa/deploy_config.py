@@ -28,7 +28,7 @@ ASA_DECIMALS: Final[int] = 1
 ASA_DEFAULT_FROZEN: Final[bool] = False
 ASA_UNIT_NAME: Final[str] = "ARC-20"
 ASA_NAME: Final[str] = "Smart ASA"
-ASA_URL: Final[str] = "https://dev.algorand.co/arc-standards/arc-0020/"
+ASA_URL_PREFIX: Final[str] = "smart-asa-app-id:"  # Followed by the Smart ASA App ID
 ASA_METADATA_HASH: Final[bytes] = 32 * b"\x00"
 
 # ==============================================================================
@@ -86,7 +86,7 @@ def deploy() -> None:
                 unit_name=ASA_UNIT_NAME,
                 name=ASA_NAME,
                 metadata_hash=ASA_METADATA_HASH,
-                url=ASA_URL,
+                url=f"{ASA_URL_PREFIX}{smart_asa_app_client.app_id}",
                 manager_addr=deployer.address,
                 reserve_addr=deployer.address,
                 clawback_addr=deployer.address,
@@ -95,3 +95,7 @@ def deploy() -> None:
             params=CommonAppCallParams(static_fee=AlgoAmount.from_micro_algo(sp.fee)),
         ).abi_return
         logger.info(f"Smart ASA ID: {smart_asa_id}")
+        logger.warning(
+            "The Smart ASA App ID is declared in the Controlled ASA URL only: "
+            "no ARC-3 metadata or ASA Metadata Registry record is published"
+        )

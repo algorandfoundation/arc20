@@ -30,6 +30,8 @@ class CappedSmartAsa(
             asset_receiver, self.smart_asa_id
         )
         logged_assert(
-            holding + asset_amount <= capped_cfg.MAX_HOLDING,
+            # A self-transfer leaves the holding unchanged
+            asset_sender == asset_receiver
+            or holding + asset_amount <= capped_cfg.MAX_HOLDING,
             capped_err.HOLDING_CAP_EXCEEDED,
         )

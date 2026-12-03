@@ -1,3 +1,5 @@
+import functools
+
 import pytest
 from algokit_utils import (
     AlgoAmount,
@@ -268,6 +270,27 @@ class TestIssue:
                 asset_receiver=receiver.address,
                 asset_amount=asa_config.total + 1,
             )
+
+    def test_fail_over_issuing_max_amount(
+        self,
+        min_fee_2x: AlgoAmount,
+        reserve: SigningAccount,
+        smart_asa_client: SmartAsaClient,
+        smart_asa_id: int,
+        receiver: SigningAccount,
+    ) -> None:
+        # With units already issued, the max amount fails with the error, not an overflow
+        issue = functools.partial(
+            transfer,
+            smart_asa_client,
+            smart_asa_id,
+            signer=reserve,
+            asset_sender=smart_asa_client.app_address,
+            asset_receiver=receiver.address,
+        )
+        issue(asset_amount=1, fee=min_fee_2x)
+        with pytest.raises(LogicError, match=err.OVER_ISSUE):
+            issue(asset_amount=2**64 - 1)
 
 
 class TestRedeem:

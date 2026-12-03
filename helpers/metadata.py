@@ -63,12 +63,13 @@ def call_asa_metadata_registry(
             ),
             params=CommonAppCallParams(
                 sender=manager.address,
+                signer=manager.signer,
                 static_fee=AlgoAmount.from_micro_algo(fee_pool),
             ),
         )
         for m in metadata_group:
-            composer.add_transaction(m.txn)
-        composer.add_transaction(ctrl_asa_reconfig)
+            composer.add_transaction(m.txn, m.signer)
+        composer.add_transaction(ctrl_asa_reconfig, manager.signer)
         return composer
 
     # Fee pool from simulate `group-usage` (millionths of the min fee), as the SDK does

@@ -46,6 +46,22 @@ def test_pass_up_to_cap(
     assert balance(capped_client, capped_asa_id, receiver) == CAP
 
 
+def test_pass_self_transfer_at_cap(
+    min_fee_2x: AlgoAmount,
+    capped_client: CappedSmartAsaClient,
+    capped_asa_id: int,
+    holder: SigningAccount,
+    receiver: SigningAccount,
+) -> None:
+    _regular_transfer(
+        capped_client, capped_asa_id, holder, receiver.address, CAP, min_fee_2x
+    )
+    _regular_transfer(
+        capped_client, capped_asa_id, receiver, receiver.address, 1, min_fee_2x
+    )
+    assert balance(capped_client, capped_asa_id, receiver) == CAP
+
+
 def test_fail_above_cap(
     min_fee_2x: AlgoAmount,
     capped_client: CappedSmartAsaClient,
