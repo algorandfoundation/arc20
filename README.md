@@ -169,7 +169,9 @@ level, so units can only be closed out to its creator, the Smart ASA Application
 which redeems them: to keep them, transfer them first (e.g., in the same group).
 
 Transfers from or to the Smart ASA Application always issue or redeem units, so a regular
-holder or the Clawback can't use it as a counterparty.
+holder or the Clawback can't use it as a counterparty. For the same reason `asset_sender`
+can't be `ZeroAddress` (`ERR:zeroAssetSender`): on the Controlled ASA, a zero sender means
+the Smart ASA Application itself.
 
 ### Redeeming
 

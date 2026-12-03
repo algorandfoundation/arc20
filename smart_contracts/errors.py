@@ -89,6 +89,10 @@ INVALID_TOTAL: LiteralString = "totalInvalid"
 INVALID_METADATA_HASH_LENGTH: LiteralString = "metadataHashInvalid"
 
 # ── Transfers ─────────────────────────────────────────────────────────────────
+# The asset sender can't be the ZeroAddress: the protocol would transfer from the
+# Smart ASA Application instead
+ZERO_ASSET_SENDER: LiteralString = "zeroAssetSender"
+
 # Issuing to the Smart ASA Application is forbidden
 SELF_ISSUE: LiteralString = "selfIssue"
 
