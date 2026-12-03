@@ -55,7 +55,9 @@ metadata can be attached later. To make the Smart ASA discoverable, either:
 - Use the [Smart ASA with ASA Metadata Registry integration](#smart-asa-with-asa-metadata-registry-integration),
   which publishes it in the ASA Metadata Registry.
 
-The basic Smart ASA deployment script does neither.
+The basic Smart ASA deployment script does neither: it declares the Application ID
+in the Controlled ASA URL, as `smart-asa-app-id:<APP ID>` (not a standard discovery),
+and warns about it.
 
 ## Smart ASA with ASA Metadata Registry Integration
 
