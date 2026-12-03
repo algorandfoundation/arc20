@@ -408,8 +408,10 @@ algokit explore
 1. Create the App Interface using the deployed App ID and App Spec JSON;
 1. Explore the Smart ASA interface.
 
-The deployment scripts create a flexible Smart ASA: set `CONFIG_MODE` in their
-`deploy_config.py` for another [configuration mode](#configuration-modes).
+The Smart ASA with ASA Metadata Registry integration is deployed once per
+[configuration mode](#configuration-modes) (`CONFIG_MODES` in its `deploy_config.py`).
+The basic Smart ASA deployment is flexible: set `CONFIG_MODE` in its `deploy_config.py`
+for another configuration mode.
 
 ## Local Setup and Tests
 
