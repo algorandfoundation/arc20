@@ -48,22 +48,21 @@ ASA_DECIMALS: Final[int] = 1
 ASA_DEFAULT_FROZEN: Final[bool] = False
 ASA_UNIT_NAME: Final[str] = "ARC-20"
 ASA_NAME: Final[str] = "Smart ASA with Metadata@arc3"
-ASA_METADATA_HASH: Final[bytes] = 32 * b"\x00"  # Mutable metadata
+ASA_METADATA_HASH: Final[bytes] = 32 * b"\x00"  # Not set
 
 # ==============================================================================
 # ASSET METADATA
 # ==============================================================================
 
+# Immutable: the Manager can't change or remove the declared Smart ASA App ID
 METADATA_FLAGS = MetadataFlags(
     reversible=ReversibleFlags(arc20=True, arc62=True),
-    irreversible=IrreversibleFlags(arc3=True, arc89_native=True, immutable=False),
+    irreversible=IrreversibleFlags(arc3=True, arc89_native=True, immutable=True),
 )
 
 ARC3_METADATA_JSON = {
-    "name": ASA_NAME,
+    # Immutable: no parameters that the Smart ASA can reconfigure
     "description": "Smart ASA with metadata on the ASA Metadata Registry",
-    "decimals": ASA_DECIMALS,
-    "unitName": ASA_UNIT_NAME,
     "properties": {
         "arc-20": {"application-id": 0},  # Update after Smart ASA App deployment
         "arc-62": {"application-id": 0},  # Update after Smart ASA App deployment
