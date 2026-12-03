@@ -328,7 +328,7 @@ class SmartAsa(
 
         Args:
             config_asset: Smart ASA ID to configure
-            total: Total number of base units of the Smart ASA. It can not be less than current circulating supply
+            total: Total number of base units of the Smart ASA. It can not be less than the issued supply
             decimals: The number of digits to use after the decimal point when displaying the Smart ASA
             default_frozen: Ignored, as for native ASA (set on creation only)
             unit_name: The name of a unit of Smart ASA
@@ -401,6 +401,8 @@ class SmartAsa(
         """
         # Preconditions
         self._assert_common_preconditions(xfer_asset)
+        # On the Controlled ASA, a zero sender means the App itself: an unchecked issue
+        logged_assert(asset_sender != Global.zero_address, err.ZERO_ASSET_SENDER)
         if asset_sender == Global.current_application_address:
             kind = UInt64(enums.TRANSFER_ISSUE)
             self._assert_issuing_preconditions(

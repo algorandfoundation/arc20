@@ -126,10 +126,19 @@ def test_pass_refreeze_needs_no_deposit(
     freeze_balance -= min_fee.micro_algo
     assert _amount(algorand, freeze.address) == freeze_balance
 
-    # An unneeded deposit stays in the App as spare balance for the Manager
+    # So the helper sends none
     account_freeze(
         smart_asa_client, smart_asa_id, freeze, receiver.address, frozen=exception
     )
+    assert _balances(algorand, app) == (app_balance, app_mbr)
+    freeze_balance -= min_fee.micro_algo
+    assert _amount(algorand, freeze.address) == freeze_balance
+
+    # An unneeded deposit stays in the App as spare balance for the Manager
+    group = smart_asa_client.new_group().add_transaction(
+        box_deposit(smart_asa_client, freeze), signer=freeze.signer
+    )
+    _add_freeze(group, smart_asa_id, freeze, receiver.address, frozen=exception).send()
     assert _balances(algorand, app) == (app_balance + BOX_MBR, app_mbr)
     assert _amount(algorand, freeze.address) == (
         freeze_balance - BOX_MBR - min_fee_2x.micro_algo

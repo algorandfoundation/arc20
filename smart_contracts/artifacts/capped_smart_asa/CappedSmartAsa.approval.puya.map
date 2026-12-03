@@ -5,7 +5,7 @@
     "../../capped_smart_asa/contract.py",
     "../../smart_asa/contract.py"
   ],
-  "mappings": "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",
+  "mappings": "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",
   "op_pc_offset": 0,
   "pc_events": {
     "1": {
@@ -10286,7 +10286,7 @@
       ]
     },
     "1597": {
-      "op": "global CurrentApplicationAddress",
+      "op": "global ZeroAddress",
       "defined_out": [
         "asset_amount#0",
         "asset_receiver#0",
@@ -10306,7 +10306,7 @@
       ]
     },
     "1599": {
-      "op": "==",
+      "op": "!=",
       "defined_out": [
         "asset_amount#0",
         "asset_receiver#0",
@@ -10325,7 +10325,7 @@
       ]
     },
     "1600": {
-      "op": "bz asset_transfer_else_body@3",
+      "op": "bnz asset_transfer_after_assert@3",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10336,13 +10336,112 @@
       ]
     },
     "1603": {
-      "op": "intc_0 // 0",
+      "op": "pushbytes \"ERR:zeroAssetSender\"",
       "defined_out": [
+        "\"ERR:zeroAssetSender\"",
         "asset_amount#0",
         "asset_receiver#0",
         "asset_sender#0",
-        "kind#0",
         "xfer_asset#0"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "\"ERR:zeroAssetSender\""
+      ]
+    },
+    "1624": {
+      "op": "log",
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0"
+      ]
+    },
+    "1625": {
+      "error": "ERR:zeroAssetSender",
+      "op": "err // ERR:zeroAssetSender"
+    },
+    "1626": {
+      "block": "asset_transfer_after_assert@3",
+      "stack_in": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0"
+      ],
+      "op": "dig 1",
+      "defined_out": [
+        "asset_sender#0"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "asset_sender#0"
+      ]
+    },
+    "1628": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "asset_sender#0",
+        "tmp%2#1"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "asset_sender#0",
+        "tmp%2#1"
+      ]
+    },
+    "1630": {
+      "op": "==",
+      "defined_out": [
+        "asset_sender#0",
+        "tmp%3#1"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "tmp%3#1"
+      ]
+    },
+    "1631": {
+      "op": "bz asset_transfer_else_body@5",
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0"
+      ]
+    },
+    "1634": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "asset_sender#0",
+        "kind#0"
       ],
       "stack_out": [
         "holding#0",
@@ -10354,14 +10453,11 @@
         "kind#0"
       ]
     },
-    "1604": {
+    "1635": {
       "op": "bury 5",
       "defined_out": [
-        "asset_amount#0",
-        "asset_receiver#0",
         "asset_sender#0",
-        "kind#0",
-        "xfer_asset#0"
+        "kind#0"
       ],
       "stack_out": [
         "holding#0",
@@ -10372,8 +10468,13 @@
         "asset_receiver#0"
       ]
     },
-    "1606": {
+    "1637": {
       "op": "txn Sender",
+      "defined_out": [
+        "asset_sender#0",
+        "kind#0",
+        "tmp%0#1"
+      ],
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10384,7 +10485,7 @@
         "tmp%0#1"
       ]
     },
-    "1608": {
+    "1639": {
       "op": "intc_0 // 0",
       "stack_out": [
         "holding#0",
@@ -10397,17 +10498,14 @@
         "0"
       ]
     },
-    "1609": {
+    "1640": {
       "op": "bytec_0 // \"reserve_addr\"",
       "defined_out": [
         "\"reserve_addr\"",
         "0",
-        "asset_amount#0",
-        "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%0#1",
-        "xfer_asset#0"
+        "tmp%0#1"
       ],
       "stack_out": [
         "holding#0",
@@ -10421,17 +10519,14 @@
         "\"reserve_addr\""
       ]
     },
-    "1610": {
+    "1641": {
       "op": "app_global_get_ex",
       "defined_out": [
-        "asset_amount#0",
-        "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
         "maybe_exists%0#0",
         "maybe_value%0#0",
-        "tmp%0#1",
-        "xfer_asset#0"
+        "tmp%0#1"
       ],
       "stack_out": [
         "holding#0",
@@ -10445,7 +10540,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "1611": {
+    "1642": {
       "error": "check self.reserve_addr exists",
       "op": "assert // check self.reserve_addr exists",
       "stack_out": [
@@ -10459,8 +10554,13 @@
         "maybe_value%0#0"
       ]
     },
-    "1612": {
+    "1643": {
       "op": "==",
+      "defined_out": [
+        "asset_sender#0",
+        "kind#0",
+        "tmp%1#1"
+      ],
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10471,8 +10571,8 @@
         "tmp%1#1"
       ]
     },
-    "1613": {
-      "op": "bnz asset_transfer_after_assert@41",
+    "1644": {
+      "op": "bnz asset_transfer_after_assert@44",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10482,15 +10582,12 @@
         "asset_receiver#0"
       ]
     },
-    "1616": {
+    "1647": {
       "op": "bytec 20 // \"ERR:unauthorizedReserve\"",
       "defined_out": [
         "\"ERR:unauthorizedReserve\"",
-        "asset_amount#0",
-        "asset_receiver#0",
         "asset_sender#0",
-        "kind#0",
-        "xfer_asset#0"
+        "kind#0"
       ],
       "stack_out": [
         "holding#0",
@@ -10502,7 +10599,7 @@
         "\"ERR:unauthorizedReserve\""
       ]
     },
-    "1618": {
+    "1649": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -10513,12 +10610,12 @@
         "asset_receiver#0"
       ]
     },
-    "1619": {
+    "1650": {
       "error": "ERR:unauthorizedReserve",
       "op": "err // ERR:unauthorizedReserve"
     },
-    "1620": {
-      "block": "asset_transfer_after_assert@41",
+    "1651": {
+      "block": "asset_transfer_after_assert@44",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -10529,7 +10626,7 @@
       ],
       "op": "dup"
     },
-    "1621": {
+    "1652": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
         "asset_receiver#0",
@@ -10546,7 +10643,7 @@
         "tmp%2#1"
       ]
     },
-    "1623": {
+    "1654": {
       "op": "!=",
       "defined_out": [
         "asset_receiver#0",
@@ -10562,8 +10659,8 @@
         "tmp%3#1"
       ]
     },
-    "1624": {
-      "op": "bnz asset_transfer_after_assert@43",
+    "1655": {
+      "op": "bnz asset_transfer_after_assert@46",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10573,7 +10670,7 @@
         "asset_receiver#0"
       ]
     },
-    "1627": {
+    "1658": {
       "op": "pushbytes \"ERR:selfIssue\"",
       "defined_out": [
         "\"ERR:selfIssue\"",
@@ -10589,7 +10686,7 @@
         "\"ERR:selfIssue\""
       ]
     },
-    "1642": {
+    "1673": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -10600,12 +10697,12 @@
         "asset_receiver#0"
       ]
     },
-    "1643": {
+    "1674": {
       "error": "ERR:selfIssue",
       "op": "err // ERR:selfIssue"
     },
-    "1644": {
-      "block": "asset_transfer_after_assert@43",
+    "1675": {
+      "block": "asset_transfer_after_assert@46",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -10628,7 +10725,7 @@
         "0"
       ]
     },
-    "1645": {
+    "1676": {
       "op": "bytec 8 // \"total\"",
       "defined_out": [
         "\"total\"",
@@ -10645,7 +10742,7 @@
         "\"total\""
       ]
     },
-    "1647": {
+    "1678": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%1#0",
@@ -10662,7 +10759,7 @@
         "maybe_exists%1#0"
       ]
     },
-    "1648": {
+    "1679": {
       "error": "check self.total exists",
       "op": "assert // check self.total exists",
       "stack_out": [
@@ -10675,7 +10772,7 @@
         "maybe_value%1#0"
       ]
     },
-    "1649": {
+    "1680": {
       "op": "intc_0 // 0",
       "stack_out": [
         "holding#0",
@@ -10688,7 +10785,7 @@
         "0"
       ]
     },
-    "1650": {
+    "1681": {
       "op": "bytec_1 // \"smart_asa_id\"",
       "defined_out": [
         "\"smart_asa_id\"",
@@ -10707,7 +10804,7 @@
         "\"smart_asa_id\""
       ]
     },
-    "1651": {
+    "1682": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%2#0",
@@ -10726,7 +10823,7 @@
         "maybe_exists%2#0"
       ]
     },
-    "1652": {
+    "1683": {
       "error": "check self.smart_asa_id exists",
       "op": "assert // check self.smart_asa_id exists",
       "stack_out": [
@@ -10740,12 +10837,12 @@
         "maybe_value%2#1"
       ]
     },
-    "1653": {
+    "1684": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._issued_supply",
       "op": "callsub _issued_supply",
       "defined_out": [
         "maybe_value%1#0",
-        "tmp%4#4"
+        "tmp%4#3"
       ],
       "stack_out": [
         "holding#0",
@@ -10755,13 +10852,13 @@
         "asset_sender#0",
         "asset_receiver#0",
         "maybe_value%1#0",
-        "tmp%4#4"
+        "tmp%4#3"
       ]
     },
-    "1656": {
+    "1687": {
       "op": "-",
       "defined_out": [
-        "tmp%5#3"
+        "tmp%5#4"
       ],
       "stack_out": [
         "holding#0",
@@ -10770,14 +10867,14 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%5#3"
+        "tmp%5#4"
       ]
     },
-    "1657": {
+    "1688": {
       "op": "dig 3",
       "defined_out": [
         "asset_amount#0",
-        "tmp%5#3"
+        "tmp%5#4"
       ],
       "stack_out": [
         "holding#0",
@@ -10786,11 +10883,11 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%5#3",
+        "tmp%5#4",
         "asset_amount#0"
       ]
     },
-    "1659": {
+    "1690": {
       "op": ">=",
       "defined_out": [
         "asset_amount#0",
@@ -10806,8 +10903,8 @@
         "tmp%6#3"
       ]
     },
-    "1660": {
-      "op": "bnz asset_transfer_after_assert@45",
+    "1691": {
+      "op": "bnz asset_transfer_after_assert@48",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10817,7 +10914,7 @@
         "asset_receiver#0"
       ]
     },
-    "1663": {
+    "1694": {
       "op": "pushbytes \"ERR:overIssue\"",
       "defined_out": [
         "\"ERR:overIssue\"",
@@ -10833,7 +10930,7 @@
         "\"ERR:overIssue\""
       ]
     },
-    "1678": {
+    "1709": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -10844,12 +10941,12 @@
         "asset_receiver#0"
       ]
     },
-    "1679": {
+    "1710": {
       "error": "ERR:overIssue",
       "op": "err // ERR:overIssue"
     },
-    "1680": {
-      "block": "asset_transfer_after_assert@45",
+    "1711": {
+      "block": "asset_transfer_after_assert@48",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -10872,7 +10969,7 @@
         "0"
       ]
     },
-    "1681": {
+    "1712": {
       "op": "bytec 6 // \"global_frozen\"",
       "defined_out": [
         "\"global_frozen\"",
@@ -10889,7 +10986,7 @@
         "\"global_frozen\""
       ]
     },
-    "1683": {
+    "1714": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%3#0",
@@ -10906,7 +11003,7 @@
         "maybe_exists%3#0"
       ]
     },
-    "1684": {
+    "1715": {
       "error": "check self.global_frozen exists",
       "op": "assert // check self.global_frozen exists",
       "stack_out": [
@@ -10919,8 +11016,8 @@
         "maybe_value%3#0"
       ]
     },
-    "1685": {
-      "op": "bz asset_transfer_after_assert@47",
+    "1716": {
+      "op": "bz asset_transfer_after_assert@50",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -10930,7 +11027,7 @@
         "asset_receiver#0"
       ]
     },
-    "1688": {
+    "1719": {
       "op": "bytec 18 // \"ERR:globalFrozen\"",
       "defined_out": [
         "\"ERR:globalFrozen\""
@@ -10945,7 +11042,7 @@
         "\"ERR:globalFrozen\""
       ]
     },
-    "1690": {
+    "1721": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -10956,12 +11053,12 @@
         "asset_receiver#0"
       ]
     },
-    "1691": {
+    "1722": {
       "error": "ERR:globalFrozen",
       "op": "err // ERR:globalFrozen"
     },
-    "1692": {
-      "block": "asset_transfer_after_assert@47",
+    "1723": {
+      "block": "asset_transfer_after_assert@50",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -10973,7 +11070,7 @@
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_reserve_not_frozen",
       "op": "callsub _assert_reserve_not_frozen"
     },
-    "1695": {
+    "1726": {
       "op": "dup",
       "defined_out": [
         "asset_receiver#0"
@@ -10988,7 +11085,7 @@
         "asset_receiver#0"
       ]
     },
-    "1696": {
+    "1727": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._is_frozen",
       "op": "callsub _is_frozen",
       "defined_out": [
@@ -11005,8 +11102,8 @@
         "tmp%8#2"
       ]
     },
-    "1699": {
-      "op": "bz asset_transfer_after_if_else@10",
+    "1730": {
+      "op": "bz asset_transfer_after_if_else@12",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -11016,7 +11113,7 @@
         "asset_receiver#0"
       ]
     },
-    "1702": {
+    "1733": {
       "op": "bytec 21 // \"ERR:receiverFrozen\"",
       "defined_out": [
         "\"ERR:receiverFrozen\"",
@@ -11032,7 +11129,7 @@
         "\"ERR:receiverFrozen\""
       ]
     },
-    "1704": {
+    "1735": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -11043,12 +11140,12 @@
         "asset_receiver#0"
       ]
     },
-    "1705": {
+    "1736": {
       "error": "ERR:receiverFrozen",
       "op": "err // ERR:receiverFrozen"
     },
-    "1706": {
-      "block": "asset_transfer_after_if_else@10",
+    "1737": {
+      "block": "asset_transfer_after_if_else@12",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -11059,7 +11156,7 @@
       ],
       "op": "itxn_begin"
     },
-    "1707": {
+    "1738": {
       "op": "dupn 2",
       "defined_out": [
         "asset_receiver#0",
@@ -11076,7 +11173,7 @@
         "asset_receiver#0 (copy)"
       ]
     },
-    "1709": {
+    "1740": {
       "op": "itxn_field AssetReceiver",
       "stack_out": [
         "holding#0",
@@ -11088,7 +11185,7 @@
         "asset_receiver#0"
       ]
     },
-    "1711": {
+    "1742": {
       "op": "dig 2",
       "defined_out": [
         "asset_receiver#0",
@@ -11105,7 +11202,7 @@
         "asset_sender#0"
       ]
     },
-    "1713": {
+    "1744": {
       "op": "dup",
       "defined_out": [
         "asset_receiver#0",
@@ -11124,7 +11221,7 @@
         "asset_sender#0 (copy)"
       ]
     },
-    "1714": {
+    "1745": {
       "op": "itxn_field AssetSender",
       "stack_out": [
         "holding#0",
@@ -11137,7 +11234,7 @@
         "asset_sender#0"
       ]
     },
-    "1716": {
+    "1747": {
       "op": "dig 4",
       "defined_out": [
         "asset_amount#0",
@@ -11156,7 +11253,7 @@
         "asset_amount#0"
       ]
     },
-    "1718": {
+    "1749": {
       "op": "dup",
       "defined_out": [
         "asset_amount#0",
@@ -11177,7 +11274,7 @@
         "asset_amount#0 (copy)"
       ]
     },
-    "1719": {
+    "1750": {
       "op": "cover 2",
       "stack_out": [
         "holding#0",
@@ -11192,7 +11289,7 @@
         "asset_amount#0 (copy)"
       ]
     },
-    "1721": {
+    "1752": {
       "op": "itxn_field AssetAmount",
       "stack_out": [
         "holding#0",
@@ -11206,7 +11303,7 @@
         "asset_sender#0"
       ]
     },
-    "1723": {
+    "1754": {
       "op": "dig 6",
       "defined_out": [
         "asset_amount#0",
@@ -11227,7 +11324,7 @@
         "xfer_asset#0"
       ]
     },
-    "1725": {
+    "1756": {
       "op": "dup",
       "defined_out": [
         "asset_amount#0",
@@ -11250,7 +11347,7 @@
         "xfer_asset#0 (copy)"
       ]
     },
-    "1726": {
+    "1757": {
       "op": "itxn_field XferAsset",
       "stack_out": [
         "holding#0",
@@ -11265,7 +11362,7 @@
         "xfer_asset#0"
       ]
     },
-    "1728": {
+    "1759": {
       "op": "pushint 4 // axfer",
       "defined_out": [
         "asset_amount#0",
@@ -11288,7 +11385,7 @@
         "axfer"
       ]
     },
-    "1730": {
+    "1761": {
       "op": "itxn_field TypeEnum",
       "stack_out": [
         "holding#0",
@@ -11303,7 +11400,7 @@
         "xfer_asset#0"
       ]
     },
-    "1732": {
+    "1763": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -11326,7 +11423,7 @@
         "0"
       ]
     },
-    "1733": {
+    "1764": {
       "op": "itxn_field Fee",
       "stack_out": [
         "holding#0",
@@ -11341,16 +11438,16 @@
         "xfer_asset#0"
       ]
     },
-    "1735": {
+    "1766": {
       "op": "itxn_submit"
     },
-    "1736": {
+    "1767": {
       "op": "global Round",
       "defined_out": [
         "asset_amount#0",
         "asset_receiver#0",
         "asset_sender#0",
-        "tmp%6#0",
+        "tmp%8#1",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11364,17 +11461,17 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0"
+        "tmp%8#1"
       ]
     },
-    "1738": {
+    "1769": {
       "op": "global LatestTimestamp",
       "defined_out": [
         "asset_amount#0",
         "asset_receiver#0",
         "asset_sender#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11388,19 +11485,19 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1"
+        "tmp%8#1",
+        "tmp%9#0"
       ]
     },
-    "1740": {
+    "1771": {
       "op": "dig 10",
       "defined_out": [
         "asset_amount#0",
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11414,12 +11511,12 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "kind#0"
       ]
     },
-    "1742": {
+    "1773": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -11427,8 +11524,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11442,12 +11539,12 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "1743": {
+    "1774": {
       "op": "dup",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -11456,8 +11553,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11471,13 +11568,13 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%val_as_bytes%0#0",
         "aggregate%val_as_bytes%0#0 (copy)"
       ]
     },
-    "1744": {
+    "1775": {
       "op": "bitlen",
       "defined_out": [
         "aggregate%bitlen%0#0",
@@ -11486,8 +11583,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11501,13 +11598,13 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%val_as_bytes%0#0",
         "aggregate%bitlen%0#0"
       ]
     },
-    "1745": {
+    "1776": {
       "op": "pushint 8",
       "defined_out": [
         "8",
@@ -11517,8 +11614,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11532,14 +11629,14 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%val_as_bytes%0#0",
         "aggregate%bitlen%0#0",
         "8"
       ]
     },
-    "1747": {
+    "1778": {
       "op": "<=",
       "defined_out": [
         "aggregate%no_overflow%0#0",
@@ -11548,8 +11645,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11563,13 +11660,13 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%val_as_bytes%0#0",
         "aggregate%no_overflow%0#0"
       ]
     },
-    "1748": {
+    "1779": {
       "error": "overflow",
       "op": "assert // overflow",
       "stack_out": [
@@ -11583,12 +11680,12 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "1749": {
+    "1780": {
       "op": "extract 7 1",
       "defined_out": [
         "aggregate%uint8%0#0",
@@ -11596,8 +11693,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11611,12 +11708,12 @@
         "asset_amount#0",
         "asset_sender#0",
         "xfer_asset#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%uint8%0#0"
       ]
     },
-    "1752": {
+    "1783": {
       "op": "uncover 3",
       "stack_out": [
         "holding#0",
@@ -11628,13 +11725,13 @@
         "asset_receiver#0",
         "asset_amount#0",
         "asset_sender#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%uint8%0#0",
         "xfer_asset#0"
       ]
     },
-    "1754": {
+    "1785": {
       "op": "itob",
       "defined_out": [
         "aggregate%uint8%0#0",
@@ -11643,8 +11740,8 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11657,13 +11754,13 @@
         "asset_receiver#0",
         "asset_amount#0",
         "asset_sender#0",
-        "tmp%6#0",
-        "tmp%7#1",
+        "tmp%8#1",
+        "tmp%9#0",
         "aggregate%uint8%0#0",
         "aggregate%val_as_bytes%1#0"
       ]
     },
-    "1755": {
+    "1786": {
       "op": "uncover 3",
       "stack_out": [
         "holding#0",
@@ -11675,13 +11772,13 @@
         "asset_receiver#0",
         "asset_amount#0",
         "asset_sender#0",
-        "tmp%7#1",
+        "tmp%9#0",
         "aggregate%uint8%0#0",
         "aggregate%val_as_bytes%1#0",
-        "tmp%6#0"
+        "tmp%8#1"
       ]
     },
-    "1757": {
+    "1788": {
       "op": "itob",
       "defined_out": [
         "aggregate%uint8%0#0",
@@ -11691,7 +11788,7 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%7#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11704,13 +11801,13 @@
         "asset_receiver#0",
         "asset_amount#0",
         "asset_sender#0",
-        "tmp%7#1",
+        "tmp%9#0",
         "aggregate%uint8%0#0",
         "aggregate%val_as_bytes%1#0",
         "aggregate%val_as_bytes%2#0"
       ]
     },
-    "1758": {
+    "1789": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%1#0",
@@ -11719,7 +11816,7 @@
         "asset_receiver#0",
         "asset_sender#0",
         "kind#0",
-        "tmp%7#1",
+        "tmp%9#0",
         "xfer_asset#0"
       ],
       "stack_out": [
@@ -11732,12 +11829,12 @@
         "asset_receiver#0",
         "asset_amount#0",
         "asset_sender#0",
-        "tmp%7#1",
+        "tmp%9#0",
         "aggregate%uint8%0#0",
         "aggregate%head%1#0"
       ]
     },
-    "1759": {
+    "1790": {
       "op": "uncover 2",
       "stack_out": [
         "holding#0",
@@ -11751,10 +11848,10 @@
         "asset_sender#0",
         "aggregate%uint8%0#0",
         "aggregate%head%1#0",
-        "tmp%7#1"
+        "tmp%9#0"
       ]
     },
-    "1761": {
+    "1792": {
       "op": "itob",
       "defined_out": [
         "aggregate%head%1#0",
@@ -11781,7 +11878,7 @@
         "aggregate%val_as_bytes%3#0"
       ]
     },
-    "1762": {
+    "1793": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%2#0",
@@ -11806,7 +11903,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "1763": {
+    "1794": {
       "op": "swap",
       "stack_out": [
         "holding#0",
@@ -11822,7 +11919,7 @@
         "aggregate%uint8%0#0"
       ]
     },
-    "1764": {
+    "1795": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%3#0",
@@ -11845,7 +11942,7 @@
         "aggregate%head%3#0"
       ]
     },
-    "1765": {
+    "1796": {
       "op": "swap",
       "stack_out": [
         "holding#0",
@@ -11860,7 +11957,7 @@
         "asset_sender#0"
       ]
     },
-    "1766": {
+    "1797": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%4#0",
@@ -11882,7 +11979,7 @@
         "aggregate%head%4#0"
       ]
     },
-    "1767": {
+    "1798": {
       "op": "uncover 2",
       "stack_out": [
         "holding#0",
@@ -11896,7 +11993,7 @@
         "asset_receiver#0"
       ]
     },
-    "1769": {
+    "1800": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%5#0",
@@ -11917,7 +12014,7 @@
         "aggregate%head%5#0"
       ]
     },
-    "1770": {
+    "1801": {
       "op": "swap",
       "stack_out": [
         "holding#0",
@@ -11930,7 +12027,7 @@
         "asset_amount#0"
       ]
     },
-    "1771": {
+    "1802": {
       "op": "itob",
       "defined_out": [
         "aggregate%head%5#0",
@@ -11952,7 +12049,7 @@
         "aggregate%val_as_bytes%4#0"
       ]
     },
-    "1772": {
+    "1803": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%6#0",
@@ -11972,7 +12069,7 @@
         "aggregate%head%6#0"
       ]
     },
-    "1773": {
+    "1804": {
       "op": "pushbytes 0xa27110de // method \"Arc20AssetTransferred(uint64,uint64,uint64,uint8,address,address,uint64)\"",
       "defined_out": [
         "Method(Arc20AssetTransferred(uint64,uint64,uint64,uint8,address,address,uint64))",
@@ -11994,7 +12091,7 @@
         "Method(Arc20AssetTransferred(uint64,uint64,uint64,uint8,address,address,uint64))"
       ]
     },
-    "1779": {
+    "1810": {
       "op": "swap",
       "stack_out": [
         "holding#0",
@@ -12007,7 +12104,7 @@
         "aggregate%head%6#0"
       ]
     },
-    "1780": {
+    "1811": {
       "op": "concat",
       "defined_out": [
         "asset_amount#0",
@@ -12027,7 +12124,7 @@
         "event%0#0"
       ]
     },
-    "1781": {
+    "1812": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -12038,7 +12135,7 @@
         "asset_receiver#0"
       ]
     },
-    "1782": {
+    "1813": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -12058,7 +12155,7 @@
         "1"
       ]
     },
-    "1783": {
+    "1814": {
       "op": "return",
       "stack_out": [
         "holding#0",
@@ -12069,8 +12166,8 @@
         "asset_receiver#0"
       ]
     },
-    "1784": {
-      "block": "asset_transfer_else_body@3",
+    "1815": {
+      "block": "asset_transfer_else_body@5",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12081,11 +12178,11 @@
       ],
       "op": "dup"
     },
-    "1785": {
+    "1816": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
         "asset_receiver#0",
-        "tmp%2#1"
+        "tmp%4#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12095,14 +12192,14 @@
         "asset_sender#0",
         "asset_receiver#0",
         "asset_receiver#0",
-        "tmp%2#1"
+        "tmp%4#1"
       ]
     },
-    "1787": {
+    "1818": {
       "op": "==",
       "defined_out": [
         "asset_receiver#0",
-        "tmp%3#1"
+        "tmp%5#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12111,11 +12208,11 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%3#1"
+        "tmp%5#1"
       ]
     },
-    "1788": {
-      "op": "bz asset_transfer_else_body@5",
+    "1819": {
+      "op": "bz asset_transfer_else_body@7",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12125,7 +12222,7 @@
         "asset_receiver#0"
       ]
     },
-    "1791": {
+    "1822": {
       "op": "intc_2 // 2",
       "defined_out": [
         "asset_receiver#0",
@@ -12141,7 +12238,7 @@
         "kind#0"
       ]
     },
-    "1792": {
+    "1823": {
       "op": "bury 5",
       "defined_out": [
         "asset_receiver#0",
@@ -12156,7 +12253,7 @@
         "asset_receiver#0"
       ]
     },
-    "1794": {
+    "1825": {
       "op": "txn Sender",
       "defined_out": [
         "asset_receiver#0",
@@ -12173,7 +12270,7 @@
         "tmp%0#1"
       ]
     },
-    "1796": {
+    "1827": {
       "op": "intc_0 // 0",
       "stack_out": [
         "holding#0",
@@ -12186,7 +12283,7 @@
         "0"
       ]
     },
-    "1797": {
+    "1828": {
       "op": "bytec_0 // \"reserve_addr\"",
       "defined_out": [
         "\"reserve_addr\"",
@@ -12207,7 +12304,7 @@
         "\"reserve_addr\""
       ]
     },
-    "1798": {
+    "1829": {
       "op": "app_global_get_ex",
       "defined_out": [
         "asset_receiver#0",
@@ -12228,7 +12325,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "1799": {
+    "1830": {
       "error": "check self.reserve_addr exists",
       "op": "assert // check self.reserve_addr exists",
       "stack_out": [
@@ -12242,7 +12339,7 @@
         "maybe_value%0#0"
       ]
     },
-    "1800": {
+    "1831": {
       "op": "==",
       "defined_out": [
         "asset_receiver#0",
@@ -12259,8 +12356,8 @@
         "tmp%1#1"
       ]
     },
-    "1801": {
-      "op": "bnz asset_transfer_after_assert@33",
+    "1832": {
+      "op": "bnz asset_transfer_after_assert@36",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12270,7 +12367,7 @@
         "asset_receiver#0"
       ]
     },
-    "1804": {
+    "1835": {
       "op": "bytec 20 // \"ERR:unauthorizedReserve\"",
       "defined_out": [
         "\"ERR:unauthorizedReserve\"",
@@ -12287,7 +12384,7 @@
         "\"ERR:unauthorizedReserve\""
       ]
     },
-    "1806": {
+    "1837": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -12298,12 +12395,12 @@
         "asset_receiver#0"
       ]
     },
-    "1807": {
+    "1838": {
       "error": "ERR:unauthorizedReserve",
       "op": "err // ERR:unauthorizedReserve"
     },
-    "1808": {
-      "block": "asset_transfer_after_assert@33",
+    "1839": {
+      "block": "asset_transfer_after_assert@36",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12326,7 +12423,7 @@
         "0"
       ]
     },
-    "1809": {
+    "1840": {
       "op": "bytec 6 // \"global_frozen\"",
       "defined_out": [
         "\"global_frozen\"",
@@ -12343,7 +12440,7 @@
         "\"global_frozen\""
       ]
     },
-    "1811": {
+    "1842": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%1#0",
@@ -12360,7 +12457,7 @@
         "maybe_exists%1#0"
       ]
     },
-    "1812": {
+    "1843": {
       "error": "check self.global_frozen exists",
       "op": "assert // check self.global_frozen exists",
       "stack_out": [
@@ -12373,8 +12470,8 @@
         "maybe_value%1#0"
       ]
     },
-    "1813": {
-      "op": "bz asset_transfer_after_assert@35",
+    "1844": {
+      "op": "bz asset_transfer_after_assert@38",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12384,7 +12481,7 @@
         "asset_receiver#0"
       ]
     },
-    "1816": {
+    "1847": {
       "op": "bytec 18 // \"ERR:globalFrozen\"",
       "defined_out": [
         "\"ERR:globalFrozen\""
@@ -12399,7 +12496,7 @@
         "\"ERR:globalFrozen\""
       ]
     },
-    "1818": {
+    "1849": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -12410,12 +12507,12 @@
         "asset_receiver#0"
       ]
     },
-    "1819": {
+    "1850": {
       "error": "ERR:globalFrozen",
       "op": "err // ERR:globalFrozen"
     },
-    "1820": {
-      "block": "asset_transfer_after_assert@35",
+    "1851": {
+      "block": "asset_transfer_after_assert@38",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12438,7 +12535,7 @@
         "0"
       ]
     },
-    "1821": {
+    "1852": {
       "op": "bytec_0 // \"reserve_addr\"",
       "defined_out": [
         "\"reserve_addr\"",
@@ -12455,7 +12552,7 @@
         "\"reserve_addr\""
       ]
     },
-    "1822": {
+    "1853": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%2#0",
@@ -12472,7 +12569,7 @@
         "maybe_exists%2#0"
       ]
     },
-    "1823": {
+    "1854": {
       "error": "check self.reserve_addr exists",
       "op": "assert // check self.reserve_addr exists",
       "stack_out": [
@@ -12485,7 +12582,7 @@
         "maybe_value%2#0"
       ]
     },
-    "1824": {
+    "1855": {
       "op": "dig 2",
       "defined_out": [
         "asset_sender#0",
@@ -12502,7 +12599,7 @@
         "asset_sender#0"
       ]
     },
-    "1826": {
+    "1857": {
       "op": "==",
       "defined_out": [
         "asset_sender#0",
@@ -12518,8 +12615,8 @@
         "tmp%3#1"
       ]
     },
-    "1827": {
-      "op": "bnz asset_transfer_after_assert@37",
+    "1858": {
+      "op": "bnz asset_transfer_after_assert@40",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12529,7 +12626,7 @@
         "asset_receiver#0"
       ]
     },
-    "1830": {
+    "1861": {
       "op": "pushbytes \"ERR:clawbackRedeem\"",
       "defined_out": [
         "\"ERR:clawbackRedeem\"",
@@ -12545,7 +12642,7 @@
         "\"ERR:clawbackRedeem\""
       ]
     },
-    "1850": {
+    "1881": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -12556,12 +12653,12 @@
         "asset_receiver#0"
       ]
     },
-    "1851": {
+    "1882": {
       "error": "ERR:clawbackRedeem",
       "op": "err // ERR:clawbackRedeem"
     },
-    "1852": {
-      "block": "asset_transfer_after_assert@37",
+    "1883": {
+      "block": "asset_transfer_after_assert@40",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12573,11 +12670,11 @@
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_reserve_not_frozen",
       "op": "callsub _assert_reserve_not_frozen"
     },
-    "1855": {
-      "op": "b asset_transfer_after_if_else@10"
+    "1886": {
+      "op": "b asset_transfer_after_if_else@12"
     },
-    "1858": {
-      "block": "asset_transfer_else_body@5",
+    "1889": {
+      "block": "asset_transfer_else_body@7",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12588,7 +12685,7 @@
       ],
       "op": "txn Sender",
       "defined_out": [
-        "tmp%4#1"
+        "tmp%6#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12597,14 +12694,14 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%4#1"
+        "tmp%6#1"
       ]
     },
-    "1860": {
+    "1891": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
-        "tmp%4#1"
+        "tmp%6#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12613,16 +12710,16 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%4#1",
+        "tmp%6#1",
         "0"
       ]
     },
-    "1861": {
+    "1892": {
       "op": "bytec 5 // \"clawback_addr\"",
       "defined_out": [
         "\"clawback_addr\"",
         "0",
-        "tmp%4#1"
+        "tmp%6#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12631,17 +12728,17 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%4#1",
+        "tmp%6#1",
         "0",
         "\"clawback_addr\""
       ]
     },
-    "1863": {
+    "1894": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
         "maybe_value%0#0",
-        "tmp%4#1"
+        "tmp%6#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12650,12 +12747,12 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%4#1",
+        "tmp%6#1",
         "maybe_value%0#0",
         "maybe_exists%0#0"
       ]
     },
-    "1864": {
+    "1895": {
       "error": "check self.clawback_addr exists",
       "op": "assert // check self.clawback_addr exists",
       "stack_out": [
@@ -12665,14 +12762,14 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%4#1",
+        "tmp%6#1",
         "maybe_value%0#0"
       ]
     },
-    "1865": {
+    "1896": {
       "op": "==",
       "defined_out": [
-        "tmp%5#1"
+        "tmp%7#1"
       ],
       "stack_out": [
         "holding#0",
@@ -12681,11 +12778,11 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%5#1"
+        "tmp%7#1"
       ]
     },
-    "1866": {
-      "op": "bz asset_transfer_else_body@7",
+    "1897": {
+      "op": "bz asset_transfer_else_body@9",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12695,7 +12792,7 @@
         "asset_receiver#0"
       ]
     },
-    "1869": {
+    "1900": {
       "op": "pushint 3",
       "defined_out": [
         "kind#0"
@@ -12710,7 +12807,7 @@
         "kind#0"
       ]
     },
-    "1871": {
+    "1902": {
       "op": "bury 5",
       "defined_out": [
         "kind#0"
@@ -12724,11 +12821,11 @@
         "asset_receiver#0"
       ]
     },
-    "1873": {
-      "op": "b asset_transfer_after_if_else@10"
+    "1904": {
+      "op": "b asset_transfer_after_if_else@12"
     },
-    "1876": {
-      "block": "asset_transfer_else_body@7",
+    "1907": {
+      "block": "asset_transfer_else_body@9",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12751,7 +12848,7 @@
         "kind#0"
       ]
     },
-    "1877": {
+    "1908": {
       "op": "bury 5",
       "defined_out": [
         "kind#0"
@@ -12765,7 +12862,7 @@
         "asset_receiver#0"
       ]
     },
-    "1879": {
+    "1910": {
       "op": "txn Sender",
       "defined_out": [
         "kind#0",
@@ -12781,7 +12878,7 @@
         "tmp%0#1"
       ]
     },
-    "1881": {
+    "1912": {
       "op": "dig 2",
       "defined_out": [
         "asset_sender#0",
@@ -12799,7 +12896,7 @@
         "asset_sender#0"
       ]
     },
-    "1883": {
+    "1914": {
       "op": "==",
       "defined_out": [
         "asset_sender#0",
@@ -12816,8 +12913,8 @@
         "tmp%1#1"
       ]
     },
-    "1884": {
-      "op": "bnz asset_transfer_after_assert@15",
+    "1915": {
+      "op": "bnz asset_transfer_after_assert@17",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12827,7 +12924,7 @@
         "asset_receiver#0"
       ]
     },
-    "1887": {
+    "1918": {
       "op": "pushbytes \"ERR:unauthorizedClawback\"",
       "defined_out": [
         "\"ERR:unauthorizedClawback\"",
@@ -12844,7 +12941,7 @@
         "\"ERR:unauthorizedClawback\""
       ]
     },
-    "1913": {
+    "1944": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -12855,12 +12952,12 @@
         "asset_receiver#0"
       ]
     },
-    "1914": {
+    "1945": {
       "error": "ERR:unauthorizedClawback",
       "op": "err // ERR:unauthorizedClawback"
     },
-    "1915": {
-      "block": "asset_transfer_after_assert@15",
+    "1946": {
+      "block": "asset_transfer_after_assert@17",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12883,7 +12980,7 @@
         "0"
       ]
     },
-    "1916": {
+    "1947": {
       "op": "bytec 6 // \"global_frozen\"",
       "defined_out": [
         "\"global_frozen\"",
@@ -12900,7 +12997,7 @@
         "\"global_frozen\""
       ]
     },
-    "1918": {
+    "1949": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -12917,7 +13014,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "1919": {
+    "1950": {
       "error": "check self.global_frozen exists",
       "op": "assert // check self.global_frozen exists",
       "stack_out": [
@@ -12930,8 +13027,8 @@
         "maybe_value%0#1"
       ]
     },
-    "1920": {
-      "op": "bz asset_transfer_after_assert@17",
+    "1951": {
+      "op": "bz asset_transfer_after_assert@19",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -12941,7 +13038,7 @@
         "asset_receiver#0"
       ]
     },
-    "1923": {
+    "1954": {
       "op": "bytec 18 // \"ERR:globalFrozen\"",
       "defined_out": [
         "\"ERR:globalFrozen\""
@@ -12956,7 +13053,7 @@
         "\"ERR:globalFrozen\""
       ]
     },
-    "1925": {
+    "1956": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -12967,12 +13064,12 @@
         "asset_receiver#0"
       ]
     },
-    "1926": {
+    "1957": {
       "error": "ERR:globalFrozen",
       "op": "err // ERR:globalFrozen"
     },
-    "1927": {
-      "block": "asset_transfer_after_assert@17",
+    "1958": {
+      "block": "asset_transfer_after_assert@19",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -12995,7 +13092,7 @@
         "asset_sender#0"
       ]
     },
-    "1929": {
+    "1960": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._is_frozen",
       "op": "callsub _is_frozen",
       "defined_out": [
@@ -13012,8 +13109,8 @@
         "tmp%3#1"
       ]
     },
-    "1932": {
-      "op": "bz asset_transfer_after_assert@19",
+    "1963": {
+      "op": "bz asset_transfer_after_assert@21",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -13023,7 +13120,7 @@
         "asset_receiver#0"
       ]
     },
-    "1935": {
+    "1966": {
       "op": "pushbytes \"ERR:senderFrozen\"",
       "defined_out": [
         "\"ERR:senderFrozen\"",
@@ -13039,7 +13136,7 @@
         "\"ERR:senderFrozen\""
       ]
     },
-    "1953": {
+    "1984": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -13050,12 +13147,12 @@
         "asset_receiver#0"
       ]
     },
-    "1954": {
+    "1985": {
       "error": "ERR:senderFrozen",
       "op": "err // ERR:senderFrozen"
     },
-    "1955": {
-      "block": "asset_transfer_after_assert@19",
+    "1986": {
+      "block": "asset_transfer_after_assert@21",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -13078,7 +13175,7 @@
         "asset_receiver#0"
       ]
     },
-    "1956": {
+    "1987": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._is_frozen",
       "op": "callsub _is_frozen",
       "defined_out": [
@@ -13095,8 +13192,8 @@
         "tmp%5#1"
       ]
     },
-    "1959": {
-      "op": "bz asset_transfer_after_assert@21",
+    "1990": {
+      "op": "bz asset_transfer_after_assert@23",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -13106,7 +13203,7 @@
         "asset_receiver#0"
       ]
     },
-    "1962": {
+    "1993": {
       "op": "bytec 21 // \"ERR:receiverFrozen\"",
       "defined_out": [
         "\"ERR:receiverFrozen\"",
@@ -13122,7 +13219,7 @@
         "\"ERR:receiverFrozen\""
       ]
     },
-    "1964": {
+    "1995": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -13133,12 +13230,12 @@
         "asset_receiver#0"
       ]
     },
-    "1965": {
+    "1996": {
       "error": "ERR:receiverFrozen",
       "op": "err // ERR:receiverFrozen"
     },
-    "1966": {
-      "block": "asset_transfer_after_assert@21",
+    "1997": {
+      "block": "asset_transfer_after_assert@23",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -13161,7 +13258,7 @@
         "0"
       ]
     },
-    "1967": {
+    "1998": {
       "op": "bytec_1 // \"smart_asa_id\"",
       "defined_out": [
         "\"smart_asa_id\"",
@@ -13178,7 +13275,7 @@
         "\"smart_asa_id\""
       ]
     },
-    "1968": {
+    "1999": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -13195,7 +13292,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "1969": {
+    "2000": {
       "error": "check self.smart_asa_id exists",
       "op": "assert // check self.smart_asa_id exists",
       "stack_out": [
@@ -13208,7 +13305,7 @@
         "maybe_value%0#1"
       ]
     },
-    "1970": {
+    "2001": {
       "op": "dig 1",
       "defined_out": [
         "asset_receiver#0",
@@ -13225,10 +13322,10 @@
         "asset_receiver#0"
       ]
     },
-    "1972": {
+    "2003": {
       "op": "dup"
     },
-    "1973": {
+    "2004": {
       "op": "uncover 2",
       "defined_out": [
         "asset_receiver#0",
@@ -13247,7 +13344,7 @@
         "maybe_value%0#1"
       ]
     },
-    "1975": {
+    "2006": {
       "op": "asset_holding_get AssetBalance",
       "defined_out": [
         "_holds#0",
@@ -13266,7 +13363,7 @@
         "_holds#0"
       ]
     },
-    "1977": {
+    "2008": {
       "op": "pop",
       "stack_out": [
         "holding#0",
@@ -13279,7 +13376,7 @@
         "holding#0"
       ]
     },
-    "1978": {
+    "2009": {
       "op": "bury 7",
       "defined_out": [
         "asset_receiver#0",
@@ -13295,7 +13392,7 @@
         "asset_receiver#0"
       ]
     },
-    "1980": {
+    "2011": {
       "op": "dig 2",
       "defined_out": [
         "asset_receiver#0",
@@ -13313,7 +13410,7 @@
         "asset_sender#0"
       ]
     },
-    "1982": {
+    "2013": {
       "op": "==",
       "defined_out": [
         "asset_receiver#0",
@@ -13331,8 +13428,8 @@
         "tmp%2#3"
       ]
     },
-    "1983": {
-      "op": "bnz asset_transfer_bool_true@25",
+    "2014": {
+      "op": "bnz asset_transfer_bool_true@28",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -13342,7 +13439,7 @@
         "asset_receiver#0"
       ]
     },
-    "1986": {
+    "2017": {
       "op": "dig 5",
       "stack_out": [
         "holding#0",
@@ -13354,10 +13451,10 @@
         "holding#0"
       ]
     },
-    "1988": {
-      "op": "dig 3",
+    "2019": {
+      "op": "pushint 1000",
       "defined_out": [
-        "asset_amount#0",
+        "1000",
         "asset_receiver#0",
         "asset_sender#0",
         "holding#0"
@@ -13370,57 +13467,16 @@
         "asset_sender#0",
         "asset_receiver#0",
         "holding#0",
-        "asset_amount#0"
-      ]
-    },
-    "1990": {
-      "op": "+",
-      "defined_out": [
-        "asset_amount#0",
-        "asset_receiver#0",
-        "asset_sender#0",
-        "holding#0",
-        "tmp%3#3"
-      ],
-      "stack_out": [
-        "holding#0",
-        "kind#0",
-        "xfer_asset#0",
-        "asset_amount#0",
-        "asset_sender#0",
-        "asset_receiver#0",
-        "tmp%3#3"
-      ]
-    },
-    "1991": {
-      "op": "pushint 1000",
-      "defined_out": [
-        "1000",
-        "asset_amount#0",
-        "asset_receiver#0",
-        "asset_sender#0",
-        "holding#0",
-        "tmp%3#3"
-      ],
-      "stack_out": [
-        "holding#0",
-        "kind#0",
-        "xfer_asset#0",
-        "asset_amount#0",
-        "asset_sender#0",
-        "asset_receiver#0",
-        "tmp%3#3",
         "1000"
       ]
     },
-    "1994": {
+    "2022": {
       "op": "<=",
       "defined_out": [
-        "asset_amount#0",
         "asset_receiver#0",
         "asset_sender#0",
         "holding#0",
-        "tmp%4#3"
+        "tmp%3#1"
       ],
       "stack_out": [
         "holding#0",
@@ -13429,11 +13485,11 @@
         "asset_amount#0",
         "asset_sender#0",
         "asset_receiver#0",
-        "tmp%4#3"
+        "tmp%3#1"
       ]
     },
-    "1995": {
-      "op": "bz asset_transfer_bool_false@26",
+    "2023": {
+      "op": "bz asset_transfer_bool_false@29",
       "stack_out": [
         "holding#0",
         "kind#0",
@@ -13443,8 +13499,101 @@
         "asset_receiver#0"
       ]
     },
-    "1998": {
-      "block": "asset_transfer_bool_true@25",
+    "2026": {
+      "op": "pushint 1000",
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "1000"
+      ]
+    },
+    "2029": {
+      "op": "dig 6",
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "1000",
+        "holding#0"
+      ]
+    },
+    "2031": {
+      "op": "-",
+      "defined_out": [
+        "asset_receiver#0",
+        "asset_sender#0",
+        "holding#0",
+        "tmp%4#3"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "tmp%4#3"
+      ]
+    },
+    "2032": {
+      "op": "dig 3",
+      "defined_out": [
+        "asset_amount#0",
+        "asset_receiver#0",
+        "asset_sender#0",
+        "holding#0",
+        "tmp%4#3"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "tmp%4#3",
+        "asset_amount#0"
+      ]
+    },
+    "2034": {
+      "op": ">=",
+      "defined_out": [
+        "asset_amount#0",
+        "asset_receiver#0",
+        "asset_sender#0",
+        "holding#0",
+        "tmp%5#1"
+      ],
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0",
+        "tmp%5#1"
+      ]
+    },
+    "2035": {
+      "op": "bz asset_transfer_bool_false@29",
+      "stack_out": [
+        "holding#0",
+        "kind#0",
+        "xfer_asset#0",
+        "asset_amount#0",
+        "asset_sender#0",
+        "asset_receiver#0"
+      ]
+    },
+    "2038": {
+      "block": "asset_transfer_bool_true@28",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -13467,8 +13616,8 @@
         "or_result%0#0"
       ]
     },
-    "1999": {
-      "block": "asset_transfer_bool_merge@27",
+    "2039": {
+      "block": "asset_transfer_bool_merge@30",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -13478,7 +13627,7 @@
         "asset_receiver#0",
         "or_result%0#0"
       ],
-      "op": "bnz asset_transfer_after_if_else@10",
+      "op": "bnz asset_transfer_after_if_else@12",
       "defined_out": [],
       "stack_out": [
         "holding#0",
@@ -13489,7 +13638,7 @@
         "asset_receiver#0"
       ]
     },
-    "2002": {
+    "2042": {
       "op": "pushbytes \"ERR:holdingCapExceeded\"",
       "defined_out": [
         "\"ERR:holdingCapExceeded\""
@@ -13504,7 +13653,7 @@
         "\"ERR:holdingCapExceeded\""
       ]
     },
-    "2026": {
+    "2066": {
       "op": "log",
       "stack_out": [
         "holding#0",
@@ -13515,12 +13664,12 @@
         "asset_receiver#0"
       ]
     },
-    "2027": {
+    "2067": {
       "error": "ERR:holdingCapExceeded",
       "op": "err // ERR:holdingCapExceeded"
     },
-    "2028": {
-      "block": "asset_transfer_bool_false@26",
+    "2068": {
+      "block": "asset_transfer_bool_false@29",
       "stack_in": [
         "holding#0",
         "kind#0",
@@ -13543,10 +13692,10 @@
         "or_result%0#0"
       ]
     },
-    "2029": {
-      "op": "b asset_transfer_bool_merge@27"
+    "2069": {
+      "op": "b asset_transfer_bool_merge@30"
     },
-    "2032": {
+    "2072": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.asset_freeze[routing]",
       "params": {},
       "block": "asset_freeze",
@@ -13559,7 +13708,7 @@
         "tmp%0#0"
       ]
     },
-    "2035": {
+    "2075": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -13570,7 +13719,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2036": {
+    "2076": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -13581,7 +13730,7 @@
         "len%0#0"
       ]
     },
-    "2037": {
+    "2077": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -13594,7 +13743,7 @@
         "1"
       ]
     },
-    "2038": {
+    "2078": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -13605,14 +13754,14 @@
         "eq%0#0"
       ]
     },
-    "2039": {
+    "2079": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2040": {
+    "2080": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -13621,7 +13770,7 @@
         "tmp%1#0"
       ]
     },
-    "2041": {
+    "2081": {
       "op": "txnas Assets",
       "defined_out": [
         "freeze_asset#0"
@@ -13630,7 +13779,7 @@
         "freeze_asset#0"
       ]
     },
-    "2043": {
+    "2083": {
       "op": "dup",
       "defined_out": [
         "freeze_asset#0"
@@ -13640,7 +13789,7 @@
         "freeze_asset#0"
       ]
     },
-    "2044": {
+    "2084": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "freeze_asset#0",
@@ -13652,7 +13801,7 @@
         "tmp%3#0"
       ]
     },
-    "2047": {
+    "2087": {
       "op": "dup",
       "defined_out": [
         "freeze_asset#0",
@@ -13666,7 +13815,7 @@
         "tmp%3#0 (copy)"
       ]
     },
-    "2048": {
+    "2088": {
       "op": "len",
       "defined_out": [
         "freeze_asset#0",
@@ -13680,7 +13829,7 @@
         "len%1#0"
       ]
     },
-    "2049": {
+    "2089": {
       "op": "intc_1 // 1",
       "stack_out": [
         "freeze_asset#0",
@@ -13690,7 +13839,7 @@
         "1"
       ]
     },
-    "2050": {
+    "2090": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -13704,7 +13853,7 @@
         "eq%1#0"
       ]
     },
-    "2051": {
+    "2091": {
       "error": "invalid number of bytes for arc4.bool",
       "op": "assert // invalid number of bytes for arc4.bool",
       "stack_out": [
@@ -13713,7 +13862,7 @@
         "tmp%3#0"
       ]
     },
-    "2052": {
+    "2092": {
       "op": "intc_0 // 0",
       "stack_out": [
         "freeze_asset#0",
@@ -13722,7 +13871,7 @@
         "0"
       ]
     },
-    "2053": {
+    "2093": {
       "op": "getbit",
       "defined_out": [
         "asset_frozen#0",
@@ -13734,7 +13883,7 @@
         "asset_frozen#0"
       ]
     },
-    "2054": {
+    "2094": {
       "op": "swap",
       "defined_out": [
         "asset_frozen#0",
@@ -13746,7 +13895,7 @@
         "freeze_asset#0"
       ]
     },
-    "2055": {
+    "2095": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": [
@@ -13754,7 +13903,7 @@
         "asset_frozen#0"
       ]
     },
-    "2058": {
+    "2098": {
       "op": "txn Sender",
       "defined_out": [
         "asset_frozen#0",
@@ -13767,7 +13916,7 @@
         "tmp%0#1"
       ]
     },
-    "2060": {
+    "2100": {
       "op": "intc_0 // 0",
       "stack_out": [
         "freeze_asset#0",
@@ -13776,7 +13925,7 @@
         "0"
       ]
     },
-    "2061": {
+    "2101": {
       "op": "bytec_3 // \"freeze_addr\"",
       "defined_out": [
         "\"freeze_addr\"",
@@ -13793,7 +13942,7 @@
         "\"freeze_addr\""
       ]
     },
-    "2062": {
+    "2102": {
       "op": "app_global_get_ex",
       "defined_out": [
         "asset_frozen#0",
@@ -13810,7 +13959,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "2063": {
+    "2103": {
       "error": "check self.freeze_addr exists",
       "op": "assert // check self.freeze_addr exists",
       "stack_out": [
@@ -13820,7 +13969,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2064": {
+    "2104": {
       "op": "==",
       "defined_out": [
         "asset_frozen#0",
@@ -13833,14 +13982,14 @@
         "tmp%1#1"
       ]
     },
-    "2065": {
+    "2105": {
       "op": "bnz asset_freeze_after_assert@3",
       "stack_out": [
         "freeze_asset#0",
         "asset_frozen#0"
       ]
     },
-    "2068": {
+    "2108": {
       "op": "bytec 22 // \"ERR:unauthorizedFreeze\"",
       "defined_out": [
         "\"ERR:unauthorizedFreeze\"",
@@ -13853,18 +14002,18 @@
         "\"ERR:unauthorizedFreeze\""
       ]
     },
-    "2070": {
+    "2110": {
       "op": "log",
       "stack_out": [
         "freeze_asset#0",
         "asset_frozen#0"
       ]
     },
-    "2071": {
+    "2111": {
       "error": "ERR:unauthorizedFreeze",
       "op": "err // ERR:unauthorizedFreeze"
     },
-    "2072": {
+    "2112": {
       "block": "asset_freeze_after_assert@3",
       "stack_in": [
         "freeze_asset#0",
@@ -13880,7 +14029,7 @@
         "\"global_frozen\""
       ]
     },
-    "2074": {
+    "2114": {
       "op": "dig 1",
       "defined_out": [
         "\"global_frozen\"",
@@ -13894,14 +14043,14 @@
         "asset_frozen#0 (copy)"
       ]
     },
-    "2076": {
+    "2116": {
       "op": "app_global_put",
       "stack_out": [
         "freeze_asset#0",
         "asset_frozen#0"
       ]
     },
-    "2077": {
+    "2117": {
       "op": "global Round",
       "defined_out": [
         "asset_frozen#0",
@@ -13913,7 +14062,7 @@
         "tmp%2#1"
       ]
     },
-    "2079": {
+    "2119": {
       "op": "global LatestTimestamp",
       "defined_out": [
         "asset_frozen#0",
@@ -13927,7 +14076,7 @@
         "tmp%3#1"
       ]
     },
-    "2081": {
+    "2121": {
       "op": "uncover 3",
       "defined_out": [
         "asset_frozen#0",
@@ -13942,7 +14091,7 @@
         "freeze_asset#0"
       ]
     },
-    "2083": {
+    "2123": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -13957,7 +14106,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2084": {
+    "2124": {
       "op": "uncover 2",
       "stack_out": [
         "asset_frozen#0",
@@ -13966,7 +14115,7 @@
         "tmp%2#1"
       ]
     },
-    "2086": {
+    "2126": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -13981,7 +14130,7 @@
         "aggregate%val_as_bytes%1#0"
       ]
     },
-    "2087": {
+    "2127": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%1#0",
@@ -13994,7 +14143,7 @@
         "aggregate%head%1#0"
       ]
     },
-    "2088": {
+    "2128": {
       "op": "swap",
       "stack_out": [
         "asset_frozen#0",
@@ -14002,7 +14151,7 @@
         "tmp%3#1"
       ]
     },
-    "2089": {
+    "2129": {
       "op": "itob",
       "defined_out": [
         "aggregate%head%1#0",
@@ -14015,7 +14164,7 @@
         "aggregate%val_as_bytes%2#0"
       ]
     },
-    "2090": {
+    "2130": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%2#0",
@@ -14026,7 +14175,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2091": {
+    "2131": {
       "op": "bytec 11 // 0x00",
       "defined_out": [
         "0x00",
@@ -14039,7 +14188,7 @@
         "0x00"
       ]
     },
-    "2093": {
+    "2133": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -14054,7 +14203,7 @@
         "0"
       ]
     },
-    "2094": {
+    "2134": {
       "op": "uncover 3",
       "stack_out": [
         "aggregate%head%2#0",
@@ -14063,7 +14212,7 @@
         "asset_frozen#0"
       ]
     },
-    "2096": {
+    "2136": {
       "op": "setbit",
       "defined_out": [
         "aggregate%encoded_bool%0#0",
@@ -14074,7 +14223,7 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2097": {
+    "2137": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%3#0"
@@ -14083,7 +14232,7 @@
         "aggregate%head%3#0"
       ]
     },
-    "2098": {
+    "2138": {
       "op": "pushbytes 0x9d3b8d4f // method \"Arc20AssetFrozen(uint64,uint64,uint64,bool)\"",
       "defined_out": [
         "Method(Arc20AssetFrozen(uint64,uint64,uint64,bool))",
@@ -14094,14 +14243,14 @@
         "Method(Arc20AssetFrozen(uint64,uint64,uint64,bool))"
       ]
     },
-    "2104": {
+    "2144": {
       "op": "swap",
       "stack_out": [
         "Method(Arc20AssetFrozen(uint64,uint64,uint64,bool))",
         "aggregate%head%3#0"
       ]
     },
-    "2105": {
+    "2145": {
       "op": "concat",
       "defined_out": [
         "event%0#0"
@@ -14110,11 +14259,11 @@
         "event%0#0"
       ]
     },
-    "2106": {
+    "2146": {
       "op": "log",
       "stack_out": []
     },
-    "2107": {
+    "2147": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -14123,11 +14272,11 @@
         "1"
       ]
     },
-    "2108": {
+    "2148": {
       "op": "return",
       "stack_out": []
     },
-    "2109": {
+    "2149": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.account_freeze[routing]",
       "params": {},
       "block": "account_freeze",
@@ -14137,14 +14286,14 @@
         "app#0"
       ]
     },
-    "2110": {
+    "2150": {
       "op": "bytec_2 // \"\"",
       "stack_out": [
         "app#0",
         "box_mbr#0"
       ]
     },
-    "2111": {
+    "2151": {
       "op": "dupn 2",
       "stack_out": [
         "app#0",
@@ -14153,7 +14302,7 @@
         "min_balance#0"
       ]
     },
-    "2113": {
+    "2153": {
       "op": "txna ApplicationArgs 1",
       "defined_out": [
         "tmp%0#0"
@@ -14166,7 +14315,7 @@
         "tmp%0#0"
       ]
     },
-    "2116": {
+    "2156": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -14181,7 +14330,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2117": {
+    "2157": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -14196,7 +14345,7 @@
         "len%0#0"
       ]
     },
-    "2118": {
+    "2158": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -14213,7 +14362,7 @@
         "1"
       ]
     },
-    "2119": {
+    "2159": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -14228,7 +14377,7 @@
         "eq%0#0"
       ]
     },
-    "2120": {
+    "2160": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
@@ -14239,7 +14388,7 @@
         "tmp%0#0"
       ]
     },
-    "2121": {
+    "2161": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -14252,7 +14401,7 @@
         "tmp%1#0"
       ]
     },
-    "2122": {
+    "2162": {
       "op": "txnas Assets",
       "defined_out": [
         "freeze_asset#0"
@@ -14265,7 +14414,7 @@
         "freeze_asset#0"
       ]
     },
-    "2124": {
+    "2164": {
       "op": "dup",
       "defined_out": [
         "freeze_asset#0"
@@ -14279,7 +14428,7 @@
         "freeze_asset#0"
       ]
     },
-    "2125": {
+    "2165": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "freeze_asset#0",
@@ -14295,7 +14444,7 @@
         "tmp%3#0"
       ]
     },
-    "2128": {
+    "2168": {
       "op": "dup",
       "defined_out": [
         "freeze_asset#0",
@@ -14313,7 +14462,7 @@
         "tmp%3#0 (copy)"
       ]
     },
-    "2129": {
+    "2169": {
       "op": "len",
       "defined_out": [
         "freeze_asset#0",
@@ -14331,7 +14480,7 @@
         "len%1#0"
       ]
     },
-    "2130": {
+    "2170": {
       "op": "intc_1 // 1",
       "stack_out": [
         "app#0",
@@ -14345,7 +14494,7 @@
         "1"
       ]
     },
-    "2131": {
+    "2171": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -14363,7 +14512,7 @@
         "eq%1#0"
       ]
     },
-    "2132": {
+    "2172": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
@@ -14376,7 +14525,7 @@
         "tmp%3#0"
       ]
     },
-    "2133": {
+    "2173": {
       "op": "btoi",
       "defined_out": [
         "freeze_asset#0",
@@ -14392,7 +14541,7 @@
         "tmp%4#0"
       ]
     },
-    "2134": {
+    "2174": {
       "op": "txnas Accounts",
       "defined_out": [
         "freeze_account#0",
@@ -14408,7 +14557,7 @@
         "freeze_account#0"
       ]
     },
-    "2136": {
+    "2176": {
       "op": "swap",
       "defined_out": [
         "freeze_account#0",
@@ -14424,7 +14573,7 @@
         "freeze_asset#0"
       ]
     },
-    "2137": {
+    "2177": {
       "op": "txna ApplicationArgs 3",
       "defined_out": [
         "freeze_account#0",
@@ -14442,7 +14591,7 @@
         "tmp%6#0"
       ]
     },
-    "2140": {
+    "2180": {
       "op": "dup",
       "defined_out": [
         "freeze_account#0",
@@ -14462,7 +14611,7 @@
         "tmp%6#0 (copy)"
       ]
     },
-    "2141": {
+    "2181": {
       "op": "len",
       "defined_out": [
         "freeze_account#0",
@@ -14482,7 +14631,7 @@
         "len%2#0"
       ]
     },
-    "2142": {
+    "2182": {
       "op": "intc_1 // 1",
       "stack_out": [
         "app#0",
@@ -14497,7 +14646,7 @@
         "1"
       ]
     },
-    "2143": {
+    "2183": {
       "op": "==",
       "defined_out": [
         "eq%2#0",
@@ -14517,7 +14666,7 @@
         "eq%2#0"
       ]
     },
-    "2144": {
+    "2184": {
       "error": "invalid number of bytes for arc4.bool",
       "op": "assert // invalid number of bytes for arc4.bool",
       "stack_out": [
@@ -14531,7 +14680,7 @@
         "tmp%6#0"
       ]
     },
-    "2145": {
+    "2185": {
       "op": "intc_0 // 0",
       "stack_out": [
         "app#0",
@@ -14545,7 +14694,7 @@
         "0"
       ]
     },
-    "2146": {
+    "2186": {
       "op": "getbit",
       "defined_out": [
         "asset_frozen#0",
@@ -14563,7 +14712,7 @@
         "asset_frozen#0"
       ]
     },
-    "2147": {
+    "2187": {
       "op": "cover 2",
       "stack_out": [
         "app#0",
@@ -14576,7 +14725,7 @@
         "freeze_asset#0"
       ]
     },
-    "2149": {
+    "2189": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": [
@@ -14589,7 +14738,7 @@
         "freeze_account#0"
       ]
     },
-    "2152": {
+    "2192": {
       "op": "txn Sender",
       "defined_out": [
         "asset_frozen#0",
@@ -14608,7 +14757,7 @@
         "tmp%0#1"
       ]
     },
-    "2154": {
+    "2194": {
       "op": "intc_0 // 0",
       "stack_out": [
         "app#0",
@@ -14622,7 +14771,7 @@
         "0"
       ]
     },
-    "2155": {
+    "2195": {
       "op": "bytec_3 // \"freeze_addr\"",
       "defined_out": [
         "\"freeze_addr\"",
@@ -14645,7 +14794,7 @@
         "\"freeze_addr\""
       ]
     },
-    "2156": {
+    "2196": {
       "op": "app_global_get_ex",
       "defined_out": [
         "asset_frozen#0",
@@ -14668,7 +14817,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "2157": {
+    "2197": {
       "error": "check self.freeze_addr exists",
       "op": "assert // check self.freeze_addr exists",
       "stack_out": [
@@ -14683,7 +14832,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2158": {
+    "2198": {
       "op": "==",
       "defined_out": [
         "asset_frozen#0",
@@ -14702,7 +14851,7 @@
         "tmp%1#1"
       ]
     },
-    "2159": {
+    "2199": {
       "op": "bnz account_freeze_after_assert@3",
       "stack_out": [
         "app#0",
@@ -14714,7 +14863,7 @@
         "freeze_account#0"
       ]
     },
-    "2162": {
+    "2202": {
       "op": "bytec 22 // \"ERR:unauthorizedFreeze\"",
       "defined_out": [
         "\"ERR:unauthorizedFreeze\"",
@@ -14733,7 +14882,7 @@
         "\"ERR:unauthorizedFreeze\""
       ]
     },
-    "2164": {
+    "2204": {
       "op": "log",
       "stack_out": [
         "app#0",
@@ -14745,11 +14894,11 @@
         "freeze_account#0"
       ]
     },
-    "2165": {
+    "2205": {
       "error": "ERR:unauthorizedFreeze",
       "op": "err // ERR:unauthorizedFreeze"
     },
-    "2166": {
+    "2206": {
       "block": "account_freeze_after_assert@3",
       "stack_in": [
         "app#0",
@@ -14762,7 +14911,7 @@
       ],
       "op": "global CurrentApplicationAddress"
     },
-    "2168": {
+    "2208": {
       "op": "dup",
       "defined_out": [
         "app#0"
@@ -14779,7 +14928,7 @@
         "app#0"
       ]
     },
-    "2169": {
+    "2209": {
       "op": "bury 8",
       "defined_out": [
         "app#0"
@@ -14795,7 +14944,7 @@
         "app#0"
       ]
     },
-    "2171": {
+    "2211": {
       "op": "acct_params_get AcctMinBalance",
       "defined_out": [
         "app#0",
@@ -14814,7 +14963,7 @@
         "check%0#0"
       ]
     },
-    "2173": {
+    "2213": {
       "op": "swap",
       "stack_out": [
         "app#0",
@@ -14828,7 +14977,7 @@
         "min_balance#0"
       ]
     },
-    "2174": {
+    "2214": {
       "op": "bury 5",
       "defined_out": [
         "app#0",
@@ -14846,7 +14995,7 @@
         "check%0#0"
       ]
     },
-    "2176": {
+    "2216": {
       "error": "account funded",
       "op": "assert // account funded",
       "stack_out": [
@@ -14859,7 +15008,7 @@
         "freeze_account#0"
       ]
     },
-    "2177": {
+    "2217": {
       "op": "intc_0 // 0",
       "stack_out": [
         "app#0",
@@ -14872,7 +15021,7 @@
         "0"
       ]
     },
-    "2178": {
+    "2218": {
       "op": "bytec 9 // \"default_frozen\"",
       "defined_out": [
         "\"default_frozen\"",
@@ -14892,7 +15041,7 @@
         "\"default_frozen\""
       ]
     },
-    "2180": {
+    "2220": {
       "op": "app_global_get_ex",
       "defined_out": [
         "app#0",
@@ -14912,7 +15061,7 @@
         "maybe_exists%1#0"
       ]
     },
-    "2181": {
+    "2221": {
       "error": "check self.default_frozen exists",
       "op": "assert // check self.default_frozen exists",
       "stack_out": [
@@ -14926,7 +15075,7 @@
         "maybe_value%1#0"
       ]
     },
-    "2182": {
+    "2222": {
       "op": "dig 2",
       "defined_out": [
         "app#0",
@@ -14946,7 +15095,7 @@
         "asset_frozen#0 (copy)"
       ]
     },
-    "2184": {
+    "2224": {
       "op": "==",
       "defined_out": [
         "app#0",
@@ -14964,7 +15113,7 @@
         "tmp%3#1"
       ]
     },
-    "2185": {
+    "2225": {
       "op": "bz account_freeze_else_body@5",
       "stack_out": [
         "app#0",
@@ -14976,7 +15125,7 @@
         "freeze_account#0"
       ]
     },
-    "2188": {
+    "2228": {
       "op": "bytec 19 // 0x66",
       "defined_out": [
         "0x66",
@@ -14994,7 +15143,7 @@
         "0x66"
       ]
     },
-    "2190": {
+    "2230": {
       "op": "dig 1",
       "defined_out": [
         "0x66",
@@ -15014,7 +15163,7 @@
         "freeze_account#0 (copy)"
       ]
     },
-    "2192": {
+    "2232": {
       "op": "concat",
       "defined_out": [
         "app#0",
@@ -15032,7 +15181,7 @@
         "map_prefixed_key%0#0"
       ]
     },
-    "2193": {
+    "2233": {
       "op": "box_del",
       "defined_out": [
         "app#0",
@@ -15050,7 +15199,7 @@
         "{box_del}"
       ]
     },
-    "2194": {
+    "2234": {
       "op": "pop",
       "stack_out": [
         "app#0",
@@ -15062,7 +15211,7 @@
         "freeze_account#0"
       ]
     },
-    "2195": {
+    "2235": {
       "op": "txn Sender",
       "defined_out": [
         "app#0",
@@ -15080,7 +15229,7 @@
         "tmp%4#1"
       ]
     },
-    "2197": {
+    "2237": {
       "op": "dig 7",
       "stack_out": [
         "app#0",
@@ -15094,7 +15243,7 @@
         "app#0"
       ]
     },
-    "2199": {
+    "2239": {
       "op": "acct_params_get AcctMinBalance",
       "defined_out": [
         "app#0",
@@ -15116,7 +15265,7 @@
         "check%1#0"
       ]
     },
-    "2201": {
+    "2241": {
       "error": "account funded",
       "op": "assert // account funded",
       "stack_out": [
@@ -15131,7 +15280,7 @@
         "value%1#0"
       ]
     },
-    "2202": {
+    "2242": {
       "op": "dig 5",
       "stack_out": [
         "app#0",
@@ -15146,7 +15295,7 @@
         "min_balance#0"
       ]
     },
-    "2204": {
+    "2244": {
       "op": "swap",
       "stack_out": [
         "app#0",
@@ -15161,7 +15310,7 @@
         "value%1#0"
       ]
     },
-    "2205": {
+    "2245": {
       "op": "-",
       "defined_out": [
         "app#0",
@@ -15181,7 +15330,7 @@
         "tmp%5#1"
       ]
     },
-    "2206": {
+    "2246": {
       "callsub": "smart_contracts.avm_library.inner_payment",
       "op": "callsub inner_payment",
       "stack_out": [
@@ -15194,7 +15343,7 @@
         "freeze_account#0"
       ]
     },
-    "2209": {
+    "2249": {
       "block": "account_freeze_after_if_else@8",
       "stack_in": [
         "app#0",
@@ -15220,7 +15369,7 @@
         "tmp%8#0"
       ]
     },
-    "2211": {
+    "2251": {
       "op": "global LatestTimestamp",
       "defined_out": [
         "tmp%8#0",
@@ -15238,7 +15387,7 @@
         "tmp%9#0"
       ]
     },
-    "2213": {
+    "2253": {
       "op": "uncover 4",
       "defined_out": [
         "freeze_asset#0",
@@ -15257,7 +15406,7 @@
         "freeze_asset#0"
       ]
     },
-    "2215": {
+    "2255": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -15276,7 +15425,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2216": {
+    "2256": {
       "op": "uncover 2",
       "stack_out": [
         "app#0",
@@ -15290,7 +15439,7 @@
         "tmp%8#0"
       ]
     },
-    "2218": {
+    "2258": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -15309,7 +15458,7 @@
         "aggregate%val_as_bytes%1#0"
       ]
     },
-    "2219": {
+    "2259": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%1#0",
@@ -15326,7 +15475,7 @@
         "aggregate%head%1#0"
       ]
     },
-    "2220": {
+    "2260": {
       "op": "swap",
       "stack_out": [
         "app#0",
@@ -15339,7 +15488,7 @@
         "tmp%9#0"
       ]
     },
-    "2221": {
+    "2261": {
       "op": "itob",
       "defined_out": [
         "aggregate%head%1#0",
@@ -15356,7 +15505,7 @@
         "aggregate%val_as_bytes%2#0"
       ]
     },
-    "2222": {
+    "2262": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%2#0"
@@ -15371,7 +15520,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2223": {
+    "2263": {
       "op": "swap",
       "defined_out": [
         "aggregate%head%2#0",
@@ -15387,7 +15536,7 @@
         "freeze_account#0"
       ]
     },
-    "2224": {
+    "2264": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%3#0"
@@ -15401,7 +15550,7 @@
         "aggregate%head%3#0"
       ]
     },
-    "2225": {
+    "2265": {
       "op": "bytec 11 // 0x00",
       "defined_out": [
         "0x00",
@@ -15417,7 +15566,7 @@
         "0x00"
       ]
     },
-    "2227": {
+    "2267": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -15435,7 +15584,7 @@
         "0"
       ]
     },
-    "2228": {
+    "2268": {
       "op": "uncover 3",
       "defined_out": [
         "0",
@@ -15454,7 +15603,7 @@
         "asset_frozen#0"
       ]
     },
-    "2230": {
+    "2270": {
       "op": "setbit",
       "defined_out": [
         "aggregate%encoded_bool%0#0",
@@ -15469,7 +15618,7 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2231": {
+    "2271": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%4#0"
@@ -15482,7 +15631,7 @@
         "aggregate%head%4#0"
       ]
     },
-    "2232": {
+    "2272": {
       "op": "pushbytes 0xb3d93ae0 // method \"Arc20AccountFrozen(uint64,uint64,uint64,address,bool)\"",
       "defined_out": [
         "Method(Arc20AccountFrozen(uint64,uint64,uint64,address,bool))",
@@ -15497,7 +15646,7 @@
         "Method(Arc20AccountFrozen(uint64,uint64,uint64,address,bool))"
       ]
     },
-    "2238": {
+    "2278": {
       "op": "swap",
       "stack_out": [
         "app#0",
@@ -15508,7 +15657,7 @@
         "aggregate%head%4#0"
       ]
     },
-    "2239": {
+    "2279": {
       "op": "concat",
       "defined_out": [
         "event%0#0"
@@ -15521,7 +15670,7 @@
         "event%0#0"
       ]
     },
-    "2240": {
+    "2280": {
       "op": "log",
       "stack_out": [
         "app#0",
@@ -15530,7 +15679,7 @@
         "min_balance#0"
       ]
     },
-    "2241": {
+    "2281": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -15543,7 +15692,7 @@
         "1"
       ]
     },
-    "2242": {
+    "2282": {
       "op": "return",
       "stack_out": [
         "app#0",
@@ -15552,7 +15701,7 @@
         "min_balance#0"
       ]
     },
-    "2243": {
+    "2283": {
       "block": "account_freeze_else_body@5",
       "stack_in": [
         "app#0",
@@ -15578,7 +15727,7 @@
         "0x66"
       ]
     },
-    "2245": {
+    "2285": {
       "op": "dig 1",
       "defined_out": [
         "0x66",
@@ -15596,7 +15745,7 @@
         "freeze_account#0 (copy)"
       ]
     },
-    "2247": {
+    "2287": {
       "op": "concat",
       "defined_out": [
         "map_prefixed_key%1#0"
@@ -15612,7 +15761,7 @@
         "map_prefixed_key%1#0"
       ]
     },
-    "2248": {
+    "2288": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -15630,7 +15779,7 @@
         "0"
       ]
     },
-    "2249": {
+    "2289": {
       "op": "box_create",
       "defined_out": [
         "created#0"
@@ -15646,7 +15795,7 @@
         "created#0"
       ]
     },
-    "2250": {
+    "2290": {
       "op": "bz account_freeze_after_if_else@8",
       "stack_out": [
         "app#0",
@@ -15658,7 +15807,7 @@
         "freeze_account#0"
       ]
     },
-    "2253": {
+    "2293": {
       "op": "dig 6",
       "defined_out": [
         "app#0"
@@ -15674,7 +15823,7 @@
         "app#0"
       ]
     },
-    "2255": {
+    "2295": {
       "op": "acct_params_get AcctMinBalance",
       "defined_out": [
         "app#0",
@@ -15693,7 +15842,7 @@
         "check%2#0"
       ]
     },
-    "2257": {
+    "2297": {
       "error": "account funded",
       "op": "assert // account funded",
       "stack_out": [
@@ -15707,7 +15856,7 @@
         "value%2#0"
       ]
     },
-    "2258": {
+    "2298": {
       "op": "dig 4",
       "defined_out": [
         "app#0",
@@ -15726,7 +15875,7 @@
         "min_balance#0"
       ]
     },
-    "2260": {
+    "2300": {
       "op": "-",
       "defined_out": [
         "app#0",
@@ -15744,7 +15893,7 @@
         "box_mbr#0"
       ]
     },
-    "2261": {
+    "2301": {
       "op": "bury 6",
       "defined_out": [
         "app#0",
@@ -15761,7 +15910,7 @@
         "freeze_account#0"
       ]
     },
-    "2263": {
+    "2303": {
       "op": "txn GroupIndex",
       "defined_out": [
         "app#0",
@@ -15780,7 +15929,7 @@
         "tmp%0#2"
       ]
     },
-    "2265": {
+    "2305": {
       "op": "bnz account_freeze_after_assert@11",
       "stack_out": [
         "app#0",
@@ -15792,7 +15941,7 @@
         "freeze_account#0"
       ]
     },
-    "2268": {
+    "2308": {
       "op": "bytec 23 // \"ERR:boxMbrUnfunded\"",
       "defined_out": [
         "\"ERR:boxMbrUnfunded\"",
@@ -15811,7 +15960,7 @@
         "\"ERR:boxMbrUnfunded\""
       ]
     },
-    "2270": {
+    "2310": {
       "op": "log",
       "stack_out": [
         "app#0",
@@ -15823,11 +15972,11 @@
         "freeze_account#0"
       ]
     },
-    "2271": {
+    "2311": {
       "error": "ERR:boxMbrUnfunded",
       "op": "err // ERR:boxMbrUnfunded"
     },
-    "2272": {
+    "2312": {
       "block": "account_freeze_after_assert@11",
       "stack_in": [
         "app#0",
@@ -15853,7 +16002,7 @@
         "tmp%2#0"
       ]
     },
-    "2274": {
+    "2314": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -15871,7 +16020,7 @@
         "1"
       ]
     },
-    "2275": {
+    "2315": {
       "op": "-",
       "defined_out": [
         "deposit#0"
@@ -15887,7 +16036,7 @@
         "deposit#0"
       ]
     },
-    "2276": {
+    "2316": {
       "op": "dup",
       "stack_out": [
         "app#0",
@@ -15901,7 +16050,7 @@
         "deposit#0"
       ]
     },
-    "2277": {
+    "2317": {
       "op": "bury 6",
       "defined_out": [
         "deposit#0"
@@ -15917,7 +16066,7 @@
         "deposit#0"
       ]
     },
-    "2279": {
+    "2319": {
       "op": "gtxns TypeEnum",
       "defined_out": [
         "deposit#0",
@@ -15934,7 +16083,7 @@
         "tmp%3#2"
       ]
     },
-    "2281": {
+    "2321": {
       "op": "intc_1 // pay",
       "defined_out": [
         "deposit#0",
@@ -15953,7 +16102,7 @@
         "pay"
       ]
     },
-    "2282": {
+    "2322": {
       "op": "==",
       "defined_out": [
         "deposit#0",
@@ -15970,7 +16119,7 @@
         "tmp%4#2"
       ]
     },
-    "2283": {
+    "2323": {
       "op": "bz account_freeze_bool_false@15",
       "stack_out": [
         "app#0",
@@ -15982,7 +16131,7 @@
         "freeze_account#0"
       ]
     },
-    "2286": {
+    "2326": {
       "op": "dig 4",
       "stack_out": [
         "app#0",
@@ -15995,7 +16144,7 @@
         "deposit#0"
       ]
     },
-    "2288": {
+    "2328": {
       "op": "gtxns Receiver",
       "defined_out": [
         "deposit#0",
@@ -16012,7 +16161,7 @@
         "tmp%5#2"
       ]
     },
-    "2290": {
+    "2330": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
         "deposit#0",
@@ -16031,7 +16180,7 @@
         "tmp%6#1"
       ]
     },
-    "2292": {
+    "2332": {
       "op": "==",
       "defined_out": [
         "deposit#0",
@@ -16048,7 +16197,7 @@
         "tmp%7#2"
       ]
     },
-    "2293": {
+    "2333": {
       "op": "bz account_freeze_bool_false@15",
       "stack_out": [
         "app#0",
@@ -16060,7 +16209,7 @@
         "freeze_account#0"
       ]
     },
-    "2296": {
+    "2336": {
       "op": "dig 4",
       "stack_out": [
         "app#0",
@@ -16073,7 +16222,7 @@
         "deposit#0"
       ]
     },
-    "2298": {
+    "2338": {
       "op": "gtxns Amount",
       "defined_out": [
         "deposit#0",
@@ -16090,7 +16239,7 @@
         "tmp%8#0"
       ]
     },
-    "2300": {
+    "2340": {
       "op": "dig 6",
       "defined_out": [
         "box_mbr#0",
@@ -16109,7 +16258,7 @@
         "box_mbr#0"
       ]
     },
-    "2302": {
+    "2342": {
       "op": ">=",
       "defined_out": [
         "box_mbr#0",
@@ -16127,7 +16276,7 @@
         "tmp%9#1"
       ]
     },
-    "2303": {
+    "2343": {
       "op": "bz account_freeze_bool_false@15",
       "stack_out": [
         "app#0",
@@ -16139,7 +16288,7 @@
         "freeze_account#0"
       ]
     },
-    "2306": {
+    "2346": {
       "op": "intc_1 // 1",
       "defined_out": [
         "and_result%0#0",
@@ -16157,7 +16306,7 @@
         "and_result%0#0"
       ]
     },
-    "2307": {
+    "2347": {
       "block": "account_freeze_bool_merge@16",
       "stack_in": [
         "app#0",
@@ -16181,7 +16330,7 @@
         "freeze_account#0"
       ]
     },
-    "2310": {
+    "2350": {
       "op": "bytec 23 // \"ERR:boxMbrUnfunded\"",
       "defined_out": [
         "\"ERR:boxMbrUnfunded\""
@@ -16197,7 +16346,7 @@
         "\"ERR:boxMbrUnfunded\""
       ]
     },
-    "2312": {
+    "2352": {
       "op": "log",
       "stack_out": [
         "app#0",
@@ -16209,11 +16358,11 @@
         "freeze_account#0"
       ]
     },
-    "2313": {
+    "2353": {
       "error": "ERR:boxMbrUnfunded",
       "op": "err // ERR:boxMbrUnfunded"
     },
-    "2314": {
+    "2354": {
       "block": "account_freeze_bool_false@15",
       "stack_in": [
         "app#0",
@@ -16239,10 +16388,10 @@
         "and_result%0#0"
       ]
     },
-    "2315": {
+    "2355": {
       "op": "b account_freeze_bool_merge@16"
     },
-    "2318": {
+    "2358": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.asset_destroy[routing]",
       "params": {},
       "block": "asset_destroy",
@@ -16255,7 +16404,7 @@
         "tmp%0#0"
       ]
     },
-    "2321": {
+    "2361": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -16266,7 +16415,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2322": {
+    "2362": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -16277,7 +16426,7 @@
         "len%0#0"
       ]
     },
-    "2323": {
+    "2363": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -16290,7 +16439,7 @@
         "1"
       ]
     },
-    "2324": {
+    "2364": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -16301,14 +16450,14 @@
         "eq%0#0"
       ]
     },
-    "2325": {
+    "2365": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2326": {
+    "2366": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -16317,7 +16466,7 @@
         "tmp%1#0"
       ]
     },
-    "2327": {
+    "2367": {
       "op": "txnas Assets",
       "defined_out": [
         "destroy_asset#0"
@@ -16326,7 +16475,7 @@
         "destroy_asset#0"
       ]
     },
-    "2329": {
+    "2369": {
       "op": "dup",
       "defined_out": [
         "destroy_asset#0"
@@ -16336,14 +16485,14 @@
         "destroy_asset#0"
       ]
     },
-    "2330": {
+    "2370": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2333": {
+    "2373": {
       "op": "txn Sender",
       "defined_out": [
         "destroy_asset#0",
@@ -16354,7 +16503,7 @@
         "tmp%0#1"
       ]
     },
-    "2335": {
+    "2375": {
       "op": "intc_0 // 0",
       "stack_out": [
         "destroy_asset#0",
@@ -16362,7 +16511,7 @@
         "0"
       ]
     },
-    "2336": {
+    "2376": {
       "op": "bytec 4 // \"manager_addr\"",
       "defined_out": [
         "\"manager_addr\"",
@@ -16377,7 +16526,7 @@
         "\"manager_addr\""
       ]
     },
-    "2338": {
+    "2378": {
       "op": "app_global_get_ex",
       "defined_out": [
         "destroy_asset#0",
@@ -16392,7 +16541,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "2339": {
+    "2379": {
       "error": "check self.manager_addr exists",
       "op": "assert // check self.manager_addr exists",
       "stack_out": [
@@ -16401,7 +16550,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2340": {
+    "2380": {
       "op": "==",
       "defined_out": [
         "destroy_asset#0",
@@ -16412,13 +16561,13 @@
         "tmp%1#1"
       ]
     },
-    "2341": {
+    "2381": {
       "op": "bnz asset_destroy_after_assert@3",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2344": {
+    "2384": {
       "op": "bytec 17 // \"ERR:unauthorizedManager\"",
       "defined_out": [
         "\"ERR:unauthorizedManager\"",
@@ -16429,17 +16578,17 @@
         "\"ERR:unauthorizedManager\""
       ]
     },
-    "2346": {
+    "2386": {
       "op": "log",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2347": {
+    "2387": {
       "error": "ERR:unauthorizedManager",
       "op": "err // ERR:unauthorizedManager"
     },
-    "2348": {
+    "2388": {
       "block": "asset_destroy_after_assert@3",
       "stack_in": [
         "destroy_asset#0"
@@ -16453,7 +16602,7 @@
         "destroy_asset#0 (copy)"
       ]
     },
-    "2349": {
+    "2389": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._issued_supply",
       "op": "callsub _issued_supply",
       "defined_out": [
@@ -16464,13 +16613,13 @@
         "tmp%2#1"
       ]
     },
-    "2352": {
+    "2392": {
       "op": "bz asset_destroy_after_assert@5",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2355": {
+    "2395": {
       "op": "pushbytes \"ERR:unitsIssued\"",
       "defined_out": [
         "\"ERR:unitsIssued\""
@@ -16480,17 +16629,17 @@
         "\"ERR:unitsIssued\""
       ]
     },
-    "2372": {
+    "2412": {
       "op": "log",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2373": {
+    "2413": {
       "error": "ERR:unitsIssued",
       "op": "err // ERR:unitsIssued"
     },
-    "2374": {
+    "2414": {
       "block": "asset_destroy_after_assert@5",
       "stack_in": [
         "destroy_asset#0"
@@ -16504,7 +16653,7 @@
         "tmp%4#0"
       ]
     },
-    "2376": {
+    "2416": {
       "op": "acct_params_get AcctTotalBoxes",
       "defined_out": [
         "check%0#0",
@@ -16516,7 +16665,7 @@
         "check%0#0"
       ]
     },
-    "2378": {
+    "2418": {
       "error": "account funded",
       "op": "assert // account funded",
       "stack_out": [
@@ -16524,13 +16673,13 @@
         "value%0#0"
       ]
     },
-    "2379": {
+    "2419": {
       "op": "bz asset_destroy_after_assert@7",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2382": {
+    "2422": {
       "op": "pushbytes \"ERR:freezeBoxesLeft\"",
       "defined_out": [
         "\"ERR:freezeBoxesLeft\""
@@ -16540,17 +16689,17 @@
         "\"ERR:freezeBoxesLeft\""
       ]
     },
-    "2403": {
+    "2443": {
       "op": "log",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2404": {
+    "2444": {
       "error": "ERR:freezeBoxesLeft",
       "op": "err // ERR:freezeBoxesLeft"
     },
-    "2405": {
+    "2445": {
       "block": "asset_destroy_after_assert@7",
       "stack_in": [
         "destroy_asset#0"
@@ -16564,7 +16713,7 @@
         "tmp%6#0"
       ]
     },
-    "2407": {
+    "2447": {
       "op": "global LatestTimestamp",
       "defined_out": [
         "tmp%6#0",
@@ -16576,7 +16725,7 @@
         "tmp%7#0"
       ]
     },
-    "2409": {
+    "2449": {
       "op": "dig 2",
       "defined_out": [
         "destroy_asset#0",
@@ -16591,7 +16740,7 @@
         "destroy_asset#0 (copy)"
       ]
     },
-    "2411": {
+    "2451": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -16606,7 +16755,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2412": {
+    "2452": {
       "op": "uncover 2",
       "stack_out": [
         "destroy_asset#0",
@@ -16615,7 +16764,7 @@
         "tmp%6#0"
       ]
     },
-    "2414": {
+    "2454": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -16630,7 +16779,7 @@
         "aggregate%val_as_bytes%1#0"
       ]
     },
-    "2415": {
+    "2455": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%1#0",
@@ -16643,7 +16792,7 @@
         "aggregate%head%1#0"
       ]
     },
-    "2416": {
+    "2456": {
       "op": "swap",
       "stack_out": [
         "destroy_asset#0",
@@ -16651,7 +16800,7 @@
         "tmp%7#0"
       ]
     },
-    "2417": {
+    "2457": {
       "op": "itob",
       "defined_out": [
         "aggregate%head%1#0",
@@ -16664,7 +16813,7 @@
         "aggregate%val_as_bytes%2#0"
       ]
     },
-    "2418": {
+    "2458": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%2#0",
@@ -16675,7 +16824,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2419": {
+    "2459": {
       "op": "pushbytes 0x9577f661 // method \"Arc20AssetDestroyed(uint64,uint64,uint64)\"",
       "defined_out": [
         "Method(Arc20AssetDestroyed(uint64,uint64,uint64))",
@@ -16688,7 +16837,7 @@
         "Method(Arc20AssetDestroyed(uint64,uint64,uint64))"
       ]
     },
-    "2425": {
+    "2465": {
       "op": "swap",
       "stack_out": [
         "destroy_asset#0",
@@ -16696,7 +16845,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2426": {
+    "2466": {
       "op": "concat",
       "defined_out": [
         "destroy_asset#0",
@@ -16707,20 +16856,20 @@
         "event%0#0"
       ]
     },
-    "2427": {
+    "2467": {
       "op": "log",
       "stack_out": [
         "destroy_asset#0"
       ]
     },
-    "2428": {
+    "2468": {
       "op": "itxn_begin"
     },
-    "2429": {
+    "2469": {
       "op": "itxn_field ConfigAsset",
       "stack_out": []
     },
-    "2431": {
+    "2471": {
       "op": "pushint 3 // acfg",
       "defined_out": [
         "acfg"
@@ -16729,11 +16878,11 @@
         "acfg"
       ]
     },
-    "2433": {
+    "2473": {
       "op": "itxn_field TypeEnum",
       "stack_out": []
     },
-    "2435": {
+    "2475": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -16742,14 +16891,14 @@
         "0"
       ]
     },
-    "2436": {
+    "2476": {
       "op": "itxn_field Fee",
       "stack_out": []
     },
-    "2438": {
+    "2478": {
       "op": "itxn_submit"
     },
-    "2439": {
+    "2479": {
       "op": "txn Sender",
       "defined_out": [
         "close_remainder_to#0"
@@ -16758,10 +16907,10 @@
         "close_remainder_to#0"
       ]
     },
-    "2441": {
+    "2481": {
       "op": "itxn_begin"
     },
-    "2442": {
+    "2482": {
       "op": "dup",
       "defined_out": [
         "close_remainder_to#0",
@@ -16772,30 +16921,30 @@
         "close_remainder_to#0 (copy)"
       ]
     },
-    "2443": {
+    "2483": {
       "op": "itxn_field CloseRemainderTo",
       "stack_out": [
         "close_remainder_to#0"
       ]
     },
-    "2445": {
+    "2485": {
       "op": "intc_0 // 0",
       "stack_out": [
         "close_remainder_to#0",
         "0"
       ]
     },
-    "2446": {
+    "2486": {
       "op": "itxn_field Amount",
       "stack_out": [
         "close_remainder_to#0"
       ]
     },
-    "2448": {
+    "2488": {
       "op": "itxn_field Receiver",
       "stack_out": []
     },
-    "2450": {
+    "2490": {
       "op": "intc_1 // pay",
       "defined_out": [
         "pay"
@@ -16804,24 +16953,24 @@
         "pay"
       ]
     },
-    "2451": {
+    "2491": {
       "op": "itxn_field TypeEnum",
       "stack_out": []
     },
-    "2453": {
+    "2493": {
       "op": "intc_0 // 0",
       "stack_out": [
         "0"
       ]
     },
-    "2454": {
+    "2494": {
       "op": "itxn_field Fee",
       "stack_out": []
     },
-    "2456": {
+    "2496": {
       "op": "itxn_submit"
     },
-    "2457": {
+    "2497": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -16830,11 +16979,11 @@
         "1"
       ]
     },
-    "2458": {
+    "2498": {
       "op": "return",
       "stack_out": []
     },
-    "2459": {
+    "2499": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.withdraw_excess_algo[routing]",
       "params": {},
       "block": "withdraw_excess_algo",
@@ -16847,7 +16996,7 @@
         "tmp%0#0"
       ]
     },
-    "2461": {
+    "2501": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -16858,7 +17007,7 @@
         "0"
       ]
     },
-    "2462": {
+    "2502": {
       "op": "bytec 4 // \"manager_addr\"",
       "defined_out": [
         "\"manager_addr\"",
@@ -16871,7 +17020,7 @@
         "\"manager_addr\""
       ]
     },
-    "2464": {
+    "2504": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -16884,7 +17033,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "2465": {
+    "2505": {
       "error": "check self.manager_addr exists",
       "op": "assert // check self.manager_addr exists",
       "stack_out": [
@@ -16892,7 +17041,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2466": {
+    "2506": {
       "op": "==",
       "defined_out": [
         "tmp%1#0"
@@ -16901,11 +17050,11 @@
         "tmp%1#0"
       ]
     },
-    "2467": {
+    "2507": {
       "op": "bnz withdraw_excess_algo_after_assert@3",
       "stack_out": []
     },
-    "2470": {
+    "2510": {
       "op": "bytec 17 // \"ERR:unauthorizedManager\"",
       "defined_out": [
         "\"ERR:unauthorizedManager\""
@@ -16914,15 +17063,15 @@
         "\"ERR:unauthorizedManager\""
       ]
     },
-    "2472": {
+    "2512": {
       "op": "log",
       "stack_out": []
     },
-    "2473": {
+    "2513": {
       "error": "ERR:unauthorizedManager",
       "op": "err // ERR:unauthorizedManager"
     },
-    "2474": {
+    "2514": {
       "block": "withdraw_excess_algo_after_assert@3",
       "stack_in": [],
       "op": "global CurrentApplicationAddress",
@@ -16933,7 +17082,7 @@
         "app#0"
       ]
     },
-    "2476": {
+    "2516": {
       "op": "txn Sender",
       "defined_out": [
         "app#0",
@@ -16944,7 +17093,7 @@
         "tmp%3#0"
       ]
     },
-    "2478": {
+    "2518": {
       "op": "dig 1",
       "defined_out": [
         "app#0",
@@ -16957,7 +17106,7 @@
         "app#0 (copy)"
       ]
     },
-    "2480": {
+    "2520": {
       "op": "acct_params_get AcctBalance",
       "defined_out": [
         "app#0",
@@ -16972,7 +17121,7 @@
         "check%0#0"
       ]
     },
-    "2482": {
+    "2522": {
       "error": "account funded",
       "op": "assert // account funded",
       "stack_out": [
@@ -16981,7 +17130,7 @@
         "value%0#0"
       ]
     },
-    "2483": {
+    "2523": {
       "op": "uncover 2",
       "stack_out": [
         "tmp%3#0",
@@ -16989,7 +17138,7 @@
         "app#0"
       ]
     },
-    "2485": {
+    "2525": {
       "op": "acct_params_get AcctMinBalance",
       "defined_out": [
         "check%1#0",
@@ -17004,7 +17153,7 @@
         "check%1#0"
       ]
     },
-    "2487": {
+    "2527": {
       "error": "account funded",
       "op": "assert // account funded",
       "stack_out": [
@@ -17013,7 +17162,7 @@
         "value%1#0"
       ]
     },
-    "2488": {
+    "2528": {
       "op": "-",
       "defined_out": [
         "tmp%3#0",
@@ -17024,12 +17173,12 @@
         "tmp%4#0"
       ]
     },
-    "2489": {
+    "2529": {
       "callsub": "smart_contracts.avm_library.inner_payment",
       "op": "callsub inner_payment",
       "stack_out": []
     },
-    "2492": {
+    "2532": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -17038,11 +17187,11 @@
         "1"
       ]
     },
-    "2493": {
+    "2533": {
       "op": "return",
       "stack_out": []
     },
-    "2494": {
+    "2534": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.get_asset_config[routing]",
       "params": {},
       "block": "get_asset_config",
@@ -17055,7 +17204,7 @@
         "tmp%0#0"
       ]
     },
-    "2497": {
+    "2537": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -17066,7 +17215,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2498": {
+    "2538": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -17077,7 +17226,7 @@
         "len%0#0"
       ]
     },
-    "2499": {
+    "2539": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -17090,7 +17239,7 @@
         "1"
       ]
     },
-    "2500": {
+    "2540": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -17101,14 +17250,14 @@
         "eq%0#0"
       ]
     },
-    "2501": {
+    "2541": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2502": {
+    "2542": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -17117,7 +17266,7 @@
         "tmp%1#0"
       ]
     },
-    "2503": {
+    "2543": {
       "op": "txnas Assets",
       "defined_out": [
         "asset#0"
@@ -17126,19 +17275,19 @@
         "asset#0"
       ]
     },
-    "2505": {
+    "2545": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": []
     },
-    "2508": {
+    "2548": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._asset_config",
       "op": "callsub _asset_config",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2511": {
+    "2551": {
       "op": "bytec 10 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
@@ -17149,14 +17298,14 @@
         "0x151f7c75"
       ]
     },
-    "2513": {
+    "2553": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "tmp%0#0"
       ]
     },
-    "2514": {
+    "2554": {
       "op": "concat",
       "defined_out": [
         "tmp%4#0"
@@ -17165,21 +17314,21 @@
         "tmp%4#0"
       ]
     },
-    "2515": {
+    "2555": {
       "op": "log",
       "stack_out": []
     },
-    "2516": {
+    "2556": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "2517": {
+    "2557": {
       "op": "return",
       "stack_out": []
     },
-    "2518": {
+    "2558": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.get_asset_is_frozen[routing]",
       "params": {},
       "block": "get_asset_is_frozen",
@@ -17192,7 +17341,7 @@
         "tmp%0#0"
       ]
     },
-    "2521": {
+    "2561": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -17203,7 +17352,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2522": {
+    "2562": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -17214,7 +17363,7 @@
         "len%0#0"
       ]
     },
-    "2523": {
+    "2563": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -17227,7 +17376,7 @@
         "1"
       ]
     },
-    "2524": {
+    "2564": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -17238,14 +17387,14 @@
         "eq%0#0"
       ]
     },
-    "2525": {
+    "2565": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2526": {
+    "2566": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -17254,7 +17403,7 @@
         "tmp%1#0"
       ]
     },
-    "2527": {
+    "2567": {
       "op": "txnas Assets",
       "defined_out": [
         "freeze_asset#0"
@@ -17263,12 +17412,12 @@
         "freeze_asset#0"
       ]
     },
-    "2529": {
+    "2569": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": []
     },
-    "2532": {
+    "2572": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -17277,7 +17426,7 @@
         "0"
       ]
     },
-    "2533": {
+    "2573": {
       "op": "bytec 6 // \"global_frozen\"",
       "defined_out": [
         "\"global_frozen\"",
@@ -17288,7 +17437,7 @@
         "\"global_frozen\""
       ]
     },
-    "2535": {
+    "2575": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -17299,14 +17448,14 @@
         "maybe_exists%0#0"
       ]
     },
-    "2536": {
+    "2576": {
       "error": "check self.global_frozen exists",
       "op": "assert // check self.global_frozen exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "2537": {
+    "2577": {
       "op": "bytec 11 // 0x00",
       "defined_out": [
         "0x00",
@@ -17317,7 +17466,7 @@
         "0x00"
       ]
     },
-    "2539": {
+    "2579": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -17325,7 +17474,7 @@
         "0"
       ]
     },
-    "2540": {
+    "2580": {
       "op": "uncover 2",
       "stack_out": [
         "0x00",
@@ -17333,7 +17482,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2542": {
+    "2582": {
       "op": "setbit",
       "defined_out": [
         "aggregate%encoded_bool%0#0"
@@ -17342,7 +17491,7 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2543": {
+    "2583": {
       "op": "bytec 10 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
@@ -17353,14 +17502,14 @@
         "0x151f7c75"
       ]
     },
-    "2545": {
+    "2585": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2546": {
+    "2586": {
       "op": "concat",
       "defined_out": [
         "tmp%5#0"
@@ -17369,21 +17518,21 @@
         "tmp%5#0"
       ]
     },
-    "2547": {
+    "2587": {
       "op": "log",
       "stack_out": []
     },
-    "2548": {
+    "2588": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "2549": {
+    "2589": {
       "op": "return",
       "stack_out": []
     },
-    "2550": {
+    "2590": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.get_account_is_frozen[routing]",
       "params": {},
       "block": "get_account_is_frozen",
@@ -17396,7 +17545,7 @@
         "tmp%0#0"
       ]
     },
-    "2553": {
+    "2593": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -17407,7 +17556,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2554": {
+    "2594": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -17418,7 +17567,7 @@
         "len%0#0"
       ]
     },
-    "2555": {
+    "2595": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -17431,7 +17580,7 @@
         "1"
       ]
     },
-    "2556": {
+    "2596": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -17442,14 +17591,14 @@
         "eq%0#0"
       ]
     },
-    "2557": {
+    "2597": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2558": {
+    "2598": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -17458,7 +17607,7 @@
         "tmp%1#0"
       ]
     },
-    "2559": {
+    "2599": {
       "op": "txnas Assets",
       "defined_out": [
         "freeze_asset#0"
@@ -17467,7 +17616,7 @@
         "freeze_asset#0"
       ]
     },
-    "2561": {
+    "2601": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "freeze_asset#0",
@@ -17478,7 +17627,7 @@
         "tmp%3#0"
       ]
     },
-    "2564": {
+    "2604": {
       "op": "dup",
       "defined_out": [
         "freeze_asset#0",
@@ -17491,7 +17640,7 @@
         "tmp%3#0 (copy)"
       ]
     },
-    "2565": {
+    "2605": {
       "op": "len",
       "defined_out": [
         "freeze_asset#0",
@@ -17504,7 +17653,7 @@
         "len%1#0"
       ]
     },
-    "2566": {
+    "2606": {
       "op": "intc_1 // 1",
       "stack_out": [
         "freeze_asset#0",
@@ -17513,7 +17662,7 @@
         "1"
       ]
     },
-    "2567": {
+    "2607": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -17526,7 +17675,7 @@
         "eq%1#0"
       ]
     },
-    "2568": {
+    "2608": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
@@ -17534,7 +17683,7 @@
         "tmp%3#0"
       ]
     },
-    "2569": {
+    "2609": {
       "op": "btoi",
       "defined_out": [
         "freeze_asset#0",
@@ -17545,7 +17694,7 @@
         "tmp%4#0"
       ]
     },
-    "2570": {
+    "2610": {
       "op": "txnas Accounts",
       "defined_out": [
         "freeze_account#0",
@@ -17556,21 +17705,21 @@
         "freeze_account#0"
       ]
     },
-    "2572": {
+    "2612": {
       "op": "swap",
       "stack_out": [
         "freeze_account#0",
         "freeze_asset#0"
       ]
     },
-    "2573": {
+    "2613": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": [
         "freeze_account#0"
       ]
     },
-    "2576": {
+    "2616": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._is_frozen",
       "op": "callsub _is_frozen",
       "defined_out": [
@@ -17580,7 +17729,7 @@
         "tmp%0#1"
       ]
     },
-    "2579": {
+    "2619": {
       "op": "bytec 11 // 0x00",
       "defined_out": [
         "0x00",
@@ -17591,7 +17740,7 @@
         "0x00"
       ]
     },
-    "2581": {
+    "2621": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -17604,7 +17753,7 @@
         "0"
       ]
     },
-    "2582": {
+    "2622": {
       "op": "uncover 2",
       "stack_out": [
         "0x00",
@@ -17612,7 +17761,7 @@
         "tmp%0#1"
       ]
     },
-    "2584": {
+    "2624": {
       "op": "setbit",
       "defined_out": [
         "aggregate%encoded_bool%0#0"
@@ -17621,7 +17770,7 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2585": {
+    "2625": {
       "op": "bytec 10 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
@@ -17632,14 +17781,14 @@
         "0x151f7c75"
       ]
     },
-    "2587": {
+    "2627": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2588": {
+    "2628": {
       "op": "concat",
       "defined_out": [
         "tmp%8#0"
@@ -17648,21 +17797,21 @@
         "tmp%8#0"
       ]
     },
-    "2589": {
+    "2629": {
       "op": "log",
       "stack_out": []
     },
-    "2590": {
+    "2630": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "2591": {
+    "2631": {
       "op": "return",
       "stack_out": []
     },
-    "2592": {
+    "2632": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa.get_circulating_supply[routing]",
       "params": {},
       "block": "get_circulating_supply",
@@ -17675,7 +17824,7 @@
         "tmp%0#0"
       ]
     },
-    "2595": {
+    "2635": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -17686,7 +17835,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "2596": {
+    "2636": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -17697,7 +17846,7 @@
         "len%0#0"
       ]
     },
-    "2597": {
+    "2637": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -17710,7 +17859,7 @@
         "1"
       ]
     },
-    "2598": {
+    "2638": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -17721,14 +17870,14 @@
         "eq%0#0"
       ]
     },
-    "2599": {
+    "2639": {
       "error": "invalid number of bytes for arc4.uint8",
       "op": "assert // invalid number of bytes for arc4.uint8",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "2600": {
+    "2640": {
       "op": "btoi",
       "defined_out": [
         "tmp%1#0"
@@ -17737,7 +17886,7 @@
         "tmp%1#0"
       ]
     },
-    "2601": {
+    "2641": {
       "op": "txnas Assets",
       "defined_out": [
         "asset#0"
@@ -17746,7 +17895,7 @@
         "asset#0"
       ]
     },
-    "2603": {
+    "2643": {
       "op": "dup",
       "defined_out": [
         "asset#0",
@@ -17757,14 +17906,14 @@
         "asset#0 (copy)"
       ]
     },
-    "2604": {
+    "2644": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "op": "callsub _assert_common_preconditions",
       "stack_out": [
         "asset#0"
       ]
     },
-    "2607": {
+    "2647": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._issued_supply",
       "op": "callsub _issued_supply",
       "defined_out": [
@@ -17774,7 +17923,7 @@
         "tmp%0#2"
       ]
     },
-    "2610": {
+    "2650": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0"
@@ -17783,7 +17932,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2611": {
+    "2651": {
       "op": "bytec 10 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
@@ -17794,14 +17943,14 @@
         "0x151f7c75"
       ]
     },
-    "2613": {
+    "2653": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2614": {
+    "2654": {
       "op": "concat",
       "defined_out": [
         "tmp%5#0"
@@ -17810,21 +17959,21 @@
         "tmp%5#0"
       ]
     },
-    "2615": {
+    "2655": {
       "op": "log",
       "stack_out": []
     },
-    "2616": {
+    "2656": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "2617": {
+    "2657": {
       "op": "return",
       "stack_out": []
     },
-    "2618": {
+    "2658": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._issued_supply",
       "params": {
         "ctrl_asset#0": "uint64"
@@ -17833,7 +17982,7 @@
       "stack_in": [],
       "op": "proto 1 1"
     },
-    "2621": {
+    "2661": {
       "op": "frame_dig -1",
       "defined_out": [
         "ctrl_asset#0 (copy)"
@@ -17842,7 +17991,7 @@
         "ctrl_asset#0 (copy)"
       ]
     },
-    "2623": {
+    "2663": {
       "op": "asset_params_get AssetTotal",
       "defined_out": [
         "check%0#0",
@@ -17853,14 +18002,14 @@
         "check%0#0"
       ]
     },
-    "2625": {
+    "2665": {
       "error": "asset exists",
       "op": "assert // asset exists",
       "stack_out": [
         "value%0#0"
       ]
     },
-    "2626": {
+    "2666": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
         "tmp%0#0",
@@ -17871,7 +18020,7 @@
         "tmp%0#0"
       ]
     },
-    "2628": {
+    "2668": {
       "op": "frame_dig -1",
       "stack_out": [
         "value%0#0",
@@ -17879,7 +18028,7 @@
         "ctrl_asset#0 (copy)"
       ]
     },
-    "2630": {
+    "2670": {
       "op": "asset_holding_get AssetBalance",
       "defined_out": [
         "check%1#0",
@@ -17892,7 +18041,7 @@
         "check%1#0"
       ]
     },
-    "2632": {
+    "2672": {
       "error": "account opted into asset",
       "op": "assert // account opted into asset",
       "stack_out": [
@@ -17900,7 +18049,7 @@
         "value%1#0"
       ]
     },
-    "2633": {
+    "2673": {
       "op": "-",
       "defined_out": [
         "tmp%1#0"
@@ -17909,11 +18058,11 @@
         "tmp%1#0"
       ]
     },
-    "2634": {
+    "2674": {
       "retsub": true,
       "op": "retsub"
     },
-    "2635": {
+    "2675": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._assert_common_preconditions",
       "params": {
         "asset#0": "uint64"
@@ -17922,7 +18071,7 @@
       "stack_in": [],
       "op": "proto 1 0"
     },
-    "2638": {
+    "2678": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -17931,7 +18080,7 @@
         "0"
       ]
     },
-    "2639": {
+    "2679": {
       "op": "bytec_1 // \"smart_asa_id\"",
       "defined_out": [
         "\"smart_asa_id\"",
@@ -17942,7 +18091,7 @@
         "\"smart_asa_id\""
       ]
     },
-    "2640": {
+    "2680": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -17953,18 +18102,18 @@
         "maybe_exists%0#0"
       ]
     },
-    "2641": {
+    "2681": {
       "error": "check self.smart_asa_id exists",
       "op": "assert // check self.smart_asa_id exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "2642": {
+    "2682": {
       "op": "bnz _assert_common_preconditions_after_assert@2",
       "stack_out": []
     },
-    "2645": {
+    "2685": {
       "op": "pushbytes \"ERR:ctrlAsaNotExist\"",
       "defined_out": [
         "\"ERR:ctrlAsaNotExist\""
@@ -17973,15 +18122,15 @@
         "\"ERR:ctrlAsaNotExist\""
       ]
     },
-    "2666": {
+    "2706": {
       "op": "log",
       "stack_out": []
     },
-    "2667": {
+    "2707": {
       "error": "ERR:ctrlAsaNotExist",
       "op": "err // ERR:ctrlAsaNotExist"
     },
-    "2668": {
+    "2708": {
       "block": "_assert_common_preconditions_after_assert@2",
       "stack_in": [],
       "op": "intc_0 // 0",
@@ -17992,7 +18141,7 @@
         "0"
       ]
     },
-    "2669": {
+    "2709": {
       "op": "bytec_1 // \"smart_asa_id\"",
       "defined_out": [
         "\"smart_asa_id\"",
@@ -18003,7 +18152,7 @@
         "\"smart_asa_id\""
       ]
     },
-    "2670": {
+    "2710": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%1#0",
@@ -18014,14 +18163,14 @@
         "maybe_exists%1#0"
       ]
     },
-    "2671": {
+    "2711": {
       "error": "check self.smart_asa_id exists",
       "op": "assert // check self.smart_asa_id exists",
       "stack_out": [
         "maybe_value%1#0"
       ]
     },
-    "2672": {
+    "2712": {
       "op": "frame_dig -1",
       "defined_out": [
         "asset#0 (copy)",
@@ -18032,7 +18181,7 @@
         "asset#0 (copy)"
       ]
     },
-    "2674": {
+    "2714": {
       "op": "==",
       "defined_out": [
         "tmp%1#0"
@@ -18041,11 +18190,11 @@
         "tmp%1#0"
       ]
     },
-    "2675": {
+    "2715": {
       "op": "bnz _assert_common_preconditions_after_assert@4",
       "stack_out": []
     },
-    "2678": {
+    "2718": {
       "op": "pushbytes \"ERR:ctrlAsaInvalid\"",
       "defined_out": [
         "\"ERR:ctrlAsaInvalid\""
@@ -18054,21 +18203,21 @@
         "\"ERR:ctrlAsaInvalid\""
       ]
     },
-    "2698": {
+    "2738": {
       "op": "log",
       "stack_out": []
     },
-    "2699": {
+    "2739": {
       "error": "ERR:ctrlAsaInvalid",
       "op": "err // ERR:ctrlAsaInvalid"
     },
-    "2700": {
+    "2740": {
       "block": "_assert_common_preconditions_after_assert@4",
       "stack_in": [],
       "retsub": true,
       "op": "retsub"
     },
-    "2701": {
+    "2741": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._is_frozen",
       "params": {
         "account#0": "bytes"
@@ -18077,7 +18226,7 @@
       "stack_in": [],
       "op": "proto 1 1"
     },
-    "2704": {
+    "2744": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -18086,7 +18235,7 @@
         "0"
       ]
     },
-    "2705": {
+    "2745": {
       "op": "bytec 9 // \"default_frozen\"",
       "defined_out": [
         "\"default_frozen\"",
@@ -18097,7 +18246,7 @@
         "\"default_frozen\""
       ]
     },
-    "2707": {
+    "2747": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -18108,14 +18257,14 @@
         "maybe_exists%0#0"
       ]
     },
-    "2708": {
+    "2748": {
       "error": "check self.default_frozen exists",
       "op": "assert // check self.default_frozen exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "2709": {
+    "2749": {
       "op": "bytec 19 // 0x66",
       "defined_out": [
         "0x66",
@@ -18126,7 +18275,7 @@
         "0x66"
       ]
     },
-    "2711": {
+    "2751": {
       "op": "frame_dig -1",
       "defined_out": [
         "0x66",
@@ -18139,7 +18288,7 @@
         "account#0 (copy)"
       ]
     },
-    "2713": {
+    "2753": {
       "op": "concat",
       "defined_out": [
         "map_prefixed_key%0#0",
@@ -18150,7 +18299,7 @@
         "map_prefixed_key%0#0"
       ]
     },
-    "2714": {
+    "2754": {
       "op": "box_len",
       "defined_out": [
         "_%0#0",
@@ -18163,14 +18312,14 @@
         "maybe_exists%1#0"
       ]
     },
-    "2715": {
+    "2755": {
       "op": "bury 1",
       "stack_out": [
         "maybe_value%0#0",
         "maybe_exists%1#0"
       ]
     },
-    "2717": {
+    "2757": {
       "op": "!=",
       "defined_out": [
         "tmp%0#0"
@@ -18179,11 +18328,11 @@
         "tmp%0#0"
       ]
     },
-    "2718": {
+    "2758": {
       "retsub": true,
       "op": "retsub"
     },
-    "2719": {
+    "2759": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._assert_reserve_not_frozen",
       "params": {},
       "block": "_assert_reserve_not_frozen",
@@ -18196,7 +18345,7 @@
         "0"
       ]
     },
-    "2720": {
+    "2760": {
       "op": "bytec_0 // \"reserve_addr\"",
       "defined_out": [
         "\"reserve_addr\"",
@@ -18207,7 +18356,7 @@
         "\"reserve_addr\""
       ]
     },
-    "2721": {
+    "2761": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -18218,14 +18367,14 @@
         "maybe_exists%0#0"
       ]
     },
-    "2722": {
+    "2762": {
       "error": "check self.reserve_addr exists",
       "op": "assert // check self.reserve_addr exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "2723": {
+    "2763": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._is_frozen",
       "op": "callsub _is_frozen",
       "defined_out": [
@@ -18235,11 +18384,11 @@
         "tmp%0#0"
       ]
     },
-    "2726": {
+    "2766": {
       "op": "bz _assert_reserve_not_frozen_after_assert@2",
       "stack_out": []
     },
-    "2729": {
+    "2769": {
       "op": "pushbytes \"ERR:reserveFrozen\"",
       "defined_out": [
         "\"ERR:reserveFrozen\""
@@ -18248,21 +18397,21 @@
         "\"ERR:reserveFrozen\""
       ]
     },
-    "2748": {
+    "2788": {
       "op": "log",
       "stack_out": []
     },
-    "2749": {
+    "2789": {
       "error": "ERR:reserveFrozen",
       "op": "err // ERR:reserveFrozen"
     },
-    "2750": {
+    "2790": {
       "block": "_assert_reserve_not_frozen_after_assert@2",
       "stack_in": [],
       "retsub": true,
       "op": "retsub"
     },
-    "2751": {
+    "2791": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._assert_valid_metadata_hash",
       "params": {
         "metadata_hash#0": "bytes"
@@ -18271,7 +18420,7 @@
       "stack_in": [],
       "op": "proto 1 0"
     },
-    "2754": {
+    "2794": {
       "op": "frame_dig -1",
       "defined_out": [
         "metadata_hash#0 (copy)"
@@ -18280,7 +18429,7 @@
         "metadata_hash#0 (copy)"
       ]
     },
-    "2756": {
+    "2796": {
       "op": "len",
       "defined_out": [
         "tmp%0#0"
@@ -18289,7 +18438,7 @@
         "tmp%0#0"
       ]
     },
-    "2757": {
+    "2797": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -18300,7 +18449,7 @@
         "32"
       ]
     },
-    "2758": {
+    "2798": {
       "op": "==",
       "defined_out": [
         "tmp%1#0"
@@ -18309,11 +18458,11 @@
         "tmp%1#0"
       ]
     },
-    "2759": {
+    "2799": {
       "op": "bnz _assert_valid_metadata_hash_after_assert@2",
       "stack_out": []
     },
-    "2762": {
+    "2802": {
       "op": "pushbytes \"ERR:metadataHashInvalid\"",
       "defined_out": [
         "\"ERR:metadataHashInvalid\""
@@ -18322,21 +18471,21 @@
         "\"ERR:metadataHashInvalid\""
       ]
     },
-    "2787": {
+    "2827": {
       "op": "log",
       "stack_out": []
     },
-    "2788": {
+    "2828": {
       "error": "ERR:metadataHashInvalid",
       "op": "err // ERR:metadataHashInvalid"
     },
-    "2789": {
+    "2829": {
       "block": "_assert_valid_metadata_hash_after_assert@2",
       "stack_in": [],
       "retsub": true,
       "op": "retsub"
     },
-    "2790": {
+    "2830": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._configure_smart_asa",
       "params": {
         "total#0": "uint64",
@@ -18354,7 +18503,7 @@
       "stack_in": [],
       "op": "proto 10 0"
     },
-    "2793": {
+    "2833": {
       "op": "bytec 8 // \"total\"",
       "defined_out": [
         "\"total\""
@@ -18363,7 +18512,7 @@
         "\"total\""
       ]
     },
-    "2795": {
+    "2835": {
       "op": "frame_dig -10",
       "defined_out": [
         "\"total\"",
@@ -18374,11 +18523,11 @@
         "total#0 (copy)"
       ]
     },
-    "2797": {
+    "2837": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2798": {
+    "2838": {
       "op": "bytec 12 // \"decimals\"",
       "defined_out": [
         "\"decimals\""
@@ -18387,7 +18536,7 @@
         "\"decimals\""
       ]
     },
-    "2800": {
+    "2840": {
       "op": "frame_dig -9",
       "defined_out": [
         "\"decimals\"",
@@ -18398,11 +18547,11 @@
         "decimals#0 (copy)"
       ]
     },
-    "2802": {
+    "2842": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2803": {
+    "2843": {
       "op": "bytec 13 // \"unit_name\"",
       "defined_out": [
         "\"unit_name\""
@@ -18411,7 +18560,7 @@
         "\"unit_name\""
       ]
     },
-    "2805": {
+    "2845": {
       "op": "frame_dig -8",
       "defined_out": [
         "\"unit_name\"",
@@ -18422,11 +18571,11 @@
         "unit_name#0 (copy)"
       ]
     },
-    "2807": {
+    "2847": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2808": {
+    "2848": {
       "op": "bytec 14 // \"name\"",
       "defined_out": [
         "\"name\""
@@ -18435,7 +18584,7 @@
         "\"name\""
       ]
     },
-    "2810": {
+    "2850": {
       "op": "frame_dig -7",
       "defined_out": [
         "\"name\"",
@@ -18446,11 +18595,11 @@
         "name#0 (copy)"
       ]
     },
-    "2812": {
+    "2852": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2813": {
+    "2853": {
       "op": "bytec 15 // \"url\"",
       "defined_out": [
         "\"url\""
@@ -18459,7 +18608,7 @@
         "\"url\""
       ]
     },
-    "2815": {
+    "2855": {
       "op": "frame_dig -6",
       "defined_out": [
         "\"url\"",
@@ -18470,11 +18619,11 @@
         "url#0 (copy)"
       ]
     },
-    "2817": {
+    "2857": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2818": {
+    "2858": {
       "op": "bytec 16 // \"metadata_hash\"",
       "defined_out": [
         "\"metadata_hash\""
@@ -18483,7 +18632,7 @@
         "\"metadata_hash\""
       ]
     },
-    "2820": {
+    "2860": {
       "op": "frame_dig -5",
       "defined_out": [
         "\"metadata_hash\"",
@@ -18494,11 +18643,11 @@
         "metadata_hash#0 (copy)"
       ]
     },
-    "2822": {
+    "2862": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2823": {
+    "2863": {
       "op": "bytec 4 // \"manager_addr\"",
       "defined_out": [
         "\"manager_addr\""
@@ -18507,7 +18656,7 @@
         "\"manager_addr\""
       ]
     },
-    "2825": {
+    "2865": {
       "op": "frame_dig -4",
       "defined_out": [
         "\"manager_addr\"",
@@ -18518,11 +18667,11 @@
         "manager_addr#0 (copy)"
       ]
     },
-    "2827": {
+    "2867": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2828": {
+    "2868": {
       "op": "bytec_0 // \"reserve_addr\"",
       "defined_out": [
         "\"reserve_addr\""
@@ -18531,7 +18680,7 @@
         "\"reserve_addr\""
       ]
     },
-    "2829": {
+    "2869": {
       "op": "frame_dig -3",
       "defined_out": [
         "\"reserve_addr\"",
@@ -18542,11 +18691,11 @@
         "reserve_addr#0 (copy)"
       ]
     },
-    "2831": {
+    "2871": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2832": {
+    "2872": {
       "op": "bytec_3 // \"freeze_addr\"",
       "defined_out": [
         "\"freeze_addr\""
@@ -18555,7 +18704,7 @@
         "\"freeze_addr\""
       ]
     },
-    "2833": {
+    "2873": {
       "op": "frame_dig -2",
       "defined_out": [
         "\"freeze_addr\"",
@@ -18566,11 +18715,11 @@
         "freeze_addr#0 (copy)"
       ]
     },
-    "2835": {
+    "2875": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2836": {
+    "2876": {
       "op": "bytec 5 // \"clawback_addr\"",
       "defined_out": [
         "\"clawback_addr\""
@@ -18579,7 +18728,7 @@
         "\"clawback_addr\""
       ]
     },
-    "2838": {
+    "2878": {
       "op": "frame_dig -1",
       "defined_out": [
         "\"clawback_addr\"",
@@ -18590,11 +18739,11 @@
         "clawback_addr#0 (copy)"
       ]
     },
-    "2840": {
+    "2880": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "2841": {
+    "2881": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -18603,7 +18752,7 @@
         "0"
       ]
     },
-    "2842": {
+    "2882": {
       "op": "bytec_1 // \"smart_asa_id\"",
       "defined_out": [
         "\"smart_asa_id\"",
@@ -18614,7 +18763,7 @@
         "\"smart_asa_id\""
       ]
     },
-    "2843": {
+    "2883": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -18625,14 +18774,14 @@
         "maybe_exists%0#0"
       ]
     },
-    "2844": {
+    "2884": {
       "error": "check self.smart_asa_id exists",
       "op": "assert // check self.smart_asa_id exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "2845": {
+    "2885": {
       "op": "global Round",
       "defined_out": [
         "maybe_value%0#0",
@@ -18643,7 +18792,7 @@
         "tmp%0#0"
       ]
     },
-    "2847": {
+    "2887": {
       "op": "global LatestTimestamp",
       "defined_out": [
         "maybe_value%0#0",
@@ -18656,7 +18805,7 @@
         "tmp%1#0"
       ]
     },
-    "2849": {
+    "2889": {
       "callsub": "smart_contracts.smart_asa.contract.SmartAsa._asset_config",
       "op": "callsub _asset_config",
       "defined_out": [
@@ -18672,7 +18821,7 @@
         "tmp%2#0"
       ]
     },
-    "2852": {
+    "2892": {
       "op": "uncover 3",
       "stack_out": [
         "tmp%0#0",
@@ -18681,7 +18830,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2854": {
+    "2894": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -18696,7 +18845,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2855": {
+    "2895": {
       "op": "uncover 3",
       "stack_out": [
         "tmp%1#0",
@@ -18705,7 +18854,7 @@
         "tmp%0#0"
       ]
     },
-    "2857": {
+    "2897": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -18720,7 +18869,7 @@
         "aggregate%val_as_bytes%1#0"
       ]
     },
-    "2858": {
+    "2898": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%1#0",
@@ -18733,7 +18882,7 @@
         "aggregate%head%1#0"
       ]
     },
-    "2859": {
+    "2899": {
       "op": "uncover 2",
       "stack_out": [
         "tmp%2#0",
@@ -18741,7 +18890,7 @@
         "tmp%1#0"
       ]
     },
-    "2861": {
+    "2901": {
       "op": "itob",
       "defined_out": [
         "aggregate%head%1#0",
@@ -18754,7 +18903,7 @@
         "aggregate%val_as_bytes%2#0"
       ]
     },
-    "2862": {
+    "2902": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%2#0",
@@ -18765,7 +18914,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2863": {
+    "2903": {
       "op": "pushbytes 0x001a",
       "defined_out": [
         "0x001a",
@@ -18778,7 +18927,7 @@
         "0x001a"
       ]
     },
-    "2867": {
+    "2907": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%3#0",
@@ -18789,14 +18938,14 @@
         "aggregate%head%3#0"
       ]
     },
-    "2868": {
+    "2908": {
       "op": "swap",
       "stack_out": [
         "aggregate%head%3#0",
         "tmp%2#0"
       ]
     },
-    "2869": {
+    "2909": {
       "op": "concat",
       "defined_out": [
         "aggregate%concat%0#0"
@@ -18805,7 +18954,7 @@
         "aggregate%concat%0#0"
       ]
     },
-    "2870": {
+    "2910": {
       "op": "pushbytes 0xd2976be4 // method \"Arc20AssetConfigured(uint64,uint64,uint64,(uint64,uint32,bool,string,string,string,byte[],address,address,address,address))\"",
       "defined_out": [
         "Method(Arc20AssetConfigured(uint64,uint64,uint64,(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)))",
@@ -18816,14 +18965,14 @@
         "Method(Arc20AssetConfigured(uint64,uint64,uint64,(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)))"
       ]
     },
-    "2876": {
+    "2916": {
       "op": "swap",
       "stack_out": [
         "Method(Arc20AssetConfigured(uint64,uint64,uint64,(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)))",
         "aggregate%concat%0#0"
       ]
     },
-    "2877": {
+    "2917": {
       "op": "concat",
       "defined_out": [
         "event%0#0"
@@ -18832,15 +18981,15 @@
         "event%0#0"
       ]
     },
-    "2878": {
+    "2918": {
       "op": "log",
       "stack_out": []
     },
-    "2879": {
+    "2919": {
       "retsub": true,
       "op": "retsub"
     },
-    "2880": {
+    "2920": {
       "subroutine": "smart_contracts.smart_asa.contract.SmartAsa._asset_config",
       "params": {},
       "block": "_asset_config",
@@ -18853,7 +19002,7 @@
         "0"
       ]
     },
-    "2881": {
+    "2921": {
       "op": "bytec 8 // \"total\"",
       "defined_out": [
         "\"total\"",
@@ -18864,7 +19013,7 @@
         "\"total\""
       ]
     },
-    "2883": {
+    "2923": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -18875,21 +19024,21 @@
         "maybe_exists%0#0"
       ]
     },
-    "2884": {
+    "2924": {
       "error": "check self.total exists",
       "op": "assert // check self.total exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "2885": {
+    "2925": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
         "0"
       ]
     },
-    "2886": {
+    "2926": {
       "op": "bytec 12 // \"decimals\"",
       "defined_out": [
         "\"decimals\"",
@@ -18902,7 +19051,7 @@
         "\"decimals\""
       ]
     },
-    "2888": {
+    "2928": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%1#0",
@@ -18915,7 +19064,7 @@
         "maybe_exists%1#0"
       ]
     },
-    "2889": {
+    "2929": {
       "error": "check self.decimals exists",
       "op": "assert // check self.decimals exists",
       "stack_out": [
@@ -18923,7 +19072,7 @@
         "maybe_value%1#0"
       ]
     },
-    "2890": {
+    "2930": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -18934,7 +19083,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2891": {
+    "2931": {
       "op": "dup",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -18947,7 +19096,7 @@
         "aggregate%val_as_bytes%0#0 (copy)"
       ]
     },
-    "2892": {
+    "2932": {
       "op": "bitlen",
       "defined_out": [
         "aggregate%bitlen%0#0",
@@ -18960,7 +19109,7 @@
         "aggregate%bitlen%0#0"
       ]
     },
-    "2893": {
+    "2933": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -18975,7 +19124,7 @@
         "32"
       ]
     },
-    "2894": {
+    "2934": {
       "op": "<=",
       "defined_out": [
         "aggregate%no_overflow%0#0",
@@ -18988,7 +19137,7 @@
         "aggregate%no_overflow%0#0"
       ]
     },
-    "2895": {
+    "2935": {
       "error": "overflow",
       "op": "assert // overflow",
       "stack_out": [
@@ -18996,7 +19145,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "2896": {
+    "2936": {
       "op": "extract 4 4",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19007,7 +19156,7 @@
         "aggregate%uint32%0#0"
       ]
     },
-    "2899": {
+    "2939": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19015,7 +19164,7 @@
         "0"
       ]
     },
-    "2900": {
+    "2940": {
       "op": "bytec 9 // \"default_frozen\"",
       "defined_out": [
         "\"default_frozen\"",
@@ -19030,7 +19179,7 @@
         "\"default_frozen\""
       ]
     },
-    "2902": {
+    "2942": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19045,7 +19194,7 @@
         "maybe_exists%2#0"
       ]
     },
-    "2903": {
+    "2943": {
       "error": "check self.default_frozen exists",
       "op": "assert // check self.default_frozen exists",
       "stack_out": [
@@ -19054,7 +19203,7 @@
         "maybe_value%2#0"
       ]
     },
-    "2904": {
+    "2944": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19063,7 +19212,7 @@
         "0"
       ]
     },
-    "2905": {
+    "2945": {
       "op": "bytec 13 // \"unit_name\"",
       "defined_out": [
         "\"unit_name\"",
@@ -19080,7 +19229,7 @@
         "\"unit_name\""
       ]
     },
-    "2907": {
+    "2947": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19097,7 +19246,7 @@
         "maybe_exists%3#0"
       ]
     },
-    "2908": {
+    "2948": {
       "error": "check self.unit_name exists",
       "op": "assert // check self.unit_name exists",
       "stack_out": [
@@ -19107,7 +19256,7 @@
         "maybe_value%3#0"
       ]
     },
-    "2909": {
+    "2949": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19117,7 +19266,7 @@
         "0"
       ]
     },
-    "2910": {
+    "2950": {
       "op": "bytec 14 // \"name\"",
       "defined_out": [
         "\"name\"",
@@ -19136,7 +19285,7 @@
         "\"name\""
       ]
     },
-    "2912": {
+    "2952": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19155,7 +19304,7 @@
         "maybe_exists%4#0"
       ]
     },
-    "2913": {
+    "2953": {
       "error": "check self.name exists",
       "op": "assert // check self.name exists",
       "stack_out": [
@@ -19166,7 +19315,7 @@
         "maybe_value%4#0"
       ]
     },
-    "2914": {
+    "2954": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19177,7 +19326,7 @@
         "0"
       ]
     },
-    "2915": {
+    "2955": {
       "op": "bytec 15 // \"url\"",
       "defined_out": [
         "\"url\"",
@@ -19198,7 +19347,7 @@
         "\"url\""
       ]
     },
-    "2917": {
+    "2957": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19219,7 +19368,7 @@
         "maybe_exists%5#0"
       ]
     },
-    "2918": {
+    "2958": {
       "error": "check self.url exists",
       "op": "assert // check self.url exists",
       "stack_out": [
@@ -19231,7 +19380,7 @@
         "maybe_value%5#0"
       ]
     },
-    "2919": {
+    "2959": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19243,7 +19392,7 @@
         "0"
       ]
     },
-    "2920": {
+    "2960": {
       "op": "bytec 16 // \"metadata_hash\"",
       "defined_out": [
         "\"metadata_hash\"",
@@ -19266,7 +19415,7 @@
         "\"metadata_hash\""
       ]
     },
-    "2922": {
+    "2962": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19289,7 +19438,7 @@
         "maybe_exists%6#0"
       ]
     },
-    "2923": {
+    "2963": {
       "error": "check self.metadata_hash exists",
       "op": "assert // check self.metadata_hash exists",
       "stack_out": [
@@ -19302,7 +19451,7 @@
         "maybe_value%6#0"
       ]
     },
-    "2924": {
+    "2964": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19315,7 +19464,7 @@
         "0"
       ]
     },
-    "2925": {
+    "2965": {
       "op": "bytec 4 // \"manager_addr\"",
       "defined_out": [
         "\"manager_addr\"",
@@ -19340,7 +19489,7 @@
         "\"manager_addr\""
       ]
     },
-    "2927": {
+    "2967": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19365,7 +19514,7 @@
         "maybe_exists%7#0"
       ]
     },
-    "2928": {
+    "2968": {
       "error": "check self.manager_addr exists",
       "op": "assert // check self.manager_addr exists",
       "stack_out": [
@@ -19379,7 +19528,7 @@
         "maybe_value%7#0"
       ]
     },
-    "2929": {
+    "2969": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19393,7 +19542,7 @@
         "0"
       ]
     },
-    "2930": {
+    "2970": {
       "op": "bytec_0 // \"reserve_addr\"",
       "defined_out": [
         "\"reserve_addr\"",
@@ -19420,7 +19569,7 @@
         "\"reserve_addr\""
       ]
     },
-    "2931": {
+    "2971": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19447,7 +19596,7 @@
         "maybe_exists%8#0"
       ]
     },
-    "2932": {
+    "2972": {
       "error": "check self.reserve_addr exists",
       "op": "assert // check self.reserve_addr exists",
       "stack_out": [
@@ -19462,7 +19611,7 @@
         "maybe_value%8#0"
       ]
     },
-    "2933": {
+    "2973": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19477,7 +19626,7 @@
         "0"
       ]
     },
-    "2934": {
+    "2974": {
       "op": "bytec_3 // \"freeze_addr\"",
       "defined_out": [
         "\"freeze_addr\"",
@@ -19506,7 +19655,7 @@
         "\"freeze_addr\""
       ]
     },
-    "2935": {
+    "2975": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19535,7 +19684,7 @@
         "maybe_exists%9#0"
       ]
     },
-    "2936": {
+    "2976": {
       "error": "check self.freeze_addr exists",
       "op": "assert // check self.freeze_addr exists",
       "stack_out": [
@@ -19551,7 +19700,7 @@
         "maybe_value%9#0"
       ]
     },
-    "2937": {
+    "2977": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%0#0",
@@ -19567,7 +19716,7 @@
         "0"
       ]
     },
-    "2938": {
+    "2978": {
       "op": "bytec 5 // \"clawback_addr\"",
       "defined_out": [
         "\"clawback_addr\"",
@@ -19598,7 +19747,7 @@
         "\"clawback_addr\""
       ]
     },
-    "2940": {
+    "2980": {
       "op": "app_global_get_ex",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19629,7 +19778,7 @@
         "maybe_exists%10#0"
       ]
     },
-    "2941": {
+    "2981": {
       "error": "check self.clawback_addr exists",
       "op": "assert // check self.clawback_addr exists",
       "stack_out": [
@@ -19646,7 +19795,7 @@
         "maybe_value%10#0"
       ]
     },
-    "2942": {
+    "2982": {
       "op": "uncover 10",
       "stack_out": [
         "aggregate%uint32%0#0",
@@ -19662,7 +19811,7 @@
         "maybe_value%0#0"
       ]
     },
-    "2944": {
+    "2984": {
       "op": "itob",
       "defined_out": [
         "aggregate%uint32%0#0",
@@ -19691,7 +19840,7 @@
         "aggregate%val_as_bytes%1#0"
       ]
     },
-    "2945": {
+    "2985": {
       "op": "uncover 10",
       "stack_out": [
         "maybe_value%2#0",
@@ -19707,7 +19856,7 @@
         "aggregate%uint32%0#0"
       ]
     },
-    "2947": {
+    "2987": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%1#0",
@@ -19734,7 +19883,7 @@
         "aggregate%head%1#0"
       ]
     },
-    "2948": {
+    "2988": {
       "op": "bytec 11 // 0x00",
       "defined_out": [
         "0x00",
@@ -19763,7 +19912,7 @@
         "0x00"
       ]
     },
-    "2950": {
+    "2990": {
       "op": "intc_0 // 0",
       "stack_out": [
         "maybe_value%2#0",
@@ -19780,7 +19929,7 @@
         "0"
       ]
     },
-    "2951": {
+    "2991": {
       "op": "uncover 11",
       "stack_out": [
         "maybe_value%3#0",
@@ -19797,7 +19946,7 @@
         "maybe_value%2#0"
       ]
     },
-    "2953": {
+    "2993": {
       "op": "setbit",
       "defined_out": [
         "aggregate%encoded_bool%0#0",
@@ -19824,7 +19973,7 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "2954": {
+    "2994": {
       "op": "concat",
       "defined_out": [
         "aggregate%head%2#0",
@@ -19849,7 +19998,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2955": {
+    "2995": {
       "op": "dig 8",
       "defined_out": [
         "aggregate%head%2#0",
@@ -19876,7 +20025,7 @@
         "maybe_value%3#0 (copy)"
       ]
     },
-    "2957": {
+    "2997": {
       "op": "len",
       "defined_out": [
         "aggregate%head%2#0",
@@ -19903,7 +20052,7 @@
         "aggregate%length%0#0"
       ]
     },
-    "2958": {
+    "2998": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%0#0",
@@ -19930,7 +20079,7 @@
         "aggregate%as_bytes%0#0"
       ]
     },
-    "2959": {
+    "2999": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%head%2#0",
@@ -19957,7 +20106,7 @@
         "aggregate%length_uint16%0#0"
       ]
     },
-    "2962": {
+    "3002": {
       "op": "uncover 9",
       "stack_out": [
         "maybe_value%4#0",
@@ -19972,7 +20121,7 @@
         "maybe_value%3#0"
       ]
     },
-    "2964": {
+    "3004": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -19997,7 +20146,7 @@
         "aggregate%encoded_value%0#0"
       ]
     },
-    "2965": {
+    "3005": {
       "op": "swap",
       "stack_out": [
         "maybe_value%4#0",
@@ -20011,7 +20160,7 @@
         "aggregate%head%2#0"
       ]
     },
-    "2966": {
+    "3006": {
       "op": "pushbytes 0x0095",
       "defined_out": [
         "0x0095",
@@ -20038,7 +20187,7 @@
         "0x0095"
       ]
     },
-    "2970": {
+    "3010": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -20063,7 +20212,7 @@
         "aggregate%head%3#0"
       ]
     },
-    "2971": {
+    "3011": {
       "op": "dig 1",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -20090,7 +20239,7 @@
         "aggregate%encoded_value%0#0 (copy)"
       ]
     },
-    "2973": {
+    "3013": {
       "op": "len",
       "defined_out": [
         "aggregate%data_length%0#0",
@@ -20117,7 +20266,7 @@
         "aggregate%data_length%0#0"
       ]
     },
-    "2974": {
+    "3014": {
       "op": "pushint 149",
       "defined_out": [
         "149",
@@ -20146,7 +20295,7 @@
         "149"
       ]
     },
-    "2977": {
+    "3017": {
       "op": "+",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20173,7 +20322,7 @@
         "aggregate%current_tail_offset%0#0"
       ]
     },
-    "2978": {
+    "3018": {
       "op": "dig 9",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20202,7 +20351,7 @@
         "maybe_value%4#0 (copy)"
       ]
     },
-    "2980": {
+    "3020": {
       "op": "len",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20231,7 +20380,7 @@
         "aggregate%length%1#0"
       ]
     },
-    "2981": {
+    "3021": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%2#0",
@@ -20260,7 +20409,7 @@
         "aggregate%as_bytes%2#0"
       ]
     },
-    "2982": {
+    "3022": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20289,7 +20438,7 @@
         "aggregate%length_uint16%1#0"
       ]
     },
-    "2985": {
+    "3025": {
       "op": "uncover 10",
       "stack_out": [
         "maybe_value%5#0",
@@ -20305,7 +20454,7 @@
         "maybe_value%4#0"
       ]
     },
-    "2987": {
+    "3027": {
       "op": "concat",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20332,7 +20481,7 @@
         "aggregate%encoded_value%1#0"
       ]
     },
-    "2988": {
+    "3028": {
       "op": "dig 1",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20361,7 +20510,7 @@
         "aggregate%current_tail_offset%0#0 (copy)"
       ]
     },
-    "2990": {
+    "3030": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%3#0",
@@ -20390,7 +20539,7 @@
         "aggregate%as_bytes%3#0"
       ]
     },
-    "2991": {
+    "3031": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20419,7 +20568,7 @@
         "aggregate%offset_as_uint16%1#0"
       ]
     },
-    "2994": {
+    "3034": {
       "op": "uncover 3",
       "stack_out": [
         "maybe_value%5#0",
@@ -20435,7 +20584,7 @@
         "aggregate%head%3#0"
       ]
     },
-    "2996": {
+    "3036": {
       "op": "swap",
       "stack_out": [
         "maybe_value%5#0",
@@ -20451,7 +20600,7 @@
         "aggregate%offset_as_uint16%1#0"
       ]
     },
-    "2997": {
+    "3037": {
       "op": "concat",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20478,7 +20627,7 @@
         "aggregate%head%4#0"
       ]
     },
-    "2998": {
+    "3038": {
       "op": "dig 1",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20507,7 +20656,7 @@
         "aggregate%encoded_value%1#0 (copy)"
       ]
     },
-    "3000": {
+    "3040": {
       "op": "len",
       "defined_out": [
         "aggregate%current_tail_offset%0#0",
@@ -20536,7 +20685,7 @@
         "aggregate%data_length%1#0"
       ]
     },
-    "3001": {
+    "3041": {
       "op": "uncover 3",
       "stack_out": [
         "maybe_value%5#0",
@@ -20552,7 +20701,7 @@
         "aggregate%current_tail_offset%0#0"
       ]
     },
-    "3003": {
+    "3043": {
       "op": "+",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20579,7 +20728,7 @@
         "aggregate%current_tail_offset%1#0"
       ]
     },
-    "3004": {
+    "3044": {
       "op": "dig 9",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20608,7 +20757,7 @@
         "maybe_value%5#0 (copy)"
       ]
     },
-    "3006": {
+    "3046": {
       "op": "len",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20637,7 +20786,7 @@
         "aggregate%length%2#0"
       ]
     },
-    "3007": {
+    "3047": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%4#0",
@@ -20666,7 +20815,7 @@
         "aggregate%as_bytes%4#0"
       ]
     },
-    "3008": {
+    "3048": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20695,7 +20844,7 @@
         "aggregate%length_uint16%2#0"
       ]
     },
-    "3011": {
+    "3051": {
       "op": "uncover 10",
       "stack_out": [
         "maybe_value%6#0",
@@ -20711,7 +20860,7 @@
         "maybe_value%5#0"
       ]
     },
-    "3013": {
+    "3053": {
       "op": "concat",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20738,7 +20887,7 @@
         "aggregate%encoded_value%2#0"
       ]
     },
-    "3014": {
+    "3054": {
       "op": "dig 1",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20767,7 +20916,7 @@
         "aggregate%current_tail_offset%1#0 (copy)"
       ]
     },
-    "3016": {
+    "3056": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%5#0",
@@ -20796,7 +20945,7 @@
         "aggregate%as_bytes%5#0"
       ]
     },
-    "3017": {
+    "3057": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20825,7 +20974,7 @@
         "aggregate%offset_as_uint16%2#0"
       ]
     },
-    "3020": {
+    "3060": {
       "op": "uncover 3",
       "stack_out": [
         "maybe_value%6#0",
@@ -20841,7 +20990,7 @@
         "aggregate%head%4#0"
       ]
     },
-    "3022": {
+    "3062": {
       "op": "swap",
       "stack_out": [
         "maybe_value%6#0",
@@ -20857,7 +21006,7 @@
         "aggregate%offset_as_uint16%2#0"
       ]
     },
-    "3023": {
+    "3063": {
       "op": "concat",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20884,7 +21033,7 @@
         "aggregate%head%5#0"
       ]
     },
-    "3024": {
+    "3064": {
       "op": "dig 1",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20913,7 +21062,7 @@
         "aggregate%encoded_value%2#0 (copy)"
       ]
     },
-    "3026": {
+    "3066": {
       "op": "len",
       "defined_out": [
         "aggregate%current_tail_offset%1#0",
@@ -20942,7 +21091,7 @@
         "aggregate%data_length%2#0"
       ]
     },
-    "3027": {
+    "3067": {
       "op": "uncover 3",
       "stack_out": [
         "maybe_value%6#0",
@@ -20958,7 +21107,7 @@
         "aggregate%current_tail_offset%1#0"
       ]
     },
-    "3029": {
+    "3069": {
       "op": "+",
       "defined_out": [
         "aggregate%current_tail_offset%2#0",
@@ -20985,7 +21134,7 @@
         "aggregate%current_tail_offset%2#0"
       ]
     },
-    "3030": {
+    "3070": {
       "op": "dig 9",
       "defined_out": [
         "aggregate%current_tail_offset%2#0",
@@ -21014,7 +21163,7 @@
         "maybe_value%6#0 (copy)"
       ]
     },
-    "3032": {
+    "3072": {
       "op": "len",
       "defined_out": [
         "aggregate%current_tail_offset%2#0",
@@ -21043,7 +21192,7 @@
         "aggregate%length%3#0"
       ]
     },
-    "3033": {
+    "3073": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%6#0",
@@ -21072,7 +21221,7 @@
         "aggregate%as_bytes%6#0"
       ]
     },
-    "3034": {
+    "3074": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%current_tail_offset%2#0",
@@ -21101,7 +21250,7 @@
         "aggregate%length_uint16%3#0"
       ]
     },
-    "3037": {
+    "3077": {
       "op": "uncover 10",
       "stack_out": [
         "maybe_value%7#0",
@@ -21117,7 +21266,7 @@
         "maybe_value%6#0"
       ]
     },
-    "3039": {
+    "3079": {
       "op": "concat",
       "defined_out": [
         "aggregate%current_tail_offset%2#0",
@@ -21144,7 +21293,7 @@
         "aggregate%encoded_value%3#0"
       ]
     },
-    "3040": {
+    "3080": {
       "op": "swap",
       "stack_out": [
         "maybe_value%7#0",
@@ -21159,7 +21308,7 @@
         "aggregate%current_tail_offset%2#0"
       ]
     },
-    "3041": {
+    "3081": {
       "op": "itob",
       "defined_out": [
         "aggregate%as_bytes%7#0",
@@ -21186,7 +21335,7 @@
         "aggregate%as_bytes%7#0"
       ]
     },
-    "3042": {
+    "3082": {
       "op": "extract 6 2",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -21213,7 +21362,7 @@
         "aggregate%offset_as_uint16%3#0"
       ]
     },
-    "3045": {
+    "3085": {
       "op": "uncover 2",
       "stack_out": [
         "maybe_value%7#0",
@@ -21228,7 +21377,7 @@
         "aggregate%head%5#0"
       ]
     },
-    "3047": {
+    "3087": {
       "op": "swap",
       "stack_out": [
         "maybe_value%7#0",
@@ -21243,7 +21392,7 @@
         "aggregate%offset_as_uint16%3#0"
       ]
     },
-    "3048": {
+    "3088": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -21268,7 +21417,7 @@
         "aggregate%head%6#0"
       ]
     },
-    "3049": {
+    "3089": {
       "op": "uncover 8",
       "stack_out": [
         "maybe_value%8#0",
@@ -21282,7 +21431,7 @@
         "maybe_value%7#0"
       ]
     },
-    "3051": {
+    "3091": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -21305,7 +21454,7 @@
         "aggregate%head%7#0"
       ]
     },
-    "3052": {
+    "3092": {
       "op": "uncover 7",
       "stack_out": [
         "maybe_value%9#0",
@@ -21318,7 +21467,7 @@
         "maybe_value%8#0"
       ]
     },
-    "3054": {
+    "3094": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -21339,7 +21488,7 @@
         "aggregate%head%8#0"
       ]
     },
-    "3055": {
+    "3095": {
       "op": "uncover 6",
       "stack_out": [
         "maybe_value%10#0",
@@ -21351,7 +21500,7 @@
         "maybe_value%9#0"
       ]
     },
-    "3057": {
+    "3097": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -21370,7 +21519,7 @@
         "aggregate%head%9#0"
       ]
     },
-    "3058": {
+    "3098": {
       "op": "uncover 5",
       "stack_out": [
         "aggregate%encoded_value%0#0",
@@ -21381,7 +21530,7 @@
         "maybe_value%10#0"
       ]
     },
-    "3060": {
+    "3100": {
       "op": "concat",
       "defined_out": [
         "aggregate%encoded_value%0#0",
@@ -21398,7 +21547,7 @@
         "aggregate%head%10#0"
       ]
     },
-    "3061": {
+    "3101": {
       "op": "uncover 4",
       "stack_out": [
         "aggregate%encoded_value%1#0",
@@ -21408,7 +21557,7 @@
         "aggregate%encoded_value%0#0"
       ]
     },
-    "3063": {
+    "3103": {
       "op": "concat",
       "defined_out": [
         "aggregate%concat%0#0",
@@ -21423,7 +21572,7 @@
         "aggregate%concat%0#0"
       ]
     },
-    "3064": {
+    "3104": {
       "op": "uncover 3",
       "stack_out": [
         "aggregate%encoded_value%2#0",
@@ -21432,7 +21581,7 @@
         "aggregate%encoded_value%1#0"
       ]
     },
-    "3066": {
+    "3106": {
       "op": "concat",
       "defined_out": [
         "aggregate%concat%1#0",
@@ -21445,7 +21594,7 @@
         "aggregate%concat%1#0"
       ]
     },
-    "3067": {
+    "3107": {
       "op": "uncover 2",
       "stack_out": [
         "aggregate%encoded_value%3#0",
@@ -21453,7 +21602,7 @@
         "aggregate%encoded_value%2#0"
       ]
     },
-    "3069": {
+    "3109": {
       "op": "concat",
       "defined_out": [
         "aggregate%concat%2#0",
@@ -21464,14 +21613,14 @@
         "aggregate%concat%2#0"
       ]
     },
-    "3070": {
+    "3110": {
       "op": "swap",
       "stack_out": [
         "aggregate%concat%2#0",
         "aggregate%encoded_value%3#0"
       ]
     },
-    "3071": {
+    "3111": {
       "op": "concat",
       "defined_out": [
         "aggregate%concat%3#0"
@@ -21480,7 +21629,7 @@
         "aggregate%concat%3#0"
       ]
     },
-    "3072": {
+    "3112": {
       "retsub": true,
       "op": "retsub"
     }

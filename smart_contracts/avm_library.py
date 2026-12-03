@@ -10,20 +10,6 @@ from algopy import (
 
 
 @subroutine
-def itoa(i: UInt64) -> Bytes:
-    # ASCII digits (valid UTF-8)
-    digits = Bytes(b"0123456789")
-    acc = Bytes(b"")
-
-    while i > 0:
-        d = i % UInt64(10)
-        acc = digits[d : d + UInt64(1)] + acc
-        i //= UInt64(10)
-
-    return acc or Bytes(b"0")
-
-
-@subroutine
 def inner_asset_create(
     *,
     total: UInt64,

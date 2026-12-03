@@ -1,5 +1,11 @@
 import pytest
-from algokit_utils import AlgoAmount, CommonAppCallParams, LogicError, SigningAccount
+from algokit_utils import (
+    AlgoAmount,
+    AppClientMethodCallParams,
+    CommonAppCallParams,
+    LogicError,
+    SigningAccount,
+)
 from algosdk.error import AlgodHTTPError
 
 import smart_contracts.errors as err
@@ -7,7 +13,7 @@ from smart_contracts.artifacts.smart_asa.smart_asa_client import (
     AssetDestroyArgs,
     SmartAsaClient,
 )
-from tests.support import account_freeze
+from tests.support import ASSERT_FAILED, account_freeze
 
 
 def _micro_algo(client: SmartAsaClient, address: str) -> int:
@@ -43,6 +49,26 @@ def test_pass_destroy(
         _micro_algo(smart_asa_client, manager.address)
         == manager_balance + app_balance - min_fee_3x.micro_algo
     )
+
+
+def test_fail_not_delete_application(
+    min_fee_3x: AlgoAmount,
+    smart_asa_client: SmartAsaClient,
+    smart_asa_id: int,
+    manager: SigningAccount,
+) -> None:
+    # The call deletes the App: as a NoOp, the ARC-4 router rejects it (no ARC-65 error)
+    with pytest.raises(LogicError, match=ASSERT_FAILED):
+        smart_asa_client.app_client.send.call(
+            AppClientMethodCallParams(
+                method="asset_destroy",
+                args=[smart_asa_id],
+                static_fee=min_fee_3x,
+                signer=manager.signer,
+                sender=manager.address,
+            )
+        )
+    assert smart_asa_client.state.global_state.smart_asa_id == smart_asa_id
 
 
 def test_fail_missing_ctrl_asa(

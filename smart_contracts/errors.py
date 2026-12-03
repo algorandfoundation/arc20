@@ -89,6 +89,10 @@ INVALID_TOTAL: LiteralString = "totalInvalid"
 INVALID_METADATA_HASH_LENGTH: LiteralString = "metadataHashInvalid"
 
 # ── Transfers ─────────────────────────────────────────────────────────────────
+# The asset sender can't be the ZeroAddress: the protocol would transfer from the
+# Smart ASA Application instead
+ZERO_ASSET_SENDER: LiteralString = "zeroAssetSender"
+
 # Issuing to the Smart ASA Application is forbidden
 SELF_ISSUE: LiteralString = "selfIssue"
 
@@ -109,11 +113,16 @@ FREEZE_BOXES_LEFT: LiteralString = "freezeBoxesLeft"
 # The ASA Metadata Registry App ID is not set
 MISSING_ASA_METADATA_REGISTRY: LiteralString = "registryNotSet"
 
-# The ASA Metadata Registry MBR payment is missing
+# The declared ASA Metadata Registry MBR payment is missing, or is not a payment
 INVALID_ASA_METADATA_REGISTRY_MBR_PAYMENT: LiteralString = "registryMbrPaymentInvalid"
 
-# The transaction is not an ASA Metadata Registry call
+# A declared ASA Metadata Registry call is missing, or is not a call to it
 INVALID_ASA_METADATA_REGISTRY_CALL: LiteralString = "registryCallInvalid"
 
-# The group must return the Controlled ASA roles to the Smart ASA Application
+# The group must return the Controlled ASA roles to the Smart ASA Application, right
+# after the declared ASA Metadata Registry calls
 INVALID_CTRL_ASA_RBAC_RECONFIG: LiteralString = "ctrlAsaRbacInvalid"
+
+# No transaction of the group can rekey its sender, until the Controlled ASA roles are
+# returned to the Smart ASA Application
+ASA_METADATA_REGISTRY_GROUP_REKEY: LiteralString = "registryGroupRekey"

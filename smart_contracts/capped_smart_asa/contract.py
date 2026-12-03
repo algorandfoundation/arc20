@@ -32,6 +32,11 @@ class CappedSmartAsa(
         logged_assert(
             # A self-transfer leaves the holding unchanged
             asset_sender == asset_receiver
-            or holding + asset_amount <= capped_cfg.MAX_HOLDING,
+            # No overflow, nor underflow: the amount fits the room left under the cap,
+            # if any (issuances and clawbacks can take a holding above the cap)
+            or (
+                holding <= capped_cfg.MAX_HOLDING
+                and asset_amount <= capped_cfg.MAX_HOLDING - holding
+            ),
             capped_err.HOLDING_CAP_EXCEEDED,
         )

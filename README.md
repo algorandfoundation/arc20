@@ -83,10 +83,23 @@ The following is the structure of a Smart ASA - ASA Metadata Registry atomic int
 
 - `[Txn: 1...N]`: Calls to the ASA Metadata Registry Application to perform the
   desired operation (e.g., create or update the Asset Metadata), optionally preceded
-  by one MBR payment (operations needing more payments, or elsewhere, aren't supported);
+  by one MBR payment (operations needing more payments, or elsewhere, aren't supported).
+  The Smart ASA Application only checks that it is a payment: the ASA Metadata Registry
+  validates its receiver and amount;
 
 - `[Txn: N+1]`: `AssetConfig` transaction that returns the Controlled ASA RBAC
   back to the original Smart ASA Application.
+
+`asa_metadata_registry_init` declares this structure (`calls`, the number of ASA Metadata
+Registry calls, and `has_mbr_payment`): a transaction of another kind, or missing from
+the group, fails with `ERR:registryMbrPaymentInvalid`, `ERR:registryCallInvalid` or
+`ERR:ctrlAsaRbacInvalid`.
+
+No transaction of the group can rekey its sender, up to the `AssetConfig` that returns
+the Controlled ASA RBAC (`ERR:registryGroupRekey`): an application signing for the
+Smart ASA Manager while it holds the Controlled ASA Manager role (e.g., a malicious
+one deployed as the ASA Metadata Registry) could reconfigure the Controlled ASA,
+bypassing the Smart ASA Application.
 
 The Smart ASA Application ensures that the Controlled ASA Manager role is granted
 to the Smart ASA Manager, only for the duration of the atomic interaction with the
@@ -99,8 +112,18 @@ Registry. Immutability applies to the whole Asset Metadata, so it **SHOULD NOT**
 parameters that the Smart ASA can reconfigure (see [Configuration modes](#configuration-modes)):
 the Smart ASA App state is the source of truth.
 
+The Asset Metadata outlives the Smart ASA: once the Controlled ASA is destroyed, the
+ASA Metadata Registry lets anyone delete it, refunding its MBR to the caller. To get
+it back, the Smart ASA Manager **SHOULD** destroy the Smart ASA and delete its Asset
+Metadata in the same group, `[asset_destroy, arc89_delete_metadata]`: it works even if
+the Asset Metadata is immutable, which the Manager can't delete while the Smart ASA
+exists (see `destroy_smart_asa` in [`helpers/metadata.py`](helpers/metadata.py)).
+
 The ASA Metadata Registry App ID is set on deployment (`ARC89_APP_ID` template variable):
-the Smart ASA Application creation fails if it's missing.
+the Smart ASA Application creation fails if it's missing. It can't be changed later,
+and `asa_metadata_registry_init` accepts calls to that Application only: the Smart
+ASA can't publish its Asset Metadata on another ASA Metadata Registry, so it can't
+follow a migration (`arc89_migrate_metadata`).
 
 ## Roles and Transfers
 
@@ -119,6 +142,14 @@ Both Smart ASA variants share the same roles and transfer rules.
 The Smart ASA Application holds the units not issued yet and all the Controlled ASA
 roles. A role set to the Application address can't be used either (the Application
 can't sign transactions), but, unlike `ZeroAddress`, the Manager can reassign it.
+The Manager role is the exception: set to the Application address it is lost for
+good, as no one is left to reassign it.
+
+As for native ASA, new role addresses are not validated, and `asset_config` sets all
+four at once, with no confirmation by the new accounts: a wrong `manager_addr` can't
+be undone, and neither can a `ZeroAddress`, on creation too (e.g., a Whitelist created
+with Freeze disabled can never approve an account, so no unit can ever be issued).
+Check the role addresses before `asset_create` and before each `asset_config`.
 
 The Manager can update any Smart ASA field not locked by the
 [configuration mode](#configuration-modes), except that `total` can't go below the
@@ -129,7 +160,10 @@ role separation is only as strong as the Manager.
 
 The Manager can destroy the Smart ASA once all units are back in the Smart ASA Application
 (`ERR:unitsIssued`) and no account freeze box is left (`ERR:freezeBoxesLeft`,
-see [MBR management](#mbr-management)).
+see [MBR management](#mbr-management)). `asset_destroy` also deletes the Smart ASA
+Application, so it must be called with the `DeleteApplication` on completion, as the
+ARC-56 App Spec declares: the ARC-4 router rejects any other, `NoOp` included, with
+no ARC-65 error (see [Errors](#errors)).
 
 ### Configuration modes
 
@@ -148,6 +182,13 @@ supporting ARC-20 display them as set: mirrored `decimals` can't exceed `19`
 (`ERR:decimalsInvalid`). `asset_config` fails if a locked field differs from the
 current one (`ERR:decimalsLocked`, `ERR:configLocked`), except for `default_frozen`,
 which is ignored. The roles are configurable in every mode.
+
+Fields that are not mirrored are not bound by the ASA limits. Unless locked, `decimals`
+is any `uint32`. `unit_name`, `name` and `url` initialize the Controlled ASA, so on
+creation they have the ASA sizes (8, 32 and 96 bytes), but unless locked the Manager
+can then update them up to what the Application global state stores (119, 124 and 125
+bytes). Larger values fail with no ARC-65 error. ARC-20 aware clients should not
+assume ASA-sized values.
 
 ### Transfer paths
 
@@ -169,7 +210,9 @@ level, so units can only be closed out to its creator, the Smart ASA Application
 which redeems them: to keep them, transfer them first (e.g., in the same group).
 
 Transfers from or to the Smart ASA Application always issue or redeem units, so a regular
-holder or the Clawback can't use it as a counterparty.
+holder or the Clawback can't use it as a counterparty. For the same reason `asset_sender`
+can't be `ZeroAddress` (`ERR:zeroAssetSender`): on the Controlled ASA, a zero sender means
+the Smart ASA Application itself.
 
 ### Redeeming
 
@@ -310,7 +353,8 @@ For example, Freeze freezes (Blacklist) or approves (Whitelist) an account witho
 with `[Freeze: pay 0.0157 ALGO to the App, Freeze: account_freeze]`, and resets it with
 `[Freeze: account_freeze]`, whose fee also covers the refund (0 ALGO for an account
 without a box). In a batch, each freeze follows its own deposit (identical deposits need
-distinct notes).
+distinct notes). An account already frozen (Blacklist) or approved (Whitelist) has its
+box: check `get_account_is_frozen` first, as a further deposit is not refunded.
 
 ## Extending Regular Transfers
 
@@ -334,7 +378,14 @@ class CappedSmartAsa(SmartAsa, state_totals=...):  # Same schema as the Smart AS
             asset_receiver, self.smart_asa_id
         )
         logged_assert(
-            holding + asset_amount <= capped_cfg.MAX_HOLDING,
+            # A self-transfer leaves the holding unchanged
+            asset_sender == asset_receiver
+            # No overflow, nor underflow: the amount fits the room left under the cap,
+            # if any (issuances and clawbacks can take a holding above the cap)
+            or (
+                holding <= capped_cfg.MAX_HOLDING
+                and asset_amount <= capped_cfg.MAX_HOLDING - holding
+            ),
             capped_err.HOLDING_CAP_EXCEEDED,
         )
 ```
@@ -345,7 +396,10 @@ When writing a hook:
   `super()._regular_transfer_hook(...)` to chain hooks. Extensions can also refine
   `_circulating_supply`, as the Smart ASA with ASA Metadata Registry integration does
   (see [Supply](#supply));
-- Fail with `logged_assert` and new ARC-65 codes, distinct from the reference ones;
+- Fail with `logged_assert` and new ARC-65 codes, distinct from the reference ones.
+  Checked arithmetic fails without them: `asset_amount` is any `uint64`, and the paths
+  skipping the hook can take holdings past its limits, so compare without overflowing
+  or underflowing (as the example does);
 - Handle transfers of `0` units, also between non-holders (e.g., read holdings with
   `AssetHoldingGet`, which doesn't fail on non-holders);
 - Keep custom state in boxes, so the state schema (checked on creation) doesn't change.

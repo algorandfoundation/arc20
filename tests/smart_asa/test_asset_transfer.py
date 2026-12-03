@@ -8,6 +8,7 @@ from algokit_utils import (
     LogicError,
     SigningAccount,
 )
+from algosdk.constants import ZERO_ADDRESS
 
 import smart_contracts.errors as err
 from smart_contracts.artifacts.smart_asa.smart_asa_client import SmartAsaClient
@@ -546,6 +547,27 @@ class TestClawback:
                 asset_sender=account_with_supply.address,
                 asset_receiver=receiver.address,
                 asset_amount=1,
+            )
+
+    @pytest.mark.parametrize("asset_amount", [0, 1])
+    def test_fail_zero_asset_sender(
+        self,
+        smart_asa_client: SmartAsaClient,
+        smart_asa_id: int,
+        clawback: SigningAccount,
+        receiver: SigningAccount,
+        asset_amount: int,
+    ) -> None:
+        # A zero sender would make the App the sender of the Controlled ASA transfer:
+        # an issue by the Clawback, skipping every Reserve check
+        with pytest.raises(LogicError, match=err.ZERO_ASSET_SENDER):
+            transfer(
+                smart_asa_client,
+                smart_asa_id,
+                signer=clawback,
+                asset_sender=ZERO_ADDRESS,
+                asset_receiver=receiver.address,
+                asset_amount=asset_amount,
             )
 
 

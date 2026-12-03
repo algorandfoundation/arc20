@@ -32,6 +32,7 @@ from smart_contracts.artifacts.smart_asa.smart_asa_client import (
     AccountFreezeArgs,
     AssetFreezeArgs,
     AssetTransferArgs,
+    GetAccountIsFrozenArgs,
     GetCirculatingSupplyArgs,
     SmartAsaClient,
     SmartAsaComposer,
@@ -259,7 +260,12 @@ def account_freeze(
     """Freeze path: a deposit before a new box, an extra fee for the refund on reset."""
     group = client.new_group()
     reset = frozen == client.state.global_state.default_frozen
-    if not reset:
+    # An account already in the requested state has its box: a deposit would only be
+    # spare balance for the Manager
+    is_frozen = client.send.get_account_is_frozen(
+        GetAccountIsFrozenArgs(freeze_asset=asset_id, freeze_account=account)
+    ).abi_return
+    if not reset and is_frozen != frozen:
         group.add_transaction(box_deposit(client, signer), signer=signer.signer)
     group.account_freeze(
         AccountFreezeArgs(

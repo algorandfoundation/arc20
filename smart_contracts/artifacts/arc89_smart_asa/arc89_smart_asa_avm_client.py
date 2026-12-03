@@ -30,7 +30,12 @@ class Arc89SmartAsa(algopy.arc4.ARC4Client, typing.Protocol):
         asset: algopy.arc4.UIntN[typing.Literal[64]],
         calls: algopy.arc4.UIntN[typing.Literal[64]],
         has_mbr_payment: algopy.arc4.Bool,
-    ) -> None: ...
+    ) -> None:
+        """
+        Grant the Controlled ASA Manager role to the Smart ASA Manager, for an atomic
+        interaction with the ASA Metadata Registry
+        The group must continue with the declared transactions and then return all the Controlled ASA roles to the Smart ASA Application. No transaction of the group can rekey its sender before that.
+        """
 
     @algopy.arc4.abimethod(readonly=True)
     def arc62_get_circulating_supply(
