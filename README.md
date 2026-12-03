@@ -139,6 +139,8 @@ Both Smart ASA variants share the same roles and transfer rules.
 The Smart ASA Application holds the units not issued yet and all the Controlled ASA
 roles. A role set to the Application address can't be used either (the Application
 can't sign transactions), but, unlike `ZeroAddress`, the Manager can reassign it.
+The Manager role is the exception: set to the Application address it is lost for
+good, as no one is left to reassign it.
 
 As for native ASA, new role addresses are not validated, and `asset_config` sets all
 four at once, with no confirmation by the new accounts: a wrong `manager_addr` can't
