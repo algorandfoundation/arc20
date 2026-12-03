@@ -132,6 +132,12 @@ The Smart ASA Application holds the units not issued yet and all the Controlled 
 roles. A role set to the Application address can't be used either (the Application
 can't sign transactions), but, unlike `ZeroAddress`, the Manager can reassign it.
 
+As for native ASA, new role addresses are not validated, and `asset_config` sets all
+four at once, with no confirmation by the new accounts: a wrong `manager_addr` can't
+be undone, and neither can a `ZeroAddress`, on creation too (e.g., a Whitelist created
+with Freeze disabled can never approve an account, so no unit can ever be issued).
+Check the role addresses before `asset_create` and before each `asset_config`.
+
 The Manager can update any Smart ASA field not locked by the
 [configuration mode](#configuration-modes), except that `total` can't go below the
 issued supply, disabled roles stay disabled, and `default_frozen` is set on creation
