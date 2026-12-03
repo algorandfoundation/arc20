@@ -328,7 +328,7 @@ class SmartAsa(
 
         Args:
             config_asset: Smart ASA ID to configure
-            total: Total number of base units of the Smart ASA. It can not be less than current circulating supply
+            total: Total number of base units of the Smart ASA. It can not be less than the issued supply
             decimals: The number of digits to use after the decimal point when displaying the Smart ASA
             default_frozen: Ignored, as for native ASA (set on creation only)
             unit_name: The name of a unit of Smart ASA

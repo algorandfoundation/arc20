@@ -181,7 +181,7 @@
                 {
                     "type": "uint64",
                     "name": "total",
-                    "desc": "Total number of base units of the Smart ASA. It can not be less than current circulating supply"
+                    "desc": "Total number of base units of the Smart ASA. It can not be less than the issued supply"
                 },
                 {
                     "type": "uint32",
