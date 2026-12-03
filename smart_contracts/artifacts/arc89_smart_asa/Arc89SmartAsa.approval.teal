@@ -211,11 +211,11 @@ main_asset_destroy_route@4:
 
 // smart_contracts.avm_library.inner_payment(receiver: bytes, amount: uint64) -> void:
 inner_payment:
-    // smart_contracts/avm_library.py:101-102
+    // smart_contracts/avm_library.py:87-88
     // @subroutine
     // def inner_payment(*, receiver: Account, amount: UInt64) -> None:
     proto 2 0
-    // smart_contracts/avm_library.py:103-106
+    // smart_contracts/avm_library.py:89-92
     // itxn.Payment(
     //     receiver=receiver,
     //     amount=amount,
@@ -225,13 +225,13 @@ inner_payment:
     itxn_field Amount
     frame_dig -2
     itxn_field Receiver
-    // smart_contracts/avm_library.py:103
+    // smart_contracts/avm_library.py:89
     // itxn.Payment(
     intc_1 // pay
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/avm_library.py:103-106
+    // smart_contracts/avm_library.py:89-92
     // itxn.Payment(
     //     receiver=receiver,
     //     amount=amount,
@@ -573,7 +573,7 @@ asa_metadata_registry_init_after_assert@32:
     // freeze=Global.current_application_address,
     // clawback=Global.current_application_address,
     dupn 2
-    // smart_contracts/avm_library.py:69-75
+    // smart_contracts/avm_library.py:55-61
     // itxn.AssetConfig(
     //     config_asset=config_asset,
     //     manager=manager,
@@ -587,13 +587,13 @@ asa_metadata_registry_init_after_assert@32:
     itxn_field ConfigAssetReserve
     itxn_field ConfigAssetManager
     itxn_field ConfigAsset
-    // smart_contracts/avm_library.py:69
+    // smart_contracts/avm_library.py:55
     // itxn.AssetConfig(
     pushint 3 // acfg
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/avm_library.py:69-75
+    // smart_contracts/avm_library.py:55-61
     // itxn.AssetConfig(
     //     config_asset=config_asset,
     //     manager=manager,
@@ -867,7 +867,7 @@ asset_create_after_if_else@11:
     // freeze=Global.current_application_address,
     // clawback=Global.current_application_address,
     dupn 3
-    // smart_contracts/avm_library.py:42-55
+    // smart_contracts/avm_library.py:28-41
     // itxn.AssetConfig(
     //     total=total,
     //     decimals=decimals,
@@ -906,13 +906,13 @@ asset_create_after_if_else@11:
     itxn_field ConfigAssetDecimals
     dig 11
     itxn_field ConfigAssetTotal
-    // smart_contracts/avm_library.py:42
+    // smart_contracts/avm_library.py:28
     // itxn.AssetConfig(
     pushint 3 // acfg
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/avm_library.py:42-55
+    // smart_contracts/avm_library.py:28-41
     // itxn.AssetConfig(
     //     total=total,
     //     decimals=decimals,
@@ -932,7 +932,7 @@ asset_create_after_if_else@11:
     // # Create the underlying Controlled ASA
     // self.smart_asa_id = inner_asset_create(
     bytec_3 // "smart_asa_id"
-    // smart_contracts/avm_library.py:42-56
+    // smart_contracts/avm_library.py:28-42
     // itxn.AssetConfig(
     //     total=total,
     //     decimals=decimals,
@@ -1549,7 +1549,7 @@ asset_transfer_after_assert@43:
     err // ERR:receiverFrozen
 
 asset_transfer_after_if_else@12:
-    // smart_contracts/avm_library.py:86-91
+    // smart_contracts/avm_library.py:72-77
     // itxn.AssetTransfer(
     //     xfer_asset=xfer_asset.id,
     //     asset_amount=asset_amount,
@@ -1569,13 +1569,13 @@ asset_transfer_after_if_else@12:
     dig 6
     dup
     itxn_field XferAsset
-    // smart_contracts/avm_library.py:86
+    // smart_contracts/avm_library.py:72
     // itxn.AssetTransfer(
     pushint 4 // axfer
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/avm_library.py:86-91
+    // smart_contracts/avm_library.py:72-77
     // itxn.AssetTransfer(
     //     xfer_asset=xfer_asset.id,
     //     asset_amount=asset_amount,
@@ -2181,19 +2181,19 @@ asset_destroy_after_assert@7:
     swap
     concat
     log
-    // smart_contracts/avm_library.py:96-98
+    // smart_contracts/avm_library.py:82-84
     // itxn.AssetConfig(
     //     config_asset=destroy_asset,
     // ).submit()
     itxn_begin
     itxn_field ConfigAsset
-    // smart_contracts/avm_library.py:96
+    // smart_contracts/avm_library.py:82
     // itxn.AssetConfig(
     pushint 3 // acfg
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/avm_library.py:96-98
+    // smart_contracts/avm_library.py:82-84
     // itxn.AssetConfig(
     //     config_asset=destroy_asset,
     // ).submit()
@@ -2202,7 +2202,7 @@ asset_destroy_after_assert@7:
     // # The App is deleted with this call: close its account to the Manager
     // inner_close_account(close_remainder_to=Txn.sender)
     txn Sender
-    // smart_contracts/avm_library.py:111-115
+    // smart_contracts/avm_library.py:97-101
     // itxn.Payment(
     //     receiver=close_remainder_to,
     //     amount=0,
@@ -2211,18 +2211,18 @@ asset_destroy_after_assert@7:
     itxn_begin
     dup
     itxn_field CloseRemainderTo
-    // smart_contracts/avm_library.py:113
+    // smart_contracts/avm_library.py:99
     // amount=0,
     intc_0 // 0
     itxn_field Amount
     itxn_field Receiver
-    // smart_contracts/avm_library.py:111
+    // smart_contracts/avm_library.py:97
     // itxn.Payment(
     intc_1 // pay
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/avm_library.py:111-115
+    // smart_contracts/avm_library.py:97-101
     // itxn.Payment(
     //     receiver=close_remainder_to,
     //     amount=0,
