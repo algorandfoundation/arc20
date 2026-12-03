@@ -141,7 +141,10 @@ role separation is only as strong as the Manager.
 
 The Manager can destroy the Smart ASA once all units are back in the Smart ASA Application
 (`ERR:unitsIssued`) and no account freeze box is left (`ERR:freezeBoxesLeft`,
-see [MBR management](#mbr-management)).
+see [MBR management](#mbr-management)). `asset_destroy` also deletes the Smart ASA
+Application, so it must be called with the `DeleteApplication` on completion, as the
+ARC-56 App Spec declares: the ARC-4 router rejects any other, `NoOp` included, with
+no ARC-65 error (see [Errors](#errors)).
 
 ### Configuration modes
 
