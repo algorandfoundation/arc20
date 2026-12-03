@@ -120,7 +120,10 @@ the Asset Metadata is immutable, which the Manager can't delete while the Smart 
 exists (see `destroy_smart_asa` in [`helpers/metadata.py`](helpers/metadata.py)).
 
 The ASA Metadata Registry App ID is set on deployment (`ARC89_APP_ID` template variable):
-the Smart ASA Application creation fails if it's missing.
+the Smart ASA Application creation fails if it's missing. It can't be changed later,
+and `asa_metadata_registry_init` accepts calls to that Application only: the Smart
+ASA can't publish its Asset Metadata on another ASA Metadata Registry, so it can't
+follow a migration (`arc89_migrate_metadata`).
 
 ## Roles and Transfers
 
