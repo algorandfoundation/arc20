@@ -164,6 +164,13 @@ supporting ARC-20 display them as set: mirrored `decimals` can't exceed `19`
 current one (`ERR:decimalsLocked`, `ERR:configLocked`), except for `default_frozen`,
 which is ignored. The roles are configurable in every mode.
 
+Fields that are not mirrored are not bound by the ASA limits. Unless locked, `decimals`
+is any `uint32`. `unit_name`, `name` and `url` initialize the Controlled ASA, so on
+creation they have the ASA sizes (8, 32 and 96 bytes), but unless locked the Manager
+can then update them up to what the Application global state stores (119, 124 and 125
+bytes). Larger values fail with no ARC-65 error. ARC-20 aware clients should not
+assume ASA-sized values.
+
 ### Transfer paths
 
 `asset_transfer` takes the first matching path:
