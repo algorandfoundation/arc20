@@ -23,13 +23,18 @@ import smart_contracts.errors as err
 from helpers.metadata import call_asa_metadata_registry, destroy_smart_asa
 from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
     Arc89SmartAsaClient,
+    Arc89SmartAsaComposer,
     AsaMetadataRegistryInitArgs,
     GetCirculatingSupplyArgs,
 )
 
 
 def _rbac_reconfig(
-    client: Arc89SmartAsaClient, asset_id: int, manager: SigningAccount
+    client: Arc89SmartAsaClient,
+    asset_id: int,
+    manager: SigningAccount,
+    *,
+    rekey_to: str | None = None,
 ) -> Transaction:
     return client.algorand.create_transaction.asset_config(
         AssetConfigParams(
@@ -39,8 +44,66 @@ def _rbac_reconfig(
             reserve=client.app_address,
             freeze=client.app_address,
             clawback=client.app_address,
+            rekey_to=rekey_to,
         )
     )
+
+
+def _rekeying_group(
+    client: Arc89SmartAsaClient,
+    registry: AsaMetadataRegistry,
+    asset_id: int,
+    manager: SigningAccount,
+    fee: AlgoAmount,
+    *,
+    rekey: str,
+) -> Arc89SmartAsaComposer:
+    """
+    A valid group, with a payment before and after the interaction, where the `rekey`
+    transaction rekeys the Manager to itself (a RekeyTo that changes nothing).
+    """
+
+    def rekey_to(txn: str) -> str | None:
+        return manager.address if txn == rekey else None
+
+    def payment(txn: str) -> Transaction:
+        return client.algorand.create_transaction.payment(
+            PaymentParams(
+                sender=manager.address,
+                receiver=manager.address,
+                amount=AlgoAmount.from_micro_algo(0),
+                note=txn.encode(),  # Unique in the group
+                rekey_to=rekey_to(txn),
+            )
+        )
+
+    registry_call = registry.write.client.create_transaction
+    composer = client.new_group()
+    composer.add_transaction(payment("Before the init"), manager.signer)
+    composer.asa_metadata_registry_init(
+        args=AsaMetadataRegistryInitArgs(asset=asset_id, calls=1, has_mbr_payment=True),
+        params=CommonAppCallParams(
+            sender=manager.address,
+            signer=manager.signer,
+            static_fee=fee,
+            rekey_to=rekey_to("Init"),
+        ),
+    )
+    composer.add_transaction(payment("MBR payment"), manager.signer)
+    composer.add_transaction(
+        registry_call.arc89_get_metadata_registry_parameters(
+            params=CommonAppCallParams(
+                sender=manager.address, rekey_to=rekey_to("Call")
+            )
+        ).transactions[0],
+        manager.signer,
+    )
+    composer.add_transaction(
+        _rbac_reconfig(client, asset_id, manager, rekey_to=rekey_to("RBAC reconfig")),
+        manager.signer,
+    )
+    composer.add_transaction(payment("After the RBAC reconfig"), manager.signer)
+    return composer
 
 
 # A short record and one spanning several registry calls
@@ -286,6 +349,55 @@ def test_invalid_missing_transaction(
     )
     with pytest.raises(LogicError, match=error):
         composer.send()
+
+
+# No transaction can rekey its sender while the Manager holds the Controlled ASA Manager
+# role, nor before: an application signing for it could reconfigure the Controlled ASA
+@pytest.mark.parametrize(
+    "rekey", ["Before the init", "Init", "MBR payment", "Call", "RBAC reconfig"]
+)
+def test_invalid_rekey(
+    min_fee_2x: AlgoAmount,
+    manager: SigningAccount,
+    asa_metadata_registry: AsaMetadataRegistry,
+    arc89_smart_asa_client: Arc89SmartAsaClient,
+    smart_asa_id: int,
+    rekey: str,
+) -> None:
+    composer = _rekeying_group(
+        arc89_smart_asa_client,
+        asa_metadata_registry,
+        smart_asa_id,
+        manager,
+        min_fee_2x,
+        rekey=rekey,
+    )
+    with pytest.raises(LogicError, match=err.ASA_METADATA_REGISTRY_GROUP_REKEY):
+        composer.send()
+
+
+def test_rekey_after_reconfig(
+    min_fee_2x: AlgoAmount,
+    manager: SigningAccount,
+    asa_metadata_registry: AsaMetadataRegistry,
+    arc89_smart_asa_client: Arc89SmartAsaClient,
+    smart_asa_id: int,
+) -> None:
+    # The roles are back: the same group is valid, and can rekey again
+    client = arc89_smart_asa_client
+    _rekeying_group(
+        client,
+        asa_metadata_registry,
+        smart_asa_id,
+        manager,
+        min_fee_2x,
+        rekey="After the RBAC reconfig",
+    ).send()
+    smart_asa_info = client.algorand.asset.get_by_id(asset_id=smart_asa_id)
+    assert smart_asa_info.manager == client.app_address
+    assert smart_asa_info.reserve == client.app_address
+    assert smart_asa_info.freeze == client.app_address
+    assert smart_asa_info.clawback == client.app_address
 
 
 def test_invalid_reconfig(

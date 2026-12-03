@@ -4,7 +4,7 @@
 // algopy.arc4.ARC4Contract.approval_program() -> uint64:
 main:
     intcblock 0 1 2 32 TMPL_ARC89_APP_ID
-    bytecblock "reserve_addr" 0x "manager_addr" "smart_asa_id" "freeze_addr" "clawback_addr" "global_frozen" "config_mode" 0x151f7c75 "total" "default_frozen" 0x00 "decimals" "unit_name" "name" "url" "metadata_hash" "ERR:unauthorizedManager" "ERR:globalFrozen" 0x66 "ERR:registryCallInvalid" "ERR:ctrlAsaRbacInvalid" "ERR:unauthorizedReserve" "ERR:receiverFrozen" "ERR:unauthorizedFreeze" "ERR:boxMbrUnfunded"
+    bytecblock "reserve_addr" "manager_addr" "smart_asa_id" 0x "freeze_addr" "clawback_addr" "global_frozen" "config_mode" 0x151f7c75 "total" "default_frozen" 0x00 "decimals" "unit_name" "name" "url" "metadata_hash" "ERR:unauthorizedManager" "ERR:globalFrozen" 0x66 "ERR:registryCallInvalid" "ERR:ctrlAsaRbacInvalid" "ERR:unauthorizedReserve" "ERR:receiverFrozen" "ERR:unauthorizedFreeze" "ERR:boxMbrUnfunded"
     txn ApplicationID
     bnz main_after_if_else@2
     // smart_contracts/smart_asa/contract.py:48
@@ -76,26 +76,26 @@ main_after_assert@35:
     // smart_contracts/smart_asa/contract.py:61
     // self.unit_name = String()
     bytec 13 // "unit_name"
-    bytec_1 // ""
+    bytec_3 // ""
     app_global_put
     // smart_contracts/smart_asa/contract.py:62
     // self.name = String()
     bytec 14 // "name"
-    bytec_1 // ""
+    bytec_3 // ""
     app_global_put
     // smart_contracts/smart_asa/contract.py:63
     // self.url = String()
     bytec 15 // "url"
-    bytec_1 // ""
+    bytec_3 // ""
     app_global_put
     // smart_contracts/smart_asa/contract.py:64
     // self.metadata_hash = Bytes()
     bytec 16 // "metadata_hash"
-    bytec_1 // 0x
+    bytec_3 // 0x
     app_global_put
     // smart_contracts/smart_asa/contract.py:65
     // self.manager_addr = Account()
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     global ZeroAddress
     app_global_put
     // smart_contracts/smart_asa/contract.py:66
@@ -116,7 +116,7 @@ main_after_assert@35:
     // smart_contracts/smart_asa/contract.py:69-70
     // # Smart ASA Fields
     // self.smart_asa_id = UInt64()
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     intc_0 // 0
     app_global_put
     // smart_contracts/smart_asa/contract.py:71
@@ -242,7 +242,6 @@ inner_payment:
 
 // smart_contracts.arc89_smart_asa.contract.Arc89SmartAsa.asa_metadata_registry_init[routing]() -> void:
 asa_metadata_registry_init:
-    bytec_1 // ""
     // smart_contracts/arc89_smart_asa/contract.py:77
     // @arc4.abimethod
     txna ApplicationArgs 1
@@ -270,15 +269,15 @@ asa_metadata_registry_init:
     intc_0 // 0
     getbit
     swap
-    // smart_contracts/arc89_smart_asa/contract.py:81-82
+    // smart_contracts/arc89_smart_asa/contract.py:94-95
     // # Preconditions
     // self._assert_common_preconditions(asset)
     callsub _assert_common_preconditions
-    // smart_contracts/arc89_smart_asa/contract.py:83
+    // smart_contracts/arc89_smart_asa/contract.py:96
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
@@ -288,45 +287,43 @@ asa_metadata_registry_init:
     err // ERR:unauthorizedManager
 
 asa_metadata_registry_init_after_assert@3:
-    // smart_contracts/arc89_smart_asa/contract.py:85-88
+    // smart_contracts/arc89_smart_asa/contract.py:98-101
     // # All the transactions after the ASA Metadata Registry init must be calls
     // # to the ASA Metadata Registry (with an MBR payment, if required).
     // # A transaction missing from the group fails as an invalid one.
     // group_index = Txn.group_index
     txn GroupIndex
-    bury 4
-    // smart_contracts/arc89_smart_asa/contract.py:89
+    // smart_contracts/arc89_smart_asa/contract.py:102
     // if has_mbr_payment:
+    swap
     bz asa_metadata_registry_init_after_if_else@11
-    // smart_contracts/arc89_smart_asa/contract.py:90
+    // smart_contracts/arc89_smart_asa/contract.py:103
     // group_index += 1
-    dig 2
     intc_1 // 1
     +
     dup
-    bury 4
-    // smart_contracts/arc89_smart_asa/contract.py:92
+    // smart_contracts/arc89_smart_asa/contract.py:105
     // group_index < Global.group_size
     global GroupSize
     <
-    // smart_contracts/arc89_smart_asa/contract.py:92-93
+    // smart_contracts/arc89_smart_asa/contract.py:105-106
     // group_index < Global.group_size
     // and _is_mbr_payment(gtxn.Transaction(group_index)),
     bz asa_metadata_registry_init_bool_false@7
     // smart_contracts/arc89_smart_asa/contract.py:30
     // txn.type == TransactionType.Payment
-    dig 2
+    dup
     gtxns TypeEnum
     intc_1 // pay
     ==
-    // smart_contracts/arc89_smart_asa/contract.py:92-93
+    // smart_contracts/arc89_smart_asa/contract.py:105-106
     // group_index < Global.group_size
     // and _is_mbr_payment(gtxn.Transaction(group_index)),
     bz asa_metadata_registry_init_bool_false@7
     intc_1 // 1
 
 asa_metadata_registry_init_bool_merge@8:
-    // smart_contracts/arc89_smart_asa/contract.py:91-95
+    // smart_contracts/arc89_smart_asa/contract.py:104-108
     // logged_assert(
     //     group_index < Global.group_size
     //     and _is_mbr_payment(gtxn.Transaction(group_index)),
@@ -338,15 +335,15 @@ asa_metadata_registry_init_bool_merge@8:
     err // ERR:registryMbrPaymentInvalid
 
 asa_metadata_registry_init_after_if_else@11:
-    // smart_contracts/arc89_smart_asa/contract.py:97-98
+    // smart_contracts/arc89_smart_asa/contract.py:110-111
     // # No overflow below: the calls are at most the transactions left
     // calls < Global.group_size - group_index,
     global GroupSize
-    dig 3
-    -
     dig 1
+    -
+    dig 2
     >
-    // smart_contracts/arc89_smart_asa/contract.py:96-100
+    // smart_contracts/arc89_smart_asa/contract.py:109-113
     // logged_assert(
     //     # No overflow below: the calls are at most the transactions left
     //     calls < Global.group_size - group_index,
@@ -358,21 +355,21 @@ asa_metadata_registry_init_after_if_else@11:
     err // ERR:registryCallInvalid
 
 asa_metadata_registry_init_after_assert@13:
-    // smart_contracts/arc89_smart_asa/contract.py:101
+    // smart_contracts/arc89_smart_asa/contract.py:114
     // for idx in urange(group_index + 1, group_index + 1 + calls):
-    dig 2
+    dup
     intc_1 // 1
     +
     dup
-    dig 2
+    dig 3
     +
-    cover 2
+    cover 3
 
 asa_metadata_registry_init_for_header@14:
-    // smart_contracts/arc89_smart_asa/contract.py:101
+    // smart_contracts/arc89_smart_asa/contract.py:114
     // for idx in urange(group_index + 1, group_index + 1 + calls):
     dup
-    dig 3
+    dig 4
     <
     bz asa_metadata_registry_init_after_for@19
     // smart_contracts/arc89_smart_asa/contract.py:37
@@ -385,7 +382,7 @@ asa_metadata_registry_init_for_header@14:
     // txn.type == TransactionType.ApplicationCall
     // and txn.app_id.id == TemplateVar[UInt64](ARC89_APP_ID)
     // and txn.on_completion == OnCompleteAction.NoOp
-    bz asa_metadata_registry_init_bool_false@40
+    bz asa_metadata_registry_init_bool_false@46
     // smart_contracts/arc89_smart_asa/contract.py:38
     // and txn.app_id.id == TemplateVar[UInt64](ARC89_APP_ID)
     dup
@@ -396,7 +393,7 @@ asa_metadata_registry_init_for_header@14:
     // txn.type == TransactionType.ApplicationCall
     // and txn.app_id.id == TemplateVar[UInt64](ARC89_APP_ID)
     // and txn.on_completion == OnCompleteAction.NoOp
-    bz asa_metadata_registry_init_bool_false@40
+    bz asa_metadata_registry_init_bool_false@46
     // smart_contracts/arc89_smart_asa/contract.py:39
     // and txn.on_completion == OnCompleteAction.NoOp
     dup
@@ -405,11 +402,11 @@ asa_metadata_registry_init_for_header@14:
     // txn.type == TransactionType.ApplicationCall
     // and txn.app_id.id == TemplateVar[UInt64](ARC89_APP_ID)
     // and txn.on_completion == OnCompleteAction.NoOp
-    bnz asa_metadata_registry_init_bool_false@40
+    bnz asa_metadata_registry_init_bool_false@46
     intc_1 // 1
 
-asa_metadata_registry_init_bool_merge@41:
-    // smart_contracts/arc89_smart_asa/contract.py:103-106
+asa_metadata_registry_init_bool_merge@47:
+    // smart_contracts/arc89_smart_asa/contract.py:116-119
     // logged_assert(
     //     _is_asa_metadata_registry_call(txn),
     //     err.INVALID_ASA_METADATA_REGISTRY_CALL,
@@ -420,34 +417,34 @@ asa_metadata_registry_init_bool_merge@41:
     err // ERR:registryCallInvalid
 
 asa_metadata_registry_init_after_assert@17:
-    // smart_contracts/arc89_smart_asa/contract.py:101
+    // smart_contracts/arc89_smart_asa/contract.py:114
     // for idx in urange(group_index + 1, group_index + 1 + calls):
     intc_1 // 1
     +
     b asa_metadata_registry_init_for_header@14
 
-asa_metadata_registry_init_bool_false@40:
+asa_metadata_registry_init_bool_false@46:
     intc_0 // 0
-    b asa_metadata_registry_init_bool_merge@41
+    b asa_metadata_registry_init_bool_merge@47
 
 asa_metadata_registry_init_after_for@19:
     pop
-    bury 1
-    // smart_contracts/arc89_smart_asa/contract.py:108-110
+    uncover 2
+    pop
+    // smart_contracts/arc89_smart_asa/contract.py:121-123
     // # The ASA Metadata Registry call group must terminate granting the Controlled
     // # ASA RBAC back to the Smart ASA App.
     // group_index += calls + 1
+    swap
     intc_1 // 1
     +
-    dig 2
     +
     dup
-    bury 3
-    // smart_contracts/arc89_smart_asa/contract.py:112
+    // smart_contracts/arc89_smart_asa/contract.py:125
     // group_index < Global.group_size, err.INVALID_CTRL_ASA_RBAC_RECONFIG
     global GroupSize
     <
-    // smart_contracts/arc89_smart_asa/contract.py:111-113
+    // smart_contracts/arc89_smart_asa/contract.py:124-126
     // logged_assert(
     //     group_index < Global.group_size, err.INVALID_CTRL_ASA_RBAC_RECONFIG
     // )
@@ -459,7 +456,7 @@ asa_metadata_registry_init_after_for@19:
 asa_metadata_registry_init_after_assert@21:
     // smart_contracts/arc89_smart_asa/contract.py:46
     // txn.type == TransactionType.AssetConfig
-    dig 1
+    dup
     gtxns TypeEnum
     pushint 3 // acfg
     ==
@@ -470,12 +467,12 @@ asa_metadata_registry_init_after_assert@21:
     // and txn.reserve == Global.current_application_address
     // and txn.freeze == Global.current_application_address
     // and txn.clawback == Global.current_application_address,
-    bz asa_metadata_registry_init_bool_false@29
+    bz asa_metadata_registry_init_bool_false@37
     // smart_contracts/arc89_smart_asa/contract.py:47
     // and txn.config_asset == asset
-    dig 1
+    dup
     gtxns ConfigAsset
-    dig 1
+    dig 2
     ==
     // smart_contracts/arc89_smart_asa/contract.py:46-51
     // txn.type == TransactionType.AssetConfig
@@ -484,10 +481,10 @@ asa_metadata_registry_init_after_assert@21:
     // and txn.reserve == Global.current_application_address
     // and txn.freeze == Global.current_application_address
     // and txn.clawback == Global.current_application_address,
-    bz asa_metadata_registry_init_bool_false@29
+    bz asa_metadata_registry_init_bool_false@37
     // smart_contracts/arc89_smart_asa/contract.py:48
     // and txn.manager == Global.current_application_address
-    dig 1
+    dup
     gtxns ConfigAssetManager
     global CurrentApplicationAddress
     ==
@@ -498,10 +495,10 @@ asa_metadata_registry_init_after_assert@21:
     // and txn.reserve == Global.current_application_address
     // and txn.freeze == Global.current_application_address
     // and txn.clawback == Global.current_application_address,
-    bz asa_metadata_registry_init_bool_false@29
+    bz asa_metadata_registry_init_bool_false@37
     // smart_contracts/arc89_smart_asa/contract.py:49
     // and txn.reserve == Global.current_application_address
-    dig 1
+    dup
     gtxns ConfigAssetReserve
     global CurrentApplicationAddress
     ==
@@ -512,10 +509,10 @@ asa_metadata_registry_init_after_assert@21:
     // and txn.reserve == Global.current_application_address
     // and txn.freeze == Global.current_application_address
     // and txn.clawback == Global.current_application_address,
-    bz asa_metadata_registry_init_bool_false@29
+    bz asa_metadata_registry_init_bool_false@37
     // smart_contracts/arc89_smart_asa/contract.py:50
     // and txn.freeze == Global.current_application_address
-    dig 1
+    dup
     gtxns ConfigAssetFreeze
     global CurrentApplicationAddress
     ==
@@ -526,10 +523,10 @@ asa_metadata_registry_init_after_assert@21:
     // and txn.reserve == Global.current_application_address
     // and txn.freeze == Global.current_application_address
     // and txn.clawback == Global.current_application_address,
-    bz asa_metadata_registry_init_bool_false@29
+    bz asa_metadata_registry_init_bool_false@37
     // smart_contracts/arc89_smart_asa/contract.py:51
     // and txn.clawback == Global.current_application_address,
-    dig 1
+    dup
     gtxns ConfigAssetClawback
     global CurrentApplicationAddress
     ==
@@ -540,10 +537,10 @@ asa_metadata_registry_init_after_assert@21:
     // and txn.reserve == Global.current_application_address
     // and txn.freeze == Global.current_application_address
     // and txn.clawback == Global.current_application_address,
-    bz asa_metadata_registry_init_bool_false@29
+    bz asa_metadata_registry_init_bool_false@37
     intc_1 // 1
 
-asa_metadata_registry_init_bool_merge@30:
+asa_metadata_registry_init_bool_merge@38:
     // smart_contracts/arc89_smart_asa/contract.py:45-53
     // logged_assert(
     //     txn.type == TransactionType.AssetConfig
@@ -554,22 +551,66 @@ asa_metadata_registry_init_bool_merge@30:
     //     and txn.clawback == Global.current_application_address,
     //     err.INVALID_CTRL_ASA_RBAC_RECONFIG,
     // )
-    bnz asa_metadata_registry_init_after_assert@32
+    bnz asa_metadata_registry_init_after_assert@40
     bytec 21 // "ERR:ctrlAsaRbacInvalid"
     log
     err // ERR:ctrlAsaRbacInvalid
 
-asa_metadata_registry_init_after_assert@32:
-    // smart_contracts/arc89_smart_asa/contract.py:120
+asa_metadata_registry_init_after_assert@40:
+    // smart_contracts/arc89_smart_asa/contract.py:129-131
+    // # No account can be rekeyed until then: an application signing for the Smart
+    // # ASA Manager could reconfigure the Controlled ASA from within the group.
+    // for idx in urange(group_index + 1):
+    intc_1 // 1
+    +
+    intc_0 // 0
+
+asa_metadata_registry_init_for_header@22:
+    // smart_contracts/arc89_smart_asa/contract.py:129-131
+    // # No account can be rekeyed until then: an application signing for the Smart
+    // # ASA Manager could reconfigure the Controlled ASA from within the group.
+    // for idx in urange(group_index + 1):
+    dup
+    dig 2
+    <
+    bz asa_metadata_registry_init_after_for@27
+    // smart_contracts/arc89_smart_asa/contract.py:133
+    // gtxn.Transaction(idx).rekey_to == Global.zero_address,
+    dup
+    gtxns RekeyTo
+    global ZeroAddress
+    ==
+    // smart_contracts/arc89_smart_asa/contract.py:132-135
+    // logged_assert(
+    //     gtxn.Transaction(idx).rekey_to == Global.zero_address,
+    //     err.ASA_METADATA_REGISTRY_GROUP_REKEY,
+    // )
+    bnz asa_metadata_registry_init_after_assert@25
+    pushbytes "ERR:registryGroupRekey"
+    log
+    err // ERR:registryGroupRekey
+
+asa_metadata_registry_init_after_assert@25:
+    // smart_contracts/arc89_smart_asa/contract.py:129-131
+    // # No account can be rekeyed until then: an application signing for the Smart
+    // # ASA Manager could reconfigure the Controlled ASA from within the group.
+    // for idx in urange(group_index + 1):
+    intc_1 // 1
+    +
+    b asa_metadata_registry_init_for_header@22
+
+asa_metadata_registry_init_after_for@27:
+    popn 2
+    // smart_contracts/arc89_smart_asa/contract.py:141
     // manager=self.manager_addr,
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
-    // smart_contracts/arc89_smart_asa/contract.py:121
+    // smart_contracts/arc89_smart_asa/contract.py:142
     // reserve=Global.current_application_address,
     global CurrentApplicationAddress
-    // smart_contracts/arc89_smart_asa/contract.py:122-123
+    // smart_contracts/arc89_smart_asa/contract.py:143-144
     // freeze=Global.current_application_address,
     // clawback=Global.current_application_address,
     dupn 2
@@ -607,9 +648,9 @@ asa_metadata_registry_init_after_assert@32:
     intc_1 // 1
     return
 
-asa_metadata_registry_init_bool_false@29:
+asa_metadata_registry_init_bool_false@37:
     intc_0 // 0
-    b asa_metadata_registry_init_bool_merge@30
+    b asa_metadata_registry_init_bool_merge@38
 
 asa_metadata_registry_init_bool_false@7:
     intc_0 // 0
@@ -618,7 +659,7 @@ asa_metadata_registry_init_bool_false@7:
 
 // smart_contracts.arc89_smart_asa.contract.Arc89SmartAsa.arc62_get_circulating_supply[routing]() -> void:
 arc62_get_circulating_supply:
-    // smart_contracts/arc89_smart_asa/contract.py:141
+    // smart_contracts/arc89_smart_asa/contract.py:162
     // @arc4.abimethod(readonly=True)
     txna ApplicationArgs 1
     dup
@@ -627,16 +668,16 @@ arc62_get_circulating_supply:
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/arc89_smart_asa/contract.py:154-155
+    // smart_contracts/arc89_smart_asa/contract.py:175-176
     // # Preconditions
     // self._assert_common_preconditions(asset)
     dup
     callsub _assert_common_preconditions
-    // smart_contracts/arc89_smart_asa/contract.py:157-158
+    // smart_contracts/arc89_smart_asa/contract.py:178-179
     // # Effects
     // return self._circulating_supply(asset)
     callsub _circulating_supply
-    // smart_contracts/arc89_smart_asa/contract.py:141
+    // smart_contracts/arc89_smart_asa/contract.py:162
     // @arc4.abimethod(readonly=True)
     itob
     bytec 8 // 0x151f7c75
@@ -688,7 +729,7 @@ app_create_after_assert@3:
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_create[routing]() -> void:
 asset_create:
-    bytec_1 // ""
+    bytec_3 // ""
     dup
     // smart_contracts/smart_asa/contract.py:228
     // @arc4.abimethod
@@ -801,7 +842,7 @@ asset_create_after_assert@3:
     // smart_contracts/smart_asa/contract.py:265
     // logged_assert(not self.smart_asa_id, err.EXISTING_CTRL_ASA)
     intc_0 // 0
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     bz asset_create_after_assert@5
@@ -931,7 +972,7 @@ asset_create_after_if_else@11:
     // smart_contracts/smart_asa/contract.py:277-278
     // # Create the underlying Controlled ASA
     // self.smart_asa_id = inner_asset_create(
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     // smart_contracts/avm_library.py:28-42
     // itxn.AssetConfig(
     //     total=total,
@@ -1002,7 +1043,7 @@ asset_create_after_if_else@11:
     // smart_contracts/smart_asa/contract.py:307
     // return self.smart_asa_id
     intc_0 // 0
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     // smart_contracts/smart_asa/contract.py:228
@@ -1133,7 +1174,7 @@ asset_config:
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
@@ -1401,7 +1442,7 @@ asset_config_bool_false@28:
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_transfer[routing]() -> void:
 asset_transfer:
-    bytec_1 // ""
+    bytec_3 // ""
     // smart_contracts/smart_asa/contract.py:384
     // @arc4.abimethod(resource_encoding="index")
     txna ApplicationArgs 1
@@ -1505,7 +1546,7 @@ asset_transfer_after_assert@39:
     app_global_get_ex
     assert // check self.total exists
     intc_0 // 0
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     callsub _issued_supply
@@ -1863,7 +1904,7 @@ asset_freeze_after_assert@3:
 // smart_contracts.smart_asa.contract.SmartAsa.account_freeze[routing]() -> void:
 account_freeze:
     intc_0 // 0
-    bytec_1 // ""
+    bytec_3 // ""
     dupn 2
     // smart_contracts/smart_asa/contract.py:470
     // @arc4.abimethod(resource_encoding="index")
@@ -2112,7 +2153,7 @@ asset_destroy:
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
@@ -2242,7 +2283,7 @@ withdraw_excess_algo:
     // logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
     txn Sender
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     ==
@@ -2417,16 +2458,16 @@ get_circulating_supply:
 
 // smart_contracts.arc89_smart_asa.contract.Arc89SmartAsa._circulating_supply(ctrl_asset: uint64) -> uint64:
 _circulating_supply:
-    // smart_contracts/arc89_smart_asa/contract.py:126
+    // smart_contracts/arc89_smart_asa/contract.py:147
     // def _circulating_supply(self, ctrl_asset: Asset) -> UInt64:
     proto 1 1
-    // smart_contracts/arc89_smart_asa/contract.py:127-129
+    // smart_contracts/arc89_smart_asa/contract.py:148-150
     // # ARC-62 refinement: units held by the Reserve (e.g., a treasury) are issued,
     // # but not circulating
     // issued = self._issued_supply(ctrl_asset)
     frame_dig -1
     callsub _issued_supply
-    // smart_contracts/arc89_smart_asa/contract.py:130
+    // smart_contracts/arc89_smart_asa/contract.py:151
     // reserve = self.reserve_addr
     intc_0 // 0
     bytec_0 // "reserve_addr"
@@ -2435,39 +2476,39 @@ _circulating_supply:
     dup
     uncover 2
     assert // check self.reserve_addr exists
-    // smart_contracts/arc89_smart_asa/contract.py:132
+    // smart_contracts/arc89_smart_asa/contract.py:153
     // reserve == Global.zero_address
     global ZeroAddress
     ==
-    // smart_contracts/arc89_smart_asa/contract.py:132-133
+    // smart_contracts/arc89_smart_asa/contract.py:153-154
     // reserve == Global.zero_address
     // or reserve == Global.current_application_address
     bnz _circulating_supply_if_body@2
-    // smart_contracts/arc89_smart_asa/contract.py:133
+    // smart_contracts/arc89_smart_asa/contract.py:154
     // or reserve == Global.current_application_address
     dup
     global CurrentApplicationAddress
     ==
-    // smart_contracts/arc89_smart_asa/contract.py:132-133
+    // smart_contracts/arc89_smart_asa/contract.py:153-154
     // reserve == Global.zero_address
     // or reserve == Global.current_application_address
     bz _circulating_supply_after_if_else@3
 
 _circulating_supply_if_body@2:
     pop
-    // smart_contracts/arc89_smart_asa/contract.py:135
+    // smart_contracts/arc89_smart_asa/contract.py:156
     // return issued
     retsub
 
 _circulating_supply_after_if_else@3:
-    // smart_contracts/arc89_smart_asa/contract.py:136-138
+    // smart_contracts/arc89_smart_asa/contract.py:157-159
     // reserve_balance, _opted_in = op.AssetHoldingGet.asset_balance(
     //     reserve, ctrl_asset
     // )
     frame_dig -1
     asset_holding_get AssetBalance
     pop
-    // smart_contracts/arc89_smart_asa/contract.py:139
+    // smart_contracts/arc89_smart_asa/contract.py:160
     // return issued - reserve_balance
     -
     retsub
@@ -2500,7 +2541,7 @@ _assert_common_preconditions:
     // smart_contracts/smart_asa/contract.py:92
     // logged_assert(self.smart_asa_id != 0, err.MISSING_CTRL_ASA)
     intc_0 // 0
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     bnz _assert_common_preconditions_after_assert@2
@@ -2512,7 +2553,7 @@ _assert_common_preconditions_after_assert@2:
     // smart_contracts/smart_asa/contract.py:93
     // logged_assert(self.smart_asa_id == asset.id, err.INVALID_CTRL_ASA)
     intc_0 // 0
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     frame_dig -1
@@ -2642,7 +2683,7 @@ _configure_smart_asa:
     app_global_put
     // smart_contracts/smart_asa/contract.py:183
     // self.manager_addr = manager_addr
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     frame_dig -4
     app_global_put
     // smart_contracts/smart_asa/contract.py:184
@@ -2663,7 +2704,7 @@ _configure_smart_asa:
     // smart_contracts/smart_asa/contract.py:190
     // asset_id=self.smart_asa_id,
     intc_0 // 0
-    bytec_3 // "smart_asa_id"
+    bytec_2 // "smart_asa_id"
     app_global_get_ex
     assert // check self.smart_asa_id exists
     // smart_contracts/smart_asa/contract.py:191
@@ -2764,7 +2805,7 @@ _asset_config:
     // smart_contracts/smart_asa/contract.py:206
     // manager_addr=self.manager_addr,
     intc_0 // 0
-    bytec_2 // "manager_addr"
+    bytec_1 // "manager_addr"
     app_global_get_ex
     assert // check self.manager_addr exists
     // smart_contracts/smart_asa/contract.py:207

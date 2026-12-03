@@ -78,6 +78,19 @@ class Arc89SmartAsa(
     def asa_metadata_registry_init(
         self, *, asset: Asset, calls: UInt64, has_mbr_payment: bool
     ) -> None:
+        """
+        Grant the Controlled ASA Manager role to the Smart ASA Manager, for an atomic
+        interaction with the ASA Metadata Registry
+
+        The group must continue with the declared transactions and then return all the
+        Controlled ASA roles to the Smart ASA Application. No transaction of the group
+        can rekey its sender before that.
+
+        Args:
+            asset: Smart ASA ID
+            calls: Number of ASA Metadata Registry calls
+            has_mbr_payment: Whether an MBR payment precedes the ASA Metadata Registry calls
+        """
         # Preconditions
         self._assert_common_preconditions(asset)
         logged_assert(Txn.sender == self.manager_addr, err.UNAUTHORIZED_MANAGER)
@@ -112,6 +125,14 @@ class Arc89SmartAsa(
             group_index < Global.group_size, err.INVALID_CTRL_ASA_RBAC_RECONFIG
         )
         _assert_valid_controlled_asa_reconfig(gtxn.Transaction(group_index), asset)
+
+        # No account can be rekeyed until then: an application signing for the Smart
+        # ASA Manager could reconfigure the Controlled ASA from within the group.
+        for idx in urange(group_index + 1):
+            logged_assert(
+                gtxn.Transaction(idx).rekey_to == Global.zero_address,
+                err.ASA_METADATA_REGISTRY_GROUP_REKEY,
+            )
 
         # Grant the Controlled ASA Asset Manager role to the Smart ASA Manager, limited
         # to the ASA Metadata Registry interaction.

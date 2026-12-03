@@ -95,6 +95,12 @@ Registry calls, and `has_mbr_payment`): a transaction of another kind, or missin
 the group, fails with `ERR:registryMbrPaymentInvalid`, `ERR:registryCallInvalid` or
 `ERR:ctrlAsaRbacInvalid`.
 
+No transaction of the group can rekey its sender, up to the `AssetConfig` that returns
+the Controlled ASA RBAC (`ERR:registryGroupRekey`): an application signing for the
+Smart ASA Manager while it holds the Controlled ASA Manager role (e.g., a malicious
+one deployed as the ASA Metadata Registry) could reconfigure the Controlled ASA,
+bypassing the Smart ASA Application.
+
 The Smart ASA Application ensures that the Controlled ASA Manager role is granted
 to the Smart ASA Manager, only for the duration of the atomic interaction with the
 ASA Metadata Registry (of any kind), and that it is revoked immediately after.

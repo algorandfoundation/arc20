@@ -122,3 +122,7 @@ INVALID_ASA_METADATA_REGISTRY_CALL: LiteralString = "registryCallInvalid"
 # The group must return the Controlled ASA roles to the Smart ASA Application, right
 # after the declared ASA Metadata Registry calls
 INVALID_CTRL_ASA_RBAC_RECONFIG: LiteralString = "ctrlAsaRbacInvalid"
+
+# No transaction of the group can rekey its sender, until the Controlled ASA roles are
+# returned to the Smart ASA Application
+ASA_METADATA_REGISTRY_GROUP_REKEY: LiteralString = "registryGroupRekey"
