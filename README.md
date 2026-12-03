@@ -83,7 +83,9 @@ The following is the structure of a Smart ASA - ASA Metadata Registry atomic int
 
 - `[Txn: 1...N]`: Calls to the ASA Metadata Registry Application to perform the
   desired operation (e.g., create or update the Asset Metadata), optionally preceded
-  by one MBR payment (operations needing more payments, or elsewhere, aren't supported);
+  by one MBR payment (operations needing more payments, or elsewhere, aren't supported).
+  The Smart ASA Application only checks that it is a payment: the ASA Metadata Registry
+  validates its receiver and amount;
 
 - `[Txn: N+1]`: `AssetConfig` transaction that returns the Controlled ASA RBAC
   back to the original Smart ASA Application.
