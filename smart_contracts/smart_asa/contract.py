@@ -117,7 +117,8 @@ class SmartAsa(
             asset_receiver != Global.current_application_address, err.SELF_ISSUE
         )
         logged_assert(
-            asset_amount + self._issued_supply(Asset(self.smart_asa_id)) <= self.total,
+            # No overflow: the issued supply never exceeds the total
+            asset_amount <= self.total - self._issued_supply(Asset(self.smart_asa_id)),
             err.OVER_ISSUE,
         )
         logged_assert(not self.global_frozen, err.GLOBAL_FROZEN)
