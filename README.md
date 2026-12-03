@@ -88,6 +88,11 @@ The following is the structure of a Smart ASA - ASA Metadata Registry atomic int
 - `[Txn: N+1]`: `AssetConfig` transaction that returns the Controlled ASA RBAC
   back to the original Smart ASA Application.
 
+`asa_metadata_registry_init` declares this structure (`calls`, the number of ASA Metadata
+Registry calls, and `has_mbr_payment`): a transaction of another kind, or missing from
+the group, fails with `ERR:registryMbrPaymentInvalid`, `ERR:registryCallInvalid` or
+`ERR:ctrlAsaRbacInvalid`.
+
 The Smart ASA Application ensures that the Controlled ASA Manager role is granted
 to the Smart ASA Manager, only for the duration of the atomic interaction with the
 ASA Metadata Registry (of any kind), and that it is revoked immediately after.

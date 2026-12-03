@@ -113,11 +113,12 @@ FREEZE_BOXES_LEFT: LiteralString = "freezeBoxesLeft"
 # The ASA Metadata Registry App ID is not set
 MISSING_ASA_METADATA_REGISTRY: LiteralString = "registryNotSet"
 
-# The ASA Metadata Registry MBR payment is missing
+# The declared ASA Metadata Registry MBR payment is missing, or is not a payment
 INVALID_ASA_METADATA_REGISTRY_MBR_PAYMENT: LiteralString = "registryMbrPaymentInvalid"
 
-# The transaction is not an ASA Metadata Registry call
+# A declared ASA Metadata Registry call is missing, or is not a call to it
 INVALID_ASA_METADATA_REGISTRY_CALL: LiteralString = "registryCallInvalid"
 
-# The group must return the Controlled ASA roles to the Smart ASA Application
+# The group must return the Controlled ASA roles to the Smart ASA Application, right
+# after the declared ASA Metadata Registry calls
 INVALID_CTRL_ASA_RBAC_RECONFIG: LiteralString = "ctrlAsaRbacInvalid"

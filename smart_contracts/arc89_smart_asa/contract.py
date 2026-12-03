@@ -84,13 +84,20 @@ class Arc89SmartAsa(
 
         # All the transactions after the ASA Metadata Registry init must be calls
         # to the ASA Metadata Registry (with an MBR payment, if required).
+        # A transaction missing from the group fails as an invalid one.
         group_index = Txn.group_index
         if has_mbr_payment:
-            txn = gtxn.Transaction(group_index + 1)
-            logged_assert(
-                _is_mbr_payment(txn), err.INVALID_ASA_METADATA_REGISTRY_MBR_PAYMENT
-            )
             group_index += 1
+            logged_assert(
+                group_index < Global.group_size
+                and _is_mbr_payment(gtxn.Transaction(group_index)),
+                err.INVALID_ASA_METADATA_REGISTRY_MBR_PAYMENT,
+            )
+        logged_assert(
+            # No overflow below: the calls are at most the transactions left
+            calls < Global.group_size - group_index,
+            err.INVALID_ASA_METADATA_REGISTRY_CALL,
+        )
         for idx in urange(group_index + 1, group_index + 1 + calls):
             txn = gtxn.Transaction(idx)
             logged_assert(
@@ -100,8 +107,11 @@ class Arc89SmartAsa(
 
         # The ASA Metadata Registry call group must terminate granting the Controlled
         # ASA RBAC back to the Smart ASA App.
-        txn = gtxn.Transaction(group_index + 1 + calls)
-        _assert_valid_controlled_asa_reconfig(txn, asset)
+        group_index += calls + 1
+        logged_assert(
+            group_index < Global.group_size, err.INVALID_CTRL_ASA_RBAC_RECONFIG
+        )
+        _assert_valid_controlled_asa_reconfig(gtxn.Transaction(group_index), asset)
 
         # Grant the Controlled ASA Asset Manager role to the Smart ASA Manager, limited
         # to the ASA Metadata Registry interaction.

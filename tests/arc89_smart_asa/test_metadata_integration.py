@@ -202,6 +202,37 @@ def test_invalid_call_app_id(
         composer.send()
 
 
+# The declared structure runs past the end of the group (here, the init alone): the
+# missing transaction fails as an invalid one, with its ARC-65 error
+@pytest.mark.parametrize(
+    ("calls", "mbr_payments", "error"),
+    [
+        (0, 1, err.INVALID_ASA_METADATA_REGISTRY_MBR_PAYMENT),
+        (1, 0, err.INVALID_ASA_METADATA_REGISTRY_CALL),
+        (2**64 - 1, 0, err.INVALID_ASA_METADATA_REGISTRY_CALL),  # No overflow
+        (0, 0, err.INVALID_CTRL_ASA_RBAC_RECONFIG),
+    ],
+    ids=["MBR payment", "Call", "Max calls", "RBAC reconfig"],
+)
+def test_invalid_missing_transaction(
+    min_fee_2x: AlgoAmount,
+    arc89_smart_asa_client: Arc89SmartAsaClient,
+    smart_asa_id: int,
+    manager: SigningAccount,
+    calls: int,
+    mbr_payments: int,
+    error: str,
+) -> None:
+    composer = arc89_smart_asa_client.new_group().asa_metadata_registry_init(
+        args=AsaMetadataRegistryInitArgs(
+            asset=smart_asa_id, calls=calls, has_mbr_payment=bool(mbr_payments)
+        ),
+        params=CommonAppCallParams(sender=manager.address, static_fee=min_fee_2x),
+    )
+    with pytest.raises(LogicError, match=error):
+        composer.send()
+
+
 def test_invalid_reconfig(
     min_fee_2x: AlgoAmount,
     arc89_smart_asa_client: Arc89SmartAsaClient,
