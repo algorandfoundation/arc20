@@ -1,6 +1,7 @@
 import pytest
 from algokit_utils import (
     AlgoAmount,
+    AlgorandClient,
     AssetConfigParams,
     CommonAppCallParams,
     LogicError,
@@ -92,6 +93,33 @@ def test_registry_call(
     record = asa_metadata_registry.read.get_asset_metadata(asset_id=smart_asa_id)
     assert record.arc20_app_id == app_id
     assert record.arc62_app_id == app_id
+
+
+def test_registry_call_independent_client(
+    manager: SigningAccount,
+    asa_metadata_registry: AsaMetadataRegistry,
+    arc89_smart_asa_client: Arc89SmartAsaClient,
+    smart_asa_id: int,
+) -> None:
+    # A Smart ASA client that knows no signer: the helper carries them
+    independent_client = Arc89SmartAsaClient(
+        algorand=AlgorandClient.default_localnet(),
+        app_id=arc89_smart_asa_client.app_id,
+    )
+    metadata_composer = asa_metadata_registry.write.build_create_metadata_group(
+        asset_manager=manager,
+        metadata=AssetMetadata.from_json(asset_id=smart_asa_id, json_obj={}),
+        options=WriteOptions(fee_pool=0),
+    )
+    call_asa_metadata_registry(
+        arc89_smart_asa_client=independent_client,
+        manager=manager,
+        metadata_composer=metadata_composer,
+        has_mbr_payment=True,
+    )
+    assert asa_metadata_registry.read.arc89_check_metadata_exists(
+        asset_id=smart_asa_id
+    ).metadata_exists
 
 
 def test_invalid_has_payment(
