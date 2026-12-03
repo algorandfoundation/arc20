@@ -8,6 +8,7 @@ from algokit_utils import (
     PaymentParams,
     SigningAccount,
 )
+from algosdk.logic import get_application_address
 from algosdk.transaction import Transaction
 from asa_metadata_registry import (
     AsaMetadataRegistry,
@@ -19,7 +20,7 @@ from asa_metadata_registry import (
 )
 
 import smart_contracts.errors as err
-from helpers.metadata import call_asa_metadata_registry
+from helpers.metadata import call_asa_metadata_registry, destroy_smart_asa
 from smart_contracts.artifacts.arc89_smart_asa.arc89_smart_asa_client import (
     Arc89SmartAsaClient,
     AsaMetadataRegistryInitArgs,
@@ -120,6 +121,60 @@ def test_registry_call_independent_client(
     assert asa_metadata_registry.read.arc89_check_metadata_exists(
         asset_id=smart_asa_id
     ).metadata_exists
+
+
+def test_destroy_deletes_metadata(
+    manager: SigningAccount,
+    asa_metadata_registry: AsaMetadataRegistry,
+    arc89_smart_asa_client: Arc89SmartAsaClient,
+    smart_asa_id: int,
+) -> None:
+    client, write = arc89_smart_asa_client, asa_metadata_registry.write
+    account = client.algorand.account
+    registry = get_application_address(asa_metadata_registry.config.app_id)
+
+    # Immutable, as recommended: the Manager can't delete it while the Smart ASA exists
+    metadata = AssetMetadata.from_json(
+        asset_id=smart_asa_id,
+        json_obj={"properties": {"arc-20": {"application-id": client.app_id}}},
+        flags=MetadataFlags(
+            irreversible=IrreversibleFlags(arc89_native=True, immutable=True),
+            reversible=ReversibleFlags(arc20=True),
+        ),
+    )
+    call_asa_metadata_registry(
+        arc89_smart_asa_client=client,
+        manager=manager,
+        metadata_composer=write.build_create_metadata_group(
+            asset_manager=manager, metadata=metadata, options=WriteOptions(fee_pool=0)
+        ),
+        has_mbr_payment=True,
+    )
+    app_balance = account.get_information(client.app_address).amount.micro_algo
+    manager_balance = account.get_information(manager.address).amount.micro_algo
+    registry_mbr = account.get_information(registry).min_balance.micro_algo
+
+    # Once the Smart ASA is destroyed anyone could: the Manager does, in the same group
+    result = destroy_smart_asa(
+        arc89_smart_asa_client=client,
+        manager=manager,
+        metadata_composer=write.build_delete_metadata_group(
+            asset_manager=manager,
+            asset_id=smart_asa_id,
+            options=WriteOptions(fee_pool=0),
+        ),
+    )
+    assert not asa_metadata_registry.read.arc89_check_metadata_exists(
+        asset_id=smart_asa_id
+    ).metadata_exists
+
+    # The Asset Metadata MBR goes to the Manager, with the App balance
+    refund = registry_mbr - account.get_information(registry).min_balance.micro_algo
+    fees = sum(txn.raw.fee for txn in result.transactions)
+    assert refund > 0
+    assert account.get_information(manager.address).amount.micro_algo == (
+        manager_balance + app_balance + refund - fees
+    )
 
 
 def test_invalid_has_payment(

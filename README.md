@@ -104,6 +104,13 @@ Registry. Immutability applies to the whole Asset Metadata, so it **SHOULD NOT**
 parameters that the Smart ASA can reconfigure (see [Configuration modes](#configuration-modes)):
 the Smart ASA App state is the source of truth.
 
+The Asset Metadata outlives the Smart ASA: once the Controlled ASA is destroyed, the
+ASA Metadata Registry lets anyone delete it, refunding its MBR to the caller. To get
+it back, the Smart ASA Manager **SHOULD** destroy the Smart ASA and delete its Asset
+Metadata in the same group, `[asset_destroy, arc89_delete_metadata]`: it works even if
+the Asset Metadata is immutable, which the Manager can't delete while the Smart ASA
+exists (see `destroy_smart_asa` in [`helpers/metadata.py`](helpers/metadata.py)).
+
 The ASA Metadata Registry App ID is set on deployment (`ARC89_APP_ID` template variable):
 the Smart ASA Application creation fails if it's missing.
 
