@@ -342,7 +342,8 @@ For example, Freeze freezes (Blacklist) or approves (Whitelist) an account witho
 with `[Freeze: pay 0.0157 ALGO to the App, Freeze: account_freeze]`, and resets it with
 `[Freeze: account_freeze]`, whose fee also covers the refund (0 ALGO for an account
 without a box). In a batch, each freeze follows its own deposit (identical deposits need
-distinct notes).
+distinct notes). An account already frozen (Blacklist) or approved (Whitelist) has its
+box: check `get_account_is_frozen` first, as a further deposit is not refunded.
 
 ## Extending Regular Transfers
 
