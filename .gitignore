@@ -176,5 +176,6 @@ node_modules
 
 # AlgoKit
 debug_traces/
-.algokit/static-analysis/ # Replace with .algokit/static-analysis/tealer/ to enable snapshot checks in CI
+# Replace with .algokit/static-analysis/tealer/ to enable snapshot checks in CI
+.algokit/static-analysis/
 .algokit/sources
