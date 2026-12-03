@@ -92,6 +92,8 @@ def deploy() -> None:
     config.configure(debug=False)
 
     algorand = AlgorandClient.from_environment()
+    # No cache: this deployment outlasts the validity of the first suggested params
+    algorand.set_suggested_params_cache_timeout(0)
     deployer = algorand.account.from_environment("DEPLOYER")
     logger.info(f"Deployer address: {deployer.address}")
 
