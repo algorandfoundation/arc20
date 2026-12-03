@@ -90,6 +90,13 @@ The Smart ASA Application ensures that the Controlled ASA Manager role is grante
 to the Smart ASA Manager, only for the duration of the atomic interaction with the
 ASA Metadata Registry (of any kind), and that it is revoked immediately after.
 
+The Asset Metadata declaring the Smart ASA App ID (`arc-20` property) is **RECOMMENDED**
+to be immutable: otherwise the Smart ASA Manager could change or remove the declared
+App ID, misleading the clients that discover the Smart ASA through the ASA Metadata
+Registry. Immutability applies to the whole Asset Metadata, so it **SHOULD NOT** repeat
+parameters that the Smart ASA can reconfigure (see [Configuration modes](#configuration-modes)):
+the Smart ASA App state is the source of truth.
+
 The ASA Metadata Registry App ID is set on deployment (`ARC89_APP_ID` template variable):
 the Smart ASA Application creation fails if it's missing.
 
