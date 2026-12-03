@@ -336,7 +336,14 @@ class CappedSmartAsa(SmartAsa, state_totals=...):  # Same schema as the Smart AS
             asset_receiver, self.smart_asa_id
         )
         logged_assert(
-            holding + asset_amount <= capped_cfg.MAX_HOLDING,
+            # A self-transfer leaves the holding unchanged
+            asset_sender == asset_receiver
+            # No overflow, nor underflow: the amount fits the room left under the cap,
+            # if any (issuances and clawbacks can take a holding above the cap)
+            or (
+                holding <= capped_cfg.MAX_HOLDING
+                and asset_amount <= capped_cfg.MAX_HOLDING - holding
+            ),
             capped_err.HOLDING_CAP_EXCEEDED,
         )
 ```
@@ -347,7 +354,10 @@ When writing a hook:
   `super()._regular_transfer_hook(...)` to chain hooks. Extensions can also refine
   `_circulating_supply`, as the Smart ASA with ASA Metadata Registry integration does
   (see [Supply](#supply));
-- Fail with `logged_assert` and new ARC-65 codes, distinct from the reference ones;
+- Fail with `logged_assert` and new ARC-65 codes, distinct from the reference ones.
+  Checked arithmetic fails without them: `asset_amount` is any `uint64`, and the paths
+  skipping the hook can take holdings past its limits, so compare without overflowing
+  or underflowing (as the example does);
 - Handle transfers of `0` units, also between non-holders (e.g., read holdings with
   `AssetHoldingGet`, which doesn't fail on non-holders);
 - Keep custom state in boxes, so the state schema (checked on creation) doesn't change.

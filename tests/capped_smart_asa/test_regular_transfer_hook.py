@@ -20,7 +20,7 @@ def _regular_transfer(
     holder: SigningAccount,
     receiver: str,
     amount: int,
-    fee: AlgoAmount,
+    fee: AlgoAmount | None = None,
 ) -> None:
     transfer(
         client,
@@ -73,6 +73,39 @@ def test_fail_above_cap(
         _regular_transfer(
             capped_client, capped_asa_id, holder, receiver.address, CAP + 1, min_fee_2x
         )
+
+
+def test_fail_above_cap_max_amount(
+    min_fee_2x: AlgoAmount,
+    capped_client: CappedSmartAsaClient,
+    capped_asa_id: int,
+    holder: SigningAccount,
+    receiver: SigningAccount,
+) -> None:
+    # With units already held, the max amount fails with the error, not an overflow
+    _regular_transfer(
+        capped_client, capped_asa_id, holder, receiver.address, 1, min_fee_2x
+    )
+    with pytest.raises(LogicError, match=capped_err.HOLDING_CAP_EXCEEDED):
+        _regular_transfer(
+            capped_client, capped_asa_id, holder, receiver.address, 2**64 - 1
+        )
+
+
+def test_fail_into_holding_above_cap(
+    min_fee_2x: AlgoAmount,
+    capped_client: CappedSmartAsaClient,
+    capped_asa_id: int,
+    holder: SigningAccount,
+    receiver: SigningAccount,
+) -> None:
+    # Issued above the cap (see the `holder` fixture): no room left, not an underflow
+    _regular_transfer(
+        capped_client, capped_asa_id, holder, receiver.address, 1, min_fee_2x
+    )
+    assert balance(capped_client, capped_asa_id, holder) > CAP
+    with pytest.raises(LogicError, match=capped_err.HOLDING_CAP_EXCEEDED):
+        _regular_transfer(capped_client, capped_asa_id, receiver, holder.address, 1)
 
 
 def test_fail_built_in_checks_first(
