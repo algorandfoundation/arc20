@@ -983,6 +983,7 @@ asset_config_bool_false@28:
 // smart_contracts.smart_asa.contract.SmartAsa.asset_transfer[routing]() -> void:
 asset_transfer:
     bytec_2 // ""
+    dup
     // smart_contracts/smart_asa/contract.py:384
     // @arc4.abimethod(resource_encoding="index")
     txna ApplicationArgs 1
@@ -1044,12 +1045,12 @@ asset_transfer:
     app_global_get_ex
     assert // check self.reserve_addr exists
     ==
-    bnz asset_transfer_after_assert@37
+    bnz asset_transfer_after_assert@41
     bytec 20 // "ERR:unauthorizedReserve"
     log
     err // ERR:unauthorizedReserve
 
-asset_transfer_after_assert@37:
+asset_transfer_after_assert@41:
     // smart_contracts/smart_asa/contract.py:117
     // asset_receiver != Global.current_application_address, err.SELF_ISSUE
     dup
@@ -1060,12 +1061,12 @@ asset_transfer_after_assert@37:
     // logged_assert(
     //     asset_receiver != Global.current_application_address, err.SELF_ISSUE
     // )
-    bnz asset_transfer_after_assert@39
+    bnz asset_transfer_after_assert@43
     pushbytes "ERR:selfIssue"
     log
     err // ERR:selfIssue
 
-asset_transfer_after_assert@39:
+asset_transfer_after_assert@43:
     // smart_contracts/smart_asa/contract.py:120-121
     // # No overflow: the issued supply never exceeds the total
     // asset_amount <= self.total - self._issued_supply(Asset(self.smart_asa_id)),
@@ -1087,24 +1088,24 @@ asset_transfer_after_assert@39:
     //     asset_amount <= self.total - self._issued_supply(Asset(self.smart_asa_id)),
     //     err.OVER_ISSUE,
     // )
-    bnz asset_transfer_after_assert@41
+    bnz asset_transfer_after_assert@45
     pushbytes "ERR:overIssue"
     log
     err // ERR:overIssue
 
-asset_transfer_after_assert@41:
+asset_transfer_after_assert@45:
     // smart_contracts/smart_asa/contract.py:124
     // logged_assert(not self.global_frozen, err.GLOBAL_FROZEN)
     intc_0 // 0
     bytec 6 // "global_frozen"
     app_global_get_ex
     assert // check self.global_frozen exists
-    bz asset_transfer_after_assert@43
+    bz asset_transfer_after_assert@47
     bytec 18 // "ERR:globalFrozen"
     log
     err // ERR:globalFrozen
 
-asset_transfer_after_assert@43:
+asset_transfer_after_assert@47:
     // smart_contracts/smart_asa/contract.py:125
     // self._assert_reserve_not_frozen()
     callsub _assert_reserve_not_frozen
@@ -1236,24 +1237,24 @@ asset_transfer_else_body@3:
     app_global_get_ex
     assert // check self.reserve_addr exists
     ==
-    bnz asset_transfer_after_assert@29
+    bnz asset_transfer_after_assert@33
     bytec 20 // "ERR:unauthorizedReserve"
     log
     err // ERR:unauthorizedReserve
 
-asset_transfer_after_assert@29:
+asset_transfer_after_assert@33:
     // smart_contracts/smart_asa/contract.py:131
     // logged_assert(not self.global_frozen, err.GLOBAL_FROZEN)
     intc_0 // 0
     bytec 6 // "global_frozen"
     app_global_get_ex
     assert // check self.global_frozen exists
-    bz asset_transfer_after_assert@31
+    bz asset_transfer_after_assert@35
     bytec 18 // "ERR:globalFrozen"
     log
     err // ERR:globalFrozen
 
-asset_transfer_after_assert@31:
+asset_transfer_after_assert@35:
     // smart_contracts/smart_asa/contract.py:132-133
     // # Forbidden clawback through redeeming (redeemed amount not from Reserve).
     // logged_assert(asset_sender == self.reserve_addr, err.CLAWBACK_REDEEM)
@@ -1263,12 +1264,12 @@ asset_transfer_after_assert@31:
     assert // check self.reserve_addr exists
     dig 2
     ==
-    bnz asset_transfer_after_assert@33
+    bnz asset_transfer_after_assert@37
     pushbytes "ERR:clawbackRedeem"
     log
     err // ERR:clawbackRedeem
 
-asset_transfer_after_assert@33:
+asset_transfer_after_assert@37:
     // smart_contracts/smart_asa/contract.py:134
     // self._assert_reserve_not_frozen()
     callsub _assert_reserve_not_frozen
@@ -1351,24 +1352,53 @@ asset_transfer_after_assert@21:
     //     asset_receiver, self.smart_asa_id
     // )
     dig 1
-    swap
+    dup
+    uncover 2
     asset_holding_get AssetBalance
     pop
-    // smart_contracts/capped_smart_asa/contract.py:33
-    // holding + asset_amount <= capped_cfg.MAX_HOLDING,
+    bury 7
+    // smart_contracts/capped_smart_asa/contract.py:33-34
+    // # A self-transfer leaves the holding unchanged
+    // asset_sender == asset_receiver
+    dig 2
+    ==
+    // smart_contracts/capped_smart_asa/contract.py:33-35
+    // # A self-transfer leaves the holding unchanged
+    // asset_sender == asset_receiver
+    // or holding + asset_amount <= capped_cfg.MAX_HOLDING,
+    bnz asset_transfer_bool_true@25
+    // smart_contracts/capped_smart_asa/contract.py:35
+    // or holding + asset_amount <= capped_cfg.MAX_HOLDING,
+    dig 5
     dig 3
     +
     pushint 1000
     <=
-    // smart_contracts/capped_smart_asa/contract.py:32-35
+    // smart_contracts/capped_smart_asa/contract.py:33-35
+    // # A self-transfer leaves the holding unchanged
+    // asset_sender == asset_receiver
+    // or holding + asset_amount <= capped_cfg.MAX_HOLDING,
+    bz asset_transfer_bool_false@26
+
+asset_transfer_bool_true@25:
+    intc_1 // 1
+
+asset_transfer_bool_merge@27:
+    // smart_contracts/capped_smart_asa/contract.py:32-37
     // logged_assert(
-    //     holding + asset_amount <= capped_cfg.MAX_HOLDING,
+    //     # A self-transfer leaves the holding unchanged
+    //     asset_sender == asset_receiver
+    //     or holding + asset_amount <= capped_cfg.MAX_HOLDING,
     //     capped_err.HOLDING_CAP_EXCEEDED,
     // )
     bnz asset_transfer_after_if_else@10
     pushbytes "ERR:holdingCapExceeded"
     log
     err // ERR:holdingCapExceeded
+
+asset_transfer_bool_false@26:
+    intc_0 // 0
+    b asset_transfer_bool_merge@27
 
 
 // smart_contracts.smart_asa.contract.SmartAsa.asset_freeze[routing]() -> void:
